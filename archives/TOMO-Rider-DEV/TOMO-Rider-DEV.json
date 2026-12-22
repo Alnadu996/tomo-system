@@ -1,0 +1,307 @@
+{
+  "id": "TomoRiderDEV001",
+  "name": "TOMO | Rider Assistant • WhatsApp • DEV",
+  "nodes": [
+    {
+      "id": "rider-0",
+      "name": "Manual • DEV only",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "name": "Mode • offline on shared host",
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Safe rehearsal by default. Only the separate local harness uses the loopback adapter.\nreturn [{json:{mode:'offline'}}];"
+      },
+      "id": "rider-1",
+      "position": [
+        300,
+        0
+      ]
+    },
+    {
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "name": "Isolated local bridge enabled?",
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2,
+            "leftValue": ""
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.mode }}",
+              "rightValue": "isolated-local",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "rider-2",
+      "position": [
+        600,
+        0
+      ]
+    },
+    {
+      "id": "rider-3",
+      "name": "Synthetic Tomo WhatsApp messages",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        900,
+        150
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const messages=['استلمت','وصلت #١٠٠١','تم التسليم','استلمت ٢١٣ جنيه #١٠٠١','عهدتي','وردت الفلوس','عهدتي','خلصت الوردية']\nreturn messages.map((text,i)=>({json:{source:'fixture',from:'SYN-R1',messageId:'msg-'+i,text}}))\n"
+      }
+    },
+    {
+      "id": "rider-4",
+      "name": "Rider identity and Egyptian commands",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        150
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Only the verified adapter supplies the sender. No permissions from message content.\nfunction command(body){\n let text=String(body||'').normalize('NFKC').trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/٫/g,'.').replace(/[ً-ْـ]/g,'').replace(/\\s+/g,' ')\n const suffix=text.match(/(?:^|\\s)(?:#|طلب رقم |طلب |رقم )(\\d{4,8})$/)\n let id=suffix?Number(suffix[1]):null\n if(suffix)text=text.slice(0,suffix.index).trim()\n const cases=new Map([['استلمت','pickup'],['استلمت الطلب','pickup'],['وصلت','arrive'],['تم التسليم','deliver'],['سلمت الطلب','deliver'],['العميل مش بيرد','unreachable'],['عندي مشكلة','issue'],['العميل رفض','refuse'],['لم يتم التحصيل','unpaid'],['طلباتي','orders'],['عهدتي','balance'],['وردت الفلوس','handover'],['خلصت الوردية','close']])\n const amt=text.match(/^(?:استلمت|حصلت|قبضت) (\\d{1,6})(?:\\.(\\d{1,2}))? (?:جنيه|ج|كاش)$/)\n if(amt)return {action:'claim',amount:+amt[1]*100+Number((amt[2]||'').padEnd(2,'0')),id}\n return {action:cases.get(text)||'unknown',id}\n}\n\nreturn $input.all().map(({json:e})=>{\n const actor=new Map([['SYN-R1','rider'],['SYN-R2','other']]).get(e.from)\n if(!actor||!e.messageId||typeof e.text!=='string'||!e.text.trim()||e.text.length>280)throw Error('Invalid synthetic event')\n return {json:{...e,actor,cmd:command(e.text)}}\n})\n"
+      }
+    },
+    {
+      "id": "rider-5",
+      "name": "Tomo orders and cashier • isolated rehearsal",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1500,
+        150
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const randomBytes=()=> 'testdraft1'\nfunction transact(data,m){\n let state=data,bag={},charge=1500\n function persist(){}\n let list=[['tomato-firm','طماطم للسلطة',30,0],['potato','بطاطس',26,1],['cucumber','خيار بلدي',40,2],['orange','برتقال بلدي',32,4,1],['banana','موز',36,5,1],['carrot','جزر',24,3],['onion','بصل أحمر',20,8],['zucchini','كوسة',32,9],['tomato-soft','طماطم للتسبيك',32,0]].map(([sku,name,p,img,fruit])=>({sku,name,sell:p*100,img,fruit,available:50000}));\nconst fmt=n=>(n/100).toFixed(n%100?2:0)+' ج',wt=n=>n>=1000?n/1000+' كجم':n+' جم',line=i=>Math.round(i.sell*(bag[i.sku]||0)/1000),selected=()=>list.filter(i=>bag[i.sku]),sum=()=>selected().reduce((a,i)=>a+line(i),0),by=k=>list.find(i=>i.sku===k);\nconst storageKey='tomo-preview-shared-v1',types=['اليوم','شروة الأسبوع','الكميات','الفاكهة','الأكلات','أول طلب'],statusNames=['اتأكد','بنجَهّز الشروة','مع الطيّار','اتسلّم'],methods={cod:'كاش عند الاستلام',instapay:'إنستاباي',vodafone:'فودافون كاش'};\nconst day=(offset=0)=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Africa/Cairo'}).format(new Date(Date.now()+offset*86400000));\nconst seedOffer=(id,title,type,items,pct,where='كل الأماكن')=>({id,title,type,items,pct,fixed:0,where,enabled:true,start:day(),end:day(30),limit:30,used:0});\nconst seedState=()=>({name:'',bag:{},favorites:[],orders:[],coupon:'',address:1,addresses:[{id:1,name:'البيت التجريبي',text:'مدينة بدر، الحي الأول، عمارة ١٢'}],stock:Object.fromEntries(list.map(i=>[i.sku,50000])),offers:[\n seedOffer(1,'شروة البيت',1,{'tomato-firm':2000,potato:2000,cucumber:1000,orange:1000,banana:1000},15),\n seedOffer(2,'طماطم السلطة',0,{'tomato-firm':1000},20),\n seedOffer(3,'وفّر مع ٣ كيلو بطاطس',2,{potato:3000},15),\n seedOffer(4,'موز وبرتقال',3,{banana:1000,orange:1000},10),\n seedOffer(5,'خضار صينية البطاطس',4,{potato:1000,'tomato-soft':500,onion:240},12),\n seedOffer(6,'أهلاً بيك في تومو',5,{},5,'صفحة العروض')\n]});\n\nfunction inventory(){for(const p of list)p.available=state.stock[p.sku]}\n\nconst pairs=o=>Object.entries(o.items),value=items=>Object.entries(items).reduce((a,[k,g])=>a+Math.round(by(k).sell*g/1000),0);\nfunction reason(o){\n if(!o.enabled)return 'متوقف';\n if(o.start>day())return 'مجدول';\n if(o.end<day())return 'انتهى';\n if(o.used>=o.limit)return 'اكتمل العدد';\n if(pairs(o).some(([k,g])=>state.stock[k]<g))return 'نفد المخزون';\n if(o.type===5&&state.orders.some(t=>!t.closed))return 'للعملاء الجدد';\n return ''\n}\nconst live=()=>state.offers.filter(o=>!reason(o));\nfunction discount(o,base){return o.fixed?Math.max(0,base-o.fixed):Math.round(base*o.pct/100)}\nconst windowsDemo=['أقرب دور','بعد ساعة','بعد ساعتين'],deliveryNotes=['اتصل لما توصل','سيبه عند الباب','من غير جرس'];\nfunction price(gratuity=0){\n const sub=sum(),fee=Math.round(sub*.015);\n let off=0,pick=null;\n for(const o of live()){\n  if(!pairs(o).every(([k,g])=>(bag[k]||0)>=g))continue;\n  const d=discount(o,o.type===5?sub:value(o.items));\n  if(d>off){off=d;pick=o}\n }\n if(state.coupon==='BADR10'&&!state.orders.some(t=>!t.closed)&&Math.round(sub*.1)>=off){\n  off=Math.round(sub*.1);pick={title:'دعوة صديق',id:0}\n }\n return {sub,fee,delivery:charge,off,total:sub-off+fee+charge+gratuity,...(gratuity?{gratuity}:{}),offer:pick?.title||'',oid:pick?.id??null}\n}\nfunction invoice(p){\n return '<section class=\"box receipt\"><h3>تفاصيل الفاتورة</h3>'+row('الأصناف',p.sub)+(p.off?row('خصم '+esc(p.offer),-p.off):'')+row('خدمة ١٫٥٪ قبل الخصم',p.fee)+row('توصيل بدر',p.delivery)+(p.gratuity?row('شكر الطيّار',p.gratuity):'')+'<div class=tot>'+row('الإجمالي',p.total)+'</div></section>'\n}\nfunction forecast(o){\n const sample=o.type===5?state.offers[0].items:o.items;\n const costs=[2000,1800,2700,2000,2400,1600,1300,2200,2100];\n const buy=Object.entries(sample).reduce((a,[k,g])=>a+Math.round(costs[list.indexOf(by(k))]*g/1000),0);\n const gross=value(sample),net=gross-discount(o,gross);\n return {gross,net,buy,remaining:net+Math.round(gross*.015)+charge-buy-2500}\n}\nfunction record(p,method,addr){\n if(p.sub<20000||selected().some(i=>bag[i.sku]>i.available)||!addr||!methods[method])return;\n const id=1001+state.orders.length;\n const order={id,items:Object.fromEntries(selected().map(i=>[i.sku,bag[i.sku]])),addr:{...addr},method,price:p,status:0,paid:false,tip:0,day:day()};\n if(p.oid)state.offers.find(o=>o.id===p.oid).used++;\n for(const i of selected())state.stock[i.sku]-=bag[i.sku];\n state.orders.unshift(order);state.coupon='';bag={};inventory();persist();return order\n}\n\nconst finance = db => db.finance ??= {journal:[],lots:[]};\nfunction journal(db,kind,order,ref,actor,lines,details={}){\n const book=finance(db);\n check(!book.journal.some(e=>e.ref===ref),'مستند مسجل بالفعل',409);\n check(lines.every(([,n])=>Number.isSafeInteger(n))&&lines.reduce((s,[,n])=>s+n,0)===0,'قيد غير متوازن');\n const e={kind,order,ref,actor,at:new Date().toISOString(),lines:lines.filter(([,n])=>n),details};\n book.journal.push(e);return e;\n}\nfunction ledgerBalance(entries,account){return entries.flatMap(e=>e.lines).reduce((s,[k,n])=>s+(k===account?n:0),0);}\n function allocate(lots,quantity){\n  const allocations=[];let left=quantity;\n  for(const lot of lots){if(!left)break;if(!lot.remaining)continue;\n   const used=Math.min(left,lot.remaining),cost=used===lot.remaining?lot.value:Number((2n*BigInt(used)*BigInt(lot.value)+BigInt(lot.remaining))/(2n*BigInt(lot.remaining)));\n   lot.remaining-=used;lot.value-=cost;left-=used;allocations.push({lot:lot.ref,used,cost});\n  }\n  check(left===0,'رصيد دفعات الشراء غير كافٍ',409);return allocations;\n }\n// Journal, balances and FIFO allocation adapted from Gazar-accounting/server/ledger.mjs\nfunction check(ok,msg){if(!ok)throw new Error(msg)}\nfunction operate(s,m,o){\n const book=finance(s), money=x=>Number.isSafeInteger(x)&&x>=0&&x<=10000000\n const proof=typeof m.ref==='string'?m.ref.trim().toUpperCase():''\n const requireProof=()=>check(proof.length>=3&&proof.length<=35&&!s.orders.some(t=>t.ref===proof||t.ops?.claim===proof||t.ops?.deposit===proof)&&!book.journal.some(e=>e.details.proof===proof),'اكتب مرجع جديد من ٣ حروف أو أكتر')\n function lot(sku,qty,cost,ref){\n  book.lots.push({ref,sku,remaining:qty,value:cost})\n  journal(s,'purchase',null,ref,'المخزن',[['stock',cost],['supplier',-cost]],{sku,qty,proof:ref=== 'buy:'+proof?proof:''})\n }\n if(!book.open){\n  const costs=[2000,1800,2700,2000,2400,1600,1300,2200,2100]\n  list.forEach(({sku},i)=>lot(sku,s.stock[sku],Math.round(costs[i]*s.stock[sku]/1000),'open:'+sku))\n  book.open=true\n }\n if(m.action==='place')return\n if(['buy','waste'].includes(m.action)){\n  requireProof()\n  const {sku,qty,amount}=m\n  check(by(sku)&&Number.isInteger(qty)&&qty>0&&qty<=50000,'راجع الوزن')\n  if(m.action==='buy'){\n   check(money(amount)&&amount>0&&s.stock[sku]+qty<=50000,'راجع التكلفة والحد الأقصى ٥٠ كجم')\n   lot(sku,qty,amount,'buy:'+proof);s.stock[sku]+=qty\n  }else{\n   check(qty<=s.stock[sku],'الهالك أكبر من المتاح')\n   const parts=allocate(book.lots.filter(l=>l.sku===sku),qty),cost=parts.reduce((a,l)=>a+l.cost,0)\n   s.stock[sku]-=qty\n   journal(s,'waste',null,'waste:'+proof,'المخزن',[['waste',cost],['stock',-cost]],{sku,qty,proof,parts})\n  }\n  return\n }\n const x=o.ops,p=o.price,id=o.id,a=m.action,total=p.total\n const post=(kind,actor,lines,details={})=>journal(s,kind,id,kind+':'+id,actor,lines,{rider:x.rider,...details})\n const reserve=items=>{for(const [k,g] of Object.entries(items)){\n  s.stock[k]+=o.items[k]-g;check(s.stock[k]>=0,'المخزون مش كفاية')\n }}\n if(a==='begin'&&o.status===0){o.status=1;return}\n if(a==='weigh'&&o.status===1&&!x.ready&&!x.pending){\n  const weights=m.items\n  check(weights&&Object.keys(weights).length===Object.keys(o.items).length&&Object.keys(o.items).every(k=>Number.isInteger(weights[k])&&weights[k]>=0&&weights[k]<=50000),'راجع الأوزان بالجرام')\n  const sub=value(weights)\n  check(sub>=20000,'الوزن النهائي أقل من ٢٠٠ ج قبل الخصم. راجع الكميات')\n  const fee=Math.round(sub*.015),off=Math.round(p.off*Math.min(1,sub/p.sub))\n  reserve(weights)\n  if(Object.keys(weights).some(k=>weights[k]!==o.items[k])){\n   x.version++;x.pending={items:weights,price:{...p,sub,fee,off,total:sub+fee+p.delivery-off+(p.gratuity||0)}}\n   for(const k in weights)s.stock[k]-=Math.max(0,o.items[k]-weights[k])\n  }else x.ready=true\n  return\n }\n if(a==='review'&&x.pending&&x.version===m.version&&typeof m.accept==='boolean'){\n  const q=x.pending\n  for(const k in o.items)s.stock[k]+=Math.max(o.items[k],q.items[k])-(m.accept?q.items[k]:o.items[k])\n  if(m.accept){x.original={items:o.items,price:p};o.items=q.items;o.price=q.price;x.ready=true}\n  x.rejected=!m.accept;delete x.pending;return\n }\n if(a==='dispatch'&&o.status===1&&x.ready&&!x.rider){\n  check(['أحمد','عمر'].includes(m.rider)&&[m.pack,m.freight,m.overhead].every(money),'راجع الطيّار والمصاريف')\n  Object.assign(x,{rider:m.rider,pack:m.pack,freight:m.freight,overhead:m.overhead,assignedAt:new Date().toISOString()});return\n }\n if(a==='pickup'&&o.status===1&&x.rider&&!x.pickedAt){x.pickedAt=new Date().toISOString();o.status=2;return}\n if(a==='arrive'&&o.status===2&&!x.arrivedAt){x.arrivedAt=new Date().toISOString();return}\n if((['issue','unreachable'].includes(a)&&o.status===2)||(a==='unpaid'&&o.status===3&&!x.claim&&!o.paid)){\n  x.alert={issue:'مشكلة توصيل',unreachable:'العميل مش بيرد',unpaid:'لم يتم التحصيل'}[a];return\n }\n if(a==='handover'&&o.method==='cod'&&o.paid&&!x.deposit&&!x.requestedAt){\n  x.requestedAt=new Date().toISOString();return\n }\n if(a==='deliver'&&o.status===2){\n  const parts=Object.entries(o.items).flatMap(([sku,g])=>allocate(book.lots.filter(l=>l.sku===sku),g))\n  x.cost=parts.reduce((n,l)=>n+l.cost,0)\n  const tip=p.gratuity||0,expense=x.pack+x.freight+x.overhead\n  x.net=total-tip-x.cost-expense\n  post('invoice','الطيّار',[['due',total],['sales',-total+tip],['tipsPending',-tip],['stock',-x.cost],['cogs',x.cost],['pack',x.pack],['rider',x.freight],['overhead',x.overhead],['payable',-expense]],{parts})\n  o.status=3;return\n }\n const cash=o.method==='cod'\n if(a==='claim'&&cash&&o.status===3&&!x.claim&&!o.paid){\n  requireProof();check(m.amount===total,'المبلغ مختلف عن الفاتورة');x.claim=proof;delete x.alert;return\n }\n if(a==='collect'&&o.status===3&&!o.paid){\n  check(m.amount===total,'المبلغ مختلف عن الفاتورة')\n  if(cash)check(x.claim&&proof===x.claim,'راجع إيصال الطيّار')\n  else requireProof()\n  o.ref=proof;o.paid=true;o.tip=p.gratuity||0\n  post(cash?'cash':'transfer','الكاشير',[[cash?'courierCash':'bank',total],['due',-total],['tipsPending',o.tip],['tipsDue',-o.tip]],{proof});return\n }\n if(a==='settle'&&cash&&o.paid&&x.requestedAt&&!x.deposit){\n  requireProof();check(m.amount===total,'التوريد لازم يطابق العهدة كاملة')\n  x.deposit=proof;x.settledAt=new Date().toISOString();post('deposit','الكاشير',[['drawer',total],['courierCash',-total]],{proof});return\n }\n throw Error('الحالة اتغيّرت. راجع الطلب')\n}\n\n// Called inside transact. All amounts in piastres, all weights in grams.\nfunction reverseOrder(s,m,o){\n check(o&&!o.closed,'طلب غير متاح')\n const x=o.ops,a=m.action,p=o.price,book=finance(s),r=o.returned\n const reason=()=>{check(typeof m.reason==='string'&&m.reason.trim()&&m.reason.length<=120,'اكتب السبب');return m.reason.trim()}\n function release(){\n  for(const [sku,g] of Object.entries(o.items))s.stock[sku]+=Math.max(g,x.pending?.items[sku]||0)\n  if(p.oid)s.offers.find(f=>f.id===p.oid).used--\n  delete x.pending\n }\n if(a==='cancel'){\n  check(o.status<2,'الطلب خرج للتوصيل')\n  o.closed='ملغي';o.reason=reason();release();return\n }\n if(a==='refuse'){\n  check(o.status===2&&!x.refused,'راجع حالة التوصيل')\n  x.refused=reason();return\n }\n if(a==='receive'){\n  check(o.status===2&&x.refused&&typeof m.fit==='boolean','راجع استلام المرتجع')\n  release()\n  if(!m.fit)for(const [sku,qty] of Object.entries(o.items))if(qty)operate(s,{action:'waste',sku,qty,ref:'LOSS-'+o.id+'-'+sku})\n  journal(s,'failedDelivery',o.id,'failed:'+o.id,'المخزن',[['pack',x.pack],['rider',x.freight],['overhead',x.overhead],['payable',-x.pack-x.freight-x.overhead]],{fit:m.fit})\n  o.closed='مرفوض عند الباب';return\n }\n check(o.paid&&o.status===3,'راجع التسليم والتحصيل أولا')\n if(a==='return'){\n  check(!r&&m.items&&Object.keys(m.items).length&&Object.entries(m.items).every(([k,g])=>Object.hasOwn(o.items,k)&&Number.isInteger(g)&&g>0&&g<=o.items[k]),'راجع الكميات أو الطلب السابق')\n  const base=value(m.items)\n  const amount=Math.round((p.sub-p.off+p.fee)*base/p.sub)\n  check(amount>0&&amount<=p.total-p.delivery-(p.gratuity||0),'قيمة غير صحيحة')\n  o.returned={items:m.items,amount,reason:reason(),stage:'requested'};return\n }\n if(a==='deny'){\n  check(r?.stage==='requested','لا يوجد طلب مفتوح')\n  r.stage='denied';r.note=reason();return\n }\n if(a==='inspect'){\n  check(r?.stage==='requested'&&typeof m.fit==='boolean','راجع حالة الفحص')\n  let cost=0\n  const parts=book.journal.find(e=>e.order===o.id&&e.kind==='invoice').details.parts\n  if(m.fit)for(const [sku,qty] of Object.entries(r.items)){\n   const original=parts.filter(t=>book.lots.find(l=>l.ref===t.lot).sku===sku).reduce((n,t)=>n+t.cost,0)\n   const credit=Math.round(original*qty/o.items[sku])\n   cost+=credit;s.stock[sku]+=qty\n   book.lots.push({ref:'restock:'+o.id+':'+sku,sku,remaining:qty,value:credit})\n  }\n  // Unsaleable goods stay expensed in COGS, never deducted twice.\n  journal(s,'return',o.id,'return:'+o.id,'المخزن',[['sales',r.amount],['refundDue',-r.amount],['stock',cost],['cogs',-cost]],{fit:m.fit,items:r.items})\n  x.net+=cost-r.amount\n  Object.assign(r,{stage:'due',fit:m.fit});return\n }\n check(a==='refund'&&r?.stage==='due'&&m.amount===r.amount,'راجع قيمة الرد المستحق')\n const cash=o.method==='cod',proof=String(m.ref||'').trim().toUpperCase()\n check(!cash||x.deposit,'ورّد العهدة كاملة قبل رد الكاش')\n check(/^[A-Z0-9_-]{3,35}$/.test(proof)&&!s.orders.some(t=>t.ops.claim===proof)&&!book.journal.some(e=>e.details.proof===proof),'مرجع مكرر أو غير صالح')\n journal(s,'refund',o.id,'refund:'+o.id,'الكاشير',[['refundDue',r.amount],[cash?'drawer':'bank',-r.amount]],{proof})\n r.stage='refunded'\n}\n\n if(!data){\n  const {offers,stock}=seedState()\n  return {orders:[],offers,stock}\n }\n const bad='راجع بيانات التجربة',stale='البيانات اتغيّرت، راجع الطلب تاني'\n const valid=(x,max)=>Number.isSafeInteger(x)&&x>=0&&x<=max\n const validItems=x=>x&&Object.entries(x).every(([k,g])=>by(k)&&valid(g,50000)&&g>0)\n const str=(x,n)=>typeof x==='string'&&x.trim()&&x.length<=n\n if(m.action==='cost')return value(m.items)\n const o=state.orders.find(x=>x.id===m.id)\n if(o?.closed)return 'الطلب مقفول'\n if(['cancel','refuse','receive','return','inspect','refund','deny'].includes(m.action))return reverseOrder(state,m,o)\n if(m.action==='place'||m.action==='quote'){\n  if(!str(m.key,64)||!validItems(m.items)||!Object.hasOwn(methods,m.method)||!str(m.addr?.name,60)||!str(m.addr.text,240))return bad\n  bag=m.items;inventory();state.coupon=m.coupon==='BADR10'?m.coupon:''\n  const {gratuity=0,slot=0,notes=[]}=m\n  if(![0,500,1000].includes(gratuity)||!valid(slot,2)||!Array.isArray(notes)||notes.length>3||notes.some(n=>!valid(n,2)))return bad\n  const all=state.orders\n  state.orders=all.filter(t=>t.owner===m.owner&&!t.closed)\n  const p=price(gratuity)\n  state.orders=all\n  if(m.action==='quote'){\n   delete state.coupon\n   if(p.sub<20000||selected().some(i=>bag[i.sku]>i.available))throw Error('راجع المخزون والحد الأدنى ٢٠٠ جنيه')\n   return p\n  }\n  if(!m.price||Object.keys(p).length!==Object.keys(m.price).length||Object.keys(p).some(k=>p[k]!==m.price[k]))return stale\n  if(state.orders.length>=400)return 'اكتمل عدد طلبات المعاينة'\n  operate(state,m)\n  const created=record(p,m.method,{name:m.addr.name,text:m.addr.text})\n  if(!created)return 'راجع الحد الأدنى والمخزون'\n  if(m.chat===true)created.chat=true;created.owner=m.owner;created.channel=m.channel;created.ops={version:0};created.key=m.key;created.slot=slot;created.notes=[...new Set(notes)]\n  delete state.coupon\n }else if(['buy','waste'].includes(m.action)||o?.ops&&m.action!=='tip'){\n  try{return operate(state,m,o)}catch(e){return e.message}\n }else if(m.action==='offer'){\n  const x=m.offer\n  if(!x||!valid(x.id,Number.MAX_SAFE_INTEGER)||!valid(x.type,5)||!str(x.title,38)||!validItems(x.items)||!valid(x.limit,100000)||!x.limit||typeof x.enabled!=='boolean'||!['كل الأماكن','العروض والمنتجات','صفحة العروض'].includes(x.where)||![x.start,x.end].every(t=>/^\\d{4}-\\d\\d-\\d\\d$/.test(t))||x.start>x.end||!valid(x.fixed,99999999)||!Number.isFinite(x.pct)||x.pct<0||x.pct>=100||(!x.fixed&&!x.pct)||(x.type!==5&&value(x.items)<=x.fixed)||(x.type===5&&x.fixed))return bad\n  const prev=state.offers.find(y=>y.id===x.id)\n  x.used=prev?.used||0\n  if(prev)Object.assign(prev,x);else state.offers.push(x)\n }else if(!o)return bad\n else if(m.action==='advance'&&o.status===m.from&&o.status<3)o.status++\n else if(m.action==='collect'&&o.status===3&&!o.paid){\n  const ref=String(m.ref||'').trim().toUpperCase()\n  if(!str(ref,35)||state.orders.some(x=>x.ref===ref))return 'اكتب مرجع جديد غير مكرر'\n  o.ref=ref;o.paid=true;o.tip=o.price.gratuity||0\n }else if(m.action==='tip'&&o.status===3&&o.paid&&!o.tip&&!o.price.gratuity&&[5,10].includes(m.amount)){\n  o.tip=m.amount*100\n  if(o.ops)journal(state,'extra',o.id,'extra:'+o.id,'العميل',[['extraDemo',o.tip],['tipsDue',-o.tip]],{rider:o.ops.rider})\n }\n else return stale\n}\n\n// Only the verified adapter supplies the sender. No permissions from message content.\nfunction command(body){\n let text=String(body||'').normalize('NFKC').trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/٫/g,'.').replace(/[ً-ْـ]/g,'').replace(/\\s+/g,' ')\n const suffix=text.match(/(?:^|\\s)(?:#|طلب رقم |طلب |رقم )(\\d{4,8})$/)\n let id=suffix?Number(suffix[1]):null\n if(suffix)text=text.slice(0,suffix.index).trim()\n const cases=new Map([['استلمت','pickup'],['استلمت الطلب','pickup'],['وصلت','arrive'],['تم التسليم','deliver'],['سلمت الطلب','deliver'],['العميل مش بيرد','unreachable'],['عندي مشكلة','issue'],['العميل رفض','refuse'],['لم يتم التحصيل','unpaid'],['طلباتي','orders'],['عهدتي','balance'],['وردت الفلوس','handover'],['خلصت الوردية','close']])\n const amt=text.match(/^(?:استلمت|حصلت|قبضت) (\\d{1,6})(?:\\.(\\d{1,2}))? (?:جنيه|ج|كاش)$/)\n if(amt)return {action:'claim',amount:+amt[1]*100+Number((amt[2]||'').padEnd(2,'0')),id}\n return {action:cases.get(text)||'unknown',id}\n}\n\nfunction processRider(s,who,e,cmd,mutate){\n const [role,name]=actors[who]\n ensure(role==='rider'&&typeof e.messageId==='string'&&/^[a-zA-Z0-9._:-]{1,160}$/.test(e.messageId)&&typeof e.text==='string'&&e.text.trim()&&e.text.length<=280,'رسالة غير صالحة',403)\n const history=s.riderInbox??=[]\n const prior=history.find(r=>r.messageId===e.messageId)\n if(prior){\n  ensure(prior.who===who&&prior.text===e.text,'تعارض في الرسالة')\n  return {...prior.result,replayed:true}\n }\n const open=s.orders.filter(o=>o.ops.rider===name&&!o.closed&&!o.ops.refused&&(!o.paid||o.method==='cod'&&!o.ops.deposit))\n const balance=()=>money(open.filter(o=>o.method==='cod'&&o.paid&&!o.ops.deposit).reduce((a,o)=>a+o.price.total,0))\n const pending=()=>money(open.filter(o=>o.ops.claim&&!o.paid).reduce((a,o)=>a+o.price.total,0))\n const now=new Date().toISOString()\n const {action:a,id,amount}=cmd\n let reply='',code='ok',order=null\n const numbers=open.map(o=>'#'+o.id).join('، ')\n if(a==='orders')reply=numbers?'طلباتك '+numbers:'مفيش طلبات مفتوحة'\n else if(a==='balance')reply='عهدتك المعتمدة '+balance()+' ج، وتحت المراجعة '+pending()+' ج'\n else if(a==='close')reply=open.length?'راجع الطلبات المفتوحة قبل إقفال الوردية '+numbers:'مفيش طلبات مفتوحة. العهدة صفر.'\n else if(a==='unknown'){code='clarify';reply='للاستلام اكتب استلمت #رقم الطلب. للتحصيل اكتب حصلت والمبلغ بالجنيه ورقم الطلب.'}\n else if(!id&&open.length>1){code='choose';reply='أنهي طلب؟ ابعت نفس الرسالة ومعاها رقم الطلب '+numbers}\n else {\n  const o=id?open.find(t=>t.id===id):open[0]\n  if(!o){code='unavailable';reply='مفيش طلب متاح ليك بالبيانات دي.'}\n  else{\n   order=o.id\n   const x=o.ops,p=o.price,m={action:a,id:order}\n   if(a==='claim'){m.ref='WA-'+order;m.amount=amount}\n   if(a==='refuse')m.reason='رفض العميل عند الباب'\n   if(a==='claim'&&o.method!=='cod'){code='bank';reply='التحويل يراجعه الكاشير بس.'}\n   else if(a==='claim'&&amount!==p.total){code='mismatch';reply='المبلغ مختلف. راجع الكاشير، مفيش تحصيل اتسجل.';x.alert='فرق تحصيل'}\n   else{\n    mutate(m,'rider-wa')\n    reply={pickup:'استلمت الشنطة. الطلب دلوقتي في الطريق.',arrive:'سجّلنا وصولك.',deliver:o.method==='cod'?'تم التسليم. مطلوب '+money(p.total)+' جنيه. ابعت «حصلت '+money(p.total)+' جنيه #'+order+'».':'تم التسليم. التحويل في انتظار مراجعة الكاشير.',claim:'إقرارك بـ'+money(p.total)+' جنيه وصل للكاشير للمراجعة.',handover:'طلب التوريد وصل للكاشير. العهدة لسه '+balance()+' جنيه لحد الاعتماد.',refuse:'رجّع الشنطة للمخزن للفحص.',issue:'سجلنا مشكلة للمراجعة.',unreachable:'سجلنا محاولة التواصل.',unpaid:'المبلغ لسه مستحق، راجع الكاشير.'}[a]\n   }\n   reply='#'+order+' • '+reply\n  }\n }\n const result={order,action:a,code,reply}\n history.push({messageId:e.messageId,who,text:e.text,result,at:now})\n s.outbox.push({to:who,text:reply,state:'local_only',at:Date.now()})\n return result\n}\n\n\n\n\n\n\nconst actors={home:['customer','B1'],neighbor:['customer','B2'],prep:['prep'],stock:['stock'],cash:['cash'],rider:['rider','أحمد'],other:['rider','عمر'],manager:['manager']}\nconst rights={\n customer:'place review cancel return tip draft',prep:'begin weigh dispatch',stock:'receive inspect buy waste',\n cash:'review quote place collect settle refund cancel',rider:'pickup arrive deliver claim refuse handover issue unreachable unpaid',manager:'offer deny'\n}\nfunction ensure(ok,message='غير مسموح',status=409){if(!ok)throw Object.assign(Error(message),{status})}\nconst money=n=>(n/100).toFixed(2)\nconst names={'tomato-firm':'طماطم جامدة','tomato-soft':'طماطم طرية',potato:'بطاطس',carrot:'جزر',orange:'برتقال',banana:'موز',onion:'بصل',zucchini:'كوسة',cucumber:'خيار'}\nconst lines=items=>Object.entries(items).map(([k,g])=>names[k]+' '+g+' جم').join('، ')\nconst amounts=p=>'أصناف '+money(p.sub)+' خصم '+money(p.off)+' خدمة '+money(p.fee)+' توصيل '+money(p.delivery)+' شكر '+money(p.gratuity||0)+' = '+money(p.total)+' جنيه'\nconst digest=({items,method,addr,price,gratuity=0,coupon='',slot=0,notes=[]})=>JSON.stringify([items,method,addr,price,gratuity,coupon,slot,notes])\nconst methodName={cod:'كاش',instapay:'إنستاباي',vodafone:'فودافون كاش'}\nfunction summary(d){\n const p=d.payload\n return lines(p.items)+' • '+methodName[p.method]+' • '+amounts(p.price)+' • صالح ١٠ دقائق من الإنشاء. للتأكيد اكتب موافق '+d.number+' V'+d.version+' بمبلغ '+money(p.price.total)\n}\nfunction project(s,who){\n const [role,id]=actors[who]\n if(role==='manager')return {finance:s.finance,stock:s.stock,offers:s.offers,orders:s.orders.map(({addr,owner,fingerprint,key,...o})=>o)}\n const orders=[]\n for(const o of s.orders){\n  if(role==='customer'&&o.owner!==id||role==='rider'&&(o.ops.rider!==id||o.status<1||o.closed))continue\n  const {status,closed,items,paid,returned,method,price,day,addr,tip,key,slot,notes}=o\n  const {ready,pending,version,refused,claim,deposit,rider}=o.ops\n  let v={id:o.id,status,closed,channel:o.channel}\n  if(role==='customer')Object.assign(v,{items,addr,paid,price,tip,returned,method,day,slot,notes,key,ops:{pending,version,refused}})\n  if(role==='prep')Object.assign(v,{items,ops:{ready,pending:!!pending,refused,rider}})\n  if(role==='stock')Object.assign(v,{items,returned,ops:{refused}})\n  if(role==='rider')Object.assign(v,{items,addr:status<=2?addr:undefined,notes,method,total:price.total,paid,ops:{requestedAt:o.ops.requestedAt,claim:!!claim,refused,settled:!!deposit}})\n  if(role==='cash')Object.assign(v,{items,price,paid,method,returned,ops:{alert:o.ops.alert,requestedAt:o.ops.requestedAt,pickedAt:o.ops.pickedAt,arrivedAt:o.ops.arrivedAt,claim,deposit,rider,...(o.owner===\"counter\"?{pending,version}:{})}})\n  orders.push(v)\n }\n const result={orders}\n if(['stock','customer','prep'].includes(role))result.stock=s.stock\n if(role==='customer')Object.assign(result,{offers:s.offers,messages:s.outbox.filter(x=>x.to===id).slice(-15).map(x=>x.text)})\n if(role==='cash')result.stock=s.stock\n if(role==='cash')result.custody=s.orders.filter(o=>o.method==='cod'&&o.paid&&!o.ops.deposit).reduce((n,o)=>n+o.price.total,0)\n return result\n}\nfunction run(row,who,input,wa=false,inferred=null,proposal=null){\n  ensure(Object.hasOwn(actors,who),'جلسة مطلوبة',403)\n  const [role,actorId]=actors[who],id=role==='cash'?'counter':actorId,s=JSON.parse(row.payload)\n  let extra={},dirty=false\n  function push(to,text){s.outbox.push({to,text,at:Date.now(),state:'local_only'})}\n  function mutate(m,channel='site'){\n   const a=m.action\n   ensure(rights[role].split(' ').includes(a),'الصلاحية غير متاحة',403)\n   const o=s.orders.find(t=>t.id===m.id)\n   if(!['place','quote','draft','buy','waste','offer'].includes(a)){\n    ensure(o&&(role!=='customer'||o.owner===id)&&(role!=='rider'||o.ops.rider===id),'طلب غير متاح',403)\n    if(role==='cash'&&a==='review')ensure(o.owner==='counter','العميل لازم يعتمد الوزن',403)\n    ensure(!o.ops.refused||a==='receive','ارجع الشنطة للمخزن')\n   }else ensure(m.id===undefined,'رقم غير متوقع')\n   if(['buy','waste','offer'].includes(a))ensure(row.rev===m.rev,'حدّث الشاشة')\n   if(['place','draft','quote'].includes(a)){\n    ensure(typeof m.key==='string'&&m.key.length&&m.key.length<=64,'مفتاح الطلب مطلوب')\n    if(a==='quote'){const p=transact(s,{...m,action:'quote',owner:'counter'});ensure(typeof p==='object','راجع بيانات السلة');extra.quote=p;return}\n    const prior=s.orders.find(t=>t.owner===id&&t.key===m.key)\n    if(prior){ensure(prior.fingerprint===digest(m),'بيانات مختلفة لنفس الطلب');return prior}\n    const active=s.drafts.find(d=>d.owner===id&&d.key===m.key&&!d.used)\n    if(a==='place'&&active)ensure(!active.void&&active.hash===digest(m)&&Date.now()<active.exp,'راجع النسخة الحالية')\n    if(a==='draft'){\n     const price=transact(s,{...m,action:'quote',owner:id})\n     ensure(typeof price==='object','بيانات غير سليمة')\n     const prev=s.drafts.find(d=>d.owner===id&&d.key===m.key)\n     if(prev){ensure(!prev.used&&prev.exp>Date.now()&&prev.hash===digest({...m,price}),'راجع المسودة');extra.draft=prev;return}\n     const draft={number:'L-'+randomBytes(5).toString('hex'),owner:id,key:m.key,hash:digest({...m,price}),version:1,exp:Date.now()+600000,payload:{items:m.items,price,method:m.method,key:m.key,addr:m.addr,gratuity:m.gratuity,coupon:m.coupon,slot:m.slot,notes:m.notes}}\n     s.drafts.push(draft);extra.draft=draft;dirty=true;return\n    }\n   }\n   if(a==='tip')ensure(!o.returned,'راجع المرتجع أولًا')\n   if(a==='weigh')ensure(Object.values(m.items||{}).every(g=>g>0),'اطلب تعديل الأصناف بدل تصفير الوزن')\n   const error=transact(s,{...m,owner:id,channel})\n   ensure(!error,error)\n   const t=a==='place'?s.orders[0]:o\n   if(a==='place'){t.fingerprint=digest(m);if(s.chats?.[id]?.code&&s.drafts.some(d=>d.number===s.chats[id].code&&d.key===m.key))delete s.chats[id];for(const d of s.drafts)if(d.key===m.key&&d.owner===id)d.used=true}\n   if(t){\n    const q=t.ops.pending\n    const status={place:'اتأكد',begin:'بدأ التجهيز',weigh:q?lines(q.items)+' '+amounts(q.price)+' • موافق L-'+t.id+' V'+(1+t.ops.version)+' بمبلغ '+money(q.price.total):'جاهز',review:m.accept?'تم اعتماد الوزن':'رجع للتجهيز',dispatch:'بانتظار استلام الطيار',pickup:'خرج للتوصيل',arrive:'الطيار وصل',deliver:'اتسلّم',collect:'اتأكد التحصيل',cancel:'اتلغى',refuse:'بانتظار استلام المخزن',receive:'استلم المخزن',return:'المرتجع تحت المراجعة',inspect:'رد مستحق '+money(t.returned?.amount||0),refund:'تم رد المبلغ',deny:'الطلب مرفوض '+(t.returned?.note||''),tip:'شكرًا ليك'}\n    if(a==='dispatch')push(t.ops.rider==='أحمد'?'rider':'other','طلب #'+t.id+' جاهز. اكتب استلمت #'+t.id)\n    if(a==='collect'&&t.method==='cod')push(t.ops.rider==='أحمد'?'rider':'other','اعتمدنا '+money(t.price.total)+' جنيه في عهدتك للطلب #'+t.id)\n    if(a==='settle')push(t.ops.rider==='أحمد'?'rider':'other','تم اعتماد توريد الطلب #'+t.id)\n    if(status[a])push(t.owner,'طلب '+t.id+' • '+status[a])\n   }\n   s.audit.push({who,channel,action:a,id:t?.id,at:Date.now()});dirty=true;return t\n  }\n  if(input){if(wa&&role==='rider'){\n   const rider=processRider(s,who,input,command(input.text),mutate)\n   extra={rider};dirty=!rider.replayed\n  }else if(wa)throw Error(\"rider only\");else mutate(input,role==='cash'?'pos':'site')}\n  return {next:dirty?JSON.stringify(s):null,rev:row.rev+Number(dirty),role,data:project(s,who),...extra}\n}\n\nconst row={rev:1,payload:JSON.stringify({...transact(),drafts:[],inbox:[],outbox:[],audit:[]})}\nfunction call(actor,m,wa=false){\n const v=run(row,actor,m,wa)\n if(v.next){row.payload=v.next;row.rev=v.rev}\n return v\n}\nconst items={'tomato-firm':1000,cucumber:4250}\nconst draft={key:'TOMO-R-1',addr:{name:'بيت تجريبي',text:'مدينة بدر • عنوان وهمي'},items,method:'cod',gratuity:500}\nconst price=call('home',{...draft,action:'draft'}).draft.payload.price\nconst id=call('home',{...draft,action:'place',price}).data.orders[0].id\nconst step=(actor,action,p={})=>call(actor,{id,action,...p})\nstep('prep','begin')\nstep('prep','weigh',{items})\nstep('prep','dispatch',{rider:'أحمد',pack:500,freight:2000,overhead:300})\nconst history=[]\nconst record=(event,reply)=>{\n const cashier=call('cash').data,admin=call('manager').data,o=admin.orders[0]\n const sum=k=>admin.finance.journal.flatMap(j=>j.lines).reduce((n,[account,amount])=>n+(account===k?amount:0),0)\n if(sum('courierCash')!==cashier.custody)throw Error('Custody mismatch')\n history.push({event,reply,status:o.status,paid:o.paid,custody:cashier.custody/100,drawer:sum('drawer')/100,due:sum('due')/100,tip:-sum('tipsDue')/100})\n}\nrecord('التجهيز','الطلب جاهز لأحمد، بانتظار الاستلام')\nfor(const {json:e} of $input.all()){\n const r=call(e.actor,{text:e.text,messageId:e.messageId},true).rider\n if(r.action!==e.cmd.action)throw Error('Command mismatch')\n record(e.text,r.reply)\n // Only this isolated fixture models independent cashier button clicks.\n if(r.action==='claim'&&r.code==='ok'&&!r.replayed){\n  const claim=call('cash').data.orders[0].ops.claim\n  step('cash','collect',{ref:claim,amount:price.total})\n  record('الكاشير التجريبي','اعتمد إقرار التحصيل')\n }\n if(r.action==='handover'&&r.code==='ok'&&!r.replayed){\n  step('cash','settle',{ref:'TEST-DEPOSIT-01',amount:price.total})\n  record('الكاشير التجريبي','استلم المبلغ واعتمد التوريد')\n }\n}\nconst admin=call('manager').data\nreturn [{json:{id,mode:'synthetic only',total:price.total/100,history,inventory:admin.stock.cucumber,entries:admin.finance.journal.filter(j=>j.order===id).map(j=>j.kind)}}]\n"
+      }
+    },
+    {
+      "id": "rider-6",
+      "name": "Reconcile dashboard and custody",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1800,
+        150
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const x=$input.first().json\nconst end=x.history.at(-1)\nif(end.custody!==0||end.due!==0||end.drawer!==x.total||x.entries.join(',')!=='invoice,cash,deposit'||!end.paid||x.history.find(t=>t.event==='وردت الفلوس')?.custody!==x.total)throw Error('Review settlement')\nreturn [{json:{...x,verified:true}}]"
+      }
+    },
+    {
+      "id": "rider-7",
+      "name": "Read signed Tomo inbox",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        -150
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:18789/pending",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Tomo-Sandbox",
+              "value": "fixtures-only"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 20
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "rider-8",
+      "name": "Validate rider • local queue",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        -150
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Only the verified adapter supplies the sender. No permissions from message content.\nfunction command(body){\n let text=String(body||'').normalize('NFKC').trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/٫/g,'.').replace(/[ً-ْـ]/g,'').replace(/\\s+/g,' ')\n const suffix=text.match(/(?:^|\\s)(?:#|طلب رقم |طلب |رقم )(\\d{4,8})$/)\n let id=suffix?Number(suffix[1]):null\n if(suffix)text=text.slice(0,suffix.index).trim()\n const cases=new Map([['استلمت','pickup'],['استلمت الطلب','pickup'],['وصلت','arrive'],['تم التسليم','deliver'],['سلمت الطلب','deliver'],['العميل مش بيرد','unreachable'],['عندي مشكلة','issue'],['العميل رفض','refuse'],['لم يتم التحصيل','unpaid'],['طلباتي','orders'],['عهدتي','balance'],['وردت الفلوس','handover'],['خلصت الوردية','close']])\n const amt=text.match(/^(?:استلمت|حصلت|قبضت) (\\d{1,6})(?:\\.(\\d{1,2}))? (?:جنيه|ج|كاش)$/)\n if(amt)return {action:'claim',amount:+amt[1]*100+Number((amt[2]||'').padEnd(2,'0')),id}\n return {action:cases.get(text)||'unknown',id}\n}\n\nreturn $input.all().map(({json:e})=>{\n const actor=new Map([['SYN-R1','rider'],['SYN-R2','other']]).get(e.from)\n if(!actor||!e.messageId||typeof e.text!=='string'||!e.text.trim()||e.text.length>280)throw Error('Invalid synthetic event')\n return {json:{...e,actor,cmd:command(e.text)}}\n})\n"
+      }
+    },
+    {
+      "id": "rider-9",
+      "name": "Apply to isolated POS and dashboard",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1500,
+        -150
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:18789/apply",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Tomo-Sandbox",
+              "value": "fixtures-only"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 20
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}"
+      }
+    }
+  ],
+  "connections": {
+    "Manual • DEV only": {
+      "main": [
+        [
+          {
+            "node": "Mode • offline on shared host",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mode • offline on shared host": {
+      "main": [
+        [
+          {
+            "node": "Isolated local bridge enabled?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic Tomo WhatsApp messages": {
+      "main": [
+        [
+          {
+            "node": "Rider identity and Egyptian commands",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rider identity and Egyptian commands": {
+      "main": [
+        [
+          {
+            "node": "Tomo orders and cashier • isolated rehearsal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tomo orders and cashier • isolated rehearsal": {
+      "main": [
+        [
+          {
+            "node": "Reconcile dashboard and custody",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read signed Tomo inbox": {
+      "main": [
+        [
+          {
+            "node": "Validate rider • local queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate rider • local queue": {
+      "main": [
+        [
+          {
+            "node": "Apply to isolated POS and dashboard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Isolated local bridge enabled?": {
+      "main": [
+        [
+          {
+            "node": "Read signed Tomo inbox",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Synthetic Tomo WhatsApp messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
