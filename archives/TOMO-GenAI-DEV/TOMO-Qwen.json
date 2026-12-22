@@ -1,0 +1,154 @@
+{
+  "id": "TomoBadrQwenDev1",
+  "name": "TOMO | Egyptian WhatsApp • isolated queue",
+  "active": false,
+  "nodes": [
+    {
+      "id": "tomo-step-0",
+      "name": "Run private batch",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "tomo-step-1",
+      "name": "Read verified inbox",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:18787/local/tomo/pending",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Tomo-Fixture",
+              "value": "synthetic-only"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 90000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "tomo-step-2",
+      "name": "Egyptian Qwen • verify quantities",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        600,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://127.0.0.1:18787/local/tomo/understand?seq={{ $json.seq }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Tomo-Fixture",
+              "value": "synthetic-only"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 90000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "tomo-step-3",
+      "name": "Apply to cart and ledger",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://127.0.0.1:18787/local/tomo/apply?seq={{ $json.seq }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Tomo-Fixture",
+              "value": "synthetic-only"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 90000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 5
+            }
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Run private batch": {
+      "main": [
+        [
+          {
+            "node": "Read verified inbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read verified inbox": {
+      "main": [
+        [
+          {
+            "node": "Egyptian Qwen • verify quantities",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Egyptian Qwen • verify quantities": {
+      "main": [
+        [
+          {
+            "node": "Apply to cart and ledger",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none"
+  }
+}

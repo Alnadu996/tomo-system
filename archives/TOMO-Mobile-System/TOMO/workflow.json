@@ -1,0 +1,167 @@
+{
+  "id": "TomoLocalDraft01",
+  "name": "TOMO | local synthetic WhatsApp draft",
+  "active": false,
+  "nodes": [
+    {
+      "id": "tomo-00",
+      "name": "Synthetic Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "tomo-fixture-only",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "39151d19-c503-47e4-a15c-22f342ae3015"
+    },
+    {
+      "id": "tomo-01",
+      "name": "Persist inbox",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8787/api/relay/accept",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.LIBA_RELAY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": {
+          "timeout": 10000
+        }
+      }
+    },
+    {
+      "id": "tomo-02",
+      "name": "Acknowledge after commit",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ {code:$json.code,id:$json.id ?? null} }}",
+        "options": {
+          "responseCode": "={{ Number($json.http) }}"
+        }
+      }
+    },
+    {
+      "id": "tomo-03",
+      "name": "Only accepted fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const a=$('Persist inbox').first().json;return a.http===200?[{json:{id:a.id}}]:[];"
+      }
+    },
+    {
+      "id": "tomo-04",
+      "name": "Apply rules and mock outbox",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8787/api/relay/work",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.LIBA_RELAY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {id:$json.id} }}",
+        "options": {
+          "timeout": 10000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Synthetic Webhook": {
+      "main": [
+        [
+          {
+            "node": "Persist inbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Persist inbox": {
+      "main": [
+        [
+          {
+            "node": "Acknowledge after commit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Acknowledge after commit": {
+      "main": [
+        [
+          {
+            "node": "Only accepted fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only accepted fixture": {
+      "main": [
+        [
+          {
+            "node": "Apply rules and mock outbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {}
+}
