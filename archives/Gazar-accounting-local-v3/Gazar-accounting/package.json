@@ -1,0 +1,1 @@
+{"name":"gazar-private-staging","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","dev":"node scripts/local.mjs"}}

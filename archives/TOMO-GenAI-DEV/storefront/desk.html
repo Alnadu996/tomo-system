@@ -1,0 +1,92 @@
+<!doctype html><html lang=ar dir=rtl><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>تومو • تجربة بدر</title><script src=session.js></script>
+<style>*{box-sizing:border-box}body{margin:auto;background:#faf5e7;color:#104633;max-width:640px;font:17px/1.7 Arial}header,main{padding:18px}header{background:#104633;color:#fff2bb;border-radius:0 0 28px 28px}h2,p,h3{margin:6px 0}section{padding:16px;background:white;margin-bottom:14px;border-radius:20px;overflow-wrap:anywhere}button,a,input,textarea{font:inherit;border-radius:13px;border:none;display:inline-block;margin:3px;padding:9px 13px}button,a{background:#104633;color:white;cursor:pointer;text-decoration:none}textarea,input{background:#f5f1df;width:96%}small{display:block}button.alt{background:#aa381e}#note{position:sticky;top:0;background:#ffdf94;padding:5px;text-align:center;font-weight:bold}#feed p{background:#e5f3df;border-radius:14px;padding:10px}summary{cursor:pointer}b{font-weight:bold;color:#a63c23}</style>
+<header>تومو　/　بدر • تجربة محلية فقط<h2 id=title>جاري فتح الجلسة</h2>مفيش رسائل أو مدفوعات حقيقية</header>
+<div id=note></div><main><section id=wa hidden><a href="/">افتح المتجر</a><h3>واتساب التجريبي</h3><small>اكتب الأصناف وبعدها العنوان في مدينة بدر وطريقة الدفع. لتغيير وسيلة الدفع أو الشكر راجع الأمثلة.</small><details><summary>صيغ الرسائل</summary>استبدل L-code برقم المسودة اللي ظهر في الرد. أي تغيير محتاج موافقة على نسخة جديدة.<br>الدفع L-code إنستاباي<br>اشكر الطيار L-code 5<br>متابعة 1001<br>الغاء 1001<br>مرتجع 1001 كيلو خيار</details><div id=feed></div><textarea id=msg rows=2>عايز كيلو طماطم جامدة، و4.25 كيلو خيار</textarea><button id=send>إرسال محلي</button><button id=fill>اكتب آخر موافقة</button></section><div id=summary></div><div id=orders></div></main>
+<script>
+const el=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';'),cash=n=>(n/100).toFixed(2)+' ج'
+const labels={customer:'العميل',stock:'المخزن',manager:'الإدارة',cash:'الكاشير',prep:'التجهيز',rider:'الطيار'},status=['اتأكد','تحت التجهيز','مع الطيار','اتسلّم']
+const names={'tomato-firm':'طماطم جامدة','tomato-soft':'طماطم طرية',potato:'بطاطس',carrot:'جزر',orange:'برتقال',banana:'موز',onion:'بصل',zucchini:'كوسة',cucumber:'خيار'}
+const items=x=>Object.entries(x||{}).map(([k,g])=>names[k]+' '+g+' جم').join(' • ')
+let rev=0,role,data,busy=false
+el('msg').value=sessionStorage.linkDraft||el('msg').value
+async function update(body,wa=false){
+ if(busy)return;busy=true
+ try{
+ const res=await fetch(wa?'/api/wa':'/api/demo'+(body?'':'?rev='+rev),body?{method:'POST',body:JSON.stringify(body)}:{})
+ const v=await res.json()
+ if(!res.ok)throw Error(v.error||'راجع الجلسة')
+ if(body)el('note').textContent=v.rejected?'راجع الرد':wa?'اتسجلت الرسالة محليًا':'اتسجلت الحركة'
+ if(wa){delete sessionStorage.linkDraft;el('msg').value=''}
+ if(v.data){rev=v.rev;role=v.role;data=v.data;draw()}
+ }catch(e){el('note').textContent=e.message}finally{busy=false}
+}
+el('send').onclick=()=>update({messageId:crypto.randomUUID(),text:el('msg').value},true)
+el('fill').onclick=()=>{const text=data.messages.at(-1)?.match(/موافق L-[a-z0-9]+ V[0-9]+ بمبلغ [0-9.]+/i)?.[0];if(text)el('msg').value=text;else el('note').textContent='مفيش عرض جديد'}
+function draw(){
+ el('title').textContent=labels[role]
+ el('wa').hidden=role!=='customer'
+ el('feed').innerHTML=(data.messages||[]).slice(-4).map(t=>'<p>'+esc(t)+'</p>').join('')
+ let head=''
+ if(role==='cash')head='<section>عهدة الطيارين المفتوحة <b>'+cash(data.custody)+'</b></section>'
+ if(role==='stock'||role==='manager')head='<section>المتاح بالجرام<p>'+items(data.stock)+'</p></section>'
+ if(role==='manager'){
+ const lines=(data.finance?.journal||[]).flatMap(r=>r.lines),sum=k=>lines.reduce((n,[a,v])=>a===k?n+v:n,0)
+ head+='<a href="/#admin">إدارة العروض</a><section>نتيجة التشغيل '+cash(-['sales','cogs','rider','pack','overhead','waste'].reduce((n,k)=>n+sum(k),0))+'<p>العهدة '+cash(sum('courierCash'))+' • درج '+cash(sum('drawer'))+' • تحويل '+cash(sum('bank'))+' • رد مستحق '+cash(-sum('refundDue'))+'</p></section>'
+ }
+ if(role==='stock')head+='<button onclick="stockMove(true)">شراء</button><button onclick="stockMove(false)">هالك</button>'
+ el('summary').innerHTML=head
+ el('orders').innerHTML=data.orders.map(o=>{
+ const x=o.ops||{},r=o.returned,cod=o.method==='cod'
+ let s='<section><h3>#'+o.id+'　'+(o.closed|| (x.refused?'راجع للمخزن':status[o.status]))+'</h3>'+items(o.items)
+ if(o.addr)s+='<p>'+esc(o.addr.text)+'</p>'
+ if(o.price||o.total)s+='<p>'+cash(o.price?.total||o.total)+' • '+({cod:'كاش',instapay:'إنستاباي',vodafone:'فودافون كاش'})[o.method]+' • '+(o.paid?'مدفوع':'لم يُحصّل')+'</p>'
+ if(r)s+='<p>مرتجع '+items(r.items)+' • '+cash(r.amount)+' • '+({requested:'بانتظار الفحص',due:'رد مستحق',denied:'مرفوض',refunded:'تم الرد'})[r.stage]+' • '+esc(r.reason)+' '+esc(r.note||'')+'</p>'
+ function act(k,label){s+='<button onclick="step('+o.id+',\''+k+'\')">'+label+'</button>'}
+ if(o.closed)return s+'</section>'
+ if(role==='customer'&&o.status<2||role==='cash'&&o.status<2)act('cancel','إلغاء')
+ if(role==='customer'&&o.paid&&!r){act('return','مرتجع جزئي');act('all','إرجاع كل الأصناف')}
+ if(role==='customer'&&x.pending)s+='<p>راجع الوزن والمبلغ في المتجر أو آخر رسالة.</p>'
+ if(role==='prep'&&!o.status)act('begin','ابدأ')
+ if(role==='prep'&&o.status===1){if(x.ready)act('dispatch','تسليم للطيار');else if(x.pending)s+=' في انتظار العميل';else act('weigh','تسجيل الوزن')}
+ if(role==='rider'&&!x.refused&&o.status===2){act('deliver','تم التسليم');act('refuse','رفض عند الباب')}
+ if(role==='rider'&&o.status===3&&cod&&!x.claim)act('claim','إيصال الكاش')
+ if(role==='cash'){
+ if(o.status===3&&!o.paid&&(!cod||x.claim)){s+='<p>'+esc(x.claim||'تحقق من حركة الحساب أولًا')+'</p>';act('collect','اعتماد التحصيل يدويًا')}
+ if(cod&&o.paid&&!x.deposit)act('settle','توريد العهدة')
+ if(r?.stage==='due')act('refund','تأكيد رد المبلغ')
+ }
+ if(role==='stock'&&x.refused)act('receive','استلام المرفوض')
+ if(role==='stock'&&r?.stage==='requested')act('inspect','استلام وفحص المرتجع')
+ if(role==='manager'&&r?.stage==='requested')act('deny','رفض الطلب بسبب')
+ return s+'</section>'
+ }).join('')||'<section>مفيش طلبات ظاهرة للدور ده</section>'
+}
+function stockMove(buy){
+ const name=prompt('اسم الصنف زي المكتوب في القائمة'),sku=Object.keys(names).find(k=>names[k]===name)
+ if(!sku)return
+ const qty=Number(prompt('الوزن بالجرام')),amount=buy?Math.round(100*Number(prompt('التكلفة بالجنيه'))):0
+ const ref=prompt('مرجع العملية')
+ if(ref)update({action:buy?'buy':'waste',sku,qty,amount,ref,rev})
+}
+function step(id,a){
+ const o=data.orders.find(t=>t.id===id),m={action:a,id}
+ if(['cancel','refuse','return','all','deny'].includes(a)){m.reason=prompt('السبب');if(!m.reason)return}
+ if(['receive','inspect'].includes(a)){let result=prompt('اكتب صالح أو تالف بعد فحص كل الكمية');if(!['صالح','تالف'].includes(result))return;m.fit=result==='صالح'}
+ if(['weigh','return','all'].includes(a)){
+ m.items={}
+ for(let [k,g] of Object.entries(o.items)){
+ const val=a==='all'?g:prompt(names[k]+' بالجرام',a==='weigh'?g:0)
+ if(val===null)return
+ if(+val)m.items[k]=+val
+ }
+ if(a==='all')m.action='return'
+ }
+ if(a==='dispatch'){m.rider=prompt('الطيار أحمد أو عمر','أحمد');if(!m.rider)return;Object.assign(m,{pack:500,freight:2000,overhead:300})}
+ if(['claim','settle','refund','collect'].includes(a)){
+ m.ref=prompt('مرجع العملية',a==='collect'?o.ops.claim||'':'');if(!m.ref)return
+ m.amount=Math.round(100*Number(prompt('المبلغ الفعلي بالجنيه')))
+ }
+ update(m)
+}
+update();setInterval(()=>update(),1200)
+</script></html>
