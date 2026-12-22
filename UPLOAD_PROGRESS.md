@@ -11,6 +11,12 @@
 حُوّلت أوزان النموذج المضمن في TOMO-Generative.json إلى أعداد صحيحة بدل الترميز النصي، مع الاحتفاظ بمعاملات القياس.
 
 
+- الجزء 4 • 12 ملفًا • f6af1e2b283a3fba7c1f8cc8014f16c52e4ca773
+
+### ملاحظات التسليم
+
+ملفات SQL المشتركة مع محاكي بدر موجودة في Gazar-accounting-local-v3. استخدم المرجع المذكور بجانب كل مكرر عند تجهيز نسخة مستقلة. لم تُنفّذ الترحيلات.
+
 ### الجزء الثالث • ملفات البوتات
 
 اعتمدنا محاكي بدر لمي، وGazar-accounting-local-v3 لفرع جزر الذي يضيف الحسابات إلى v8، وfix للتشغيل المحلي وفق تقرير التسليم، وTOMO-Mobile-System لوصفات السلة، وTOMO-GenAI-DEV للتوليد. الاختيار حسب تسلسل الإصدارات والوظائف المتاحة في نسخة التسليم، لا حسب تاريخ فك الملفات.
@@ -27,12 +33,12 @@
 
 سُجل ملفا Gazar-storefront-revised.html وGazar-Customer-Journey.html للمراجعة الاحترازية. لم يظهر في النص المفحوص دليل على بيانات عملاء. يحتوي الملفان صورًا مضمنة تتطلب مراجعة منفصلة قبل رفع الموقع. شمل الاستبعاد بالامتداد جداول XLSX وCSV مثل orders.csv وقوائم الأسعار والتقويم، فلا يعني أن جميعها خاصة. لم يظهر في جرد التسليم ملف كود آخر مستبعد باسمه بسبب customer أو token.
 
-| القسم | تم | باقي | مكرر أو إصدار سابق |
+| القسم | تم | باقي | مكرر أو سابق أو مستبعد |
 |---|---:|---:|---:|
 | 1. الجرد والحماية | 2 | 0 | 0 |
 | 2. مسارات n8n | 16 | 0 | 0 |
 | 3. بوت الطلبات «مي» ووصفات «تاكل إيه النهارده» وملفات المحادثة | 24 | 0 | 64 |
-| 4. قاعدة البيانات والجداول | 0 | 63 | 0 |
+| 4. قاعدة البيانات والجداول | 12 | 0 | 51 |
 | 5. الكاشير والحسابات والتشغيل | 0 | 110 | 0 |
 | 6. الموقع والتطبيقات والاختبارات والأصول والنسخ السابقة | 0 | 644 | 0 |
 | 7. التسليم والاستبعادات | 0 | 2 | 0 |
@@ -154,69 +160,69 @@
 
 ## 4. قاعدة البيانات والجداول
 
-- باقي — `archives/Badr-Order-Simulator/badr-order-sim/drizzle/0000_staging.sql`
-- باقي — `archives/Badr-Order-Simulator/badr-order-sim/drizzle/0001_accounts.sql`
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/drizzle/0000_staging.sql`
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/drizzle/0001_accounts.sql`
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/drizzle/meta/_journal.json`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/drizzle/0000_staging.sql`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/drizzle/0001_accounts.sql`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/drizzle/meta/_journal.json`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/0000_staging.sql`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/0001_accounts.sql`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/meta/_journal.json`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/drizzle/0000_staging.sql`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/drizzle/0001_accounts.sql`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/drizzle/meta/_journal.json`
-- باقي — `archives/Gazar-connected-v3/Gazar-connected/drizzle/0000_staging.sql`
-- باقي — `archives/Gazar-connected-v3/Gazar-connected/drizzle/meta/_journal.json`
-- باقي — `archives/Gazar-v4/Gazar-v4/drizzle/0000_staging.sql`
-- باقي — `archives/Gazar-v4/Gazar-v4/drizzle/meta/_journal.json`
-- باقي — `archives/Gazar-v5/Gazar-v5/drizzle/0000_staging.sql`
-- باقي — `archives/Gazar-v5/Gazar-v5/drizzle/meta/_journal.json`
-- باقي — `archives/Gazar-v6/Gazar-v6/drizzle/0000_staging.sql`
-- باقي — `archives/Gazar-v6/Gazar-v6/drizzle/meta/_journal.json`
-- باقي — `archives/Gazar-v7/Gazar-v7/drizzle/0000_staging.sql`
-- باقي — `archives/Gazar-v7/Gazar-v7/drizzle/meta/_journal.json`
-- باقي — `archives/Gazar-v8/Gazar-v8/drizzle/0000_staging.sql`
-- باقي — `archives/Gazar-v8/Gazar-v8/drizzle/0001_accounts.sql`
-- باقي — `archives/Gazar-v8/Gazar-v8/drizzle/meta/_journal.json`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/badr.sql`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/schema.sql`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/tomo-a.sql`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/tomo-b.sql`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/tomo-c.sql`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/tomo-d.sql`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/tomo-e.sql`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/tomo-engine.sql`
-- باقي — `archives/TOMO-Badr-Local/drizzle/0000_tomo.sql`
-- باقي — `archives/TOMO-Mobile-System/TOMO/badr.sql`
-- باقي — `archives/TOMO-Mobile-System/TOMO/schema.sql`
-- باقي — `archives/TOMO-Mobile-System/TOMO/tomo-a.sql`
-- باقي — `archives/TOMO-Mobile-System/TOMO/tomo-b.sql`
-- باقي — `archives/TOMO-Mobile-System/TOMO/tomo-c.sql`
-- باقي — `archives/TOMO-Mobile-System/TOMO/tomo-d.sql`
-- باقي — `archives/TOMO-Mobile-System/TOMO/tomo-e.sql`
-- باقي — `archives/TOMO-Mobile-System/TOMO/tomo-engine.sql`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/schema.sql`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/tomo-a.sql`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/tomo-b.sql`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/tomo-c.sql`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/tomo-d.sql`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/tomo-e.sql`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/tomo-engine.sql`
-- باقي — `archives/TOMO-Rider-DEV/drizzle/0000_tomo.sql`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/schema.sql`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/tomo-a.sql`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/tomo-b.sql`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/tomo-c.sql`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/tomo-d.sql`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/tomo-e.sql`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/tomo-engine.sql`
-- باقي — `fix/dist/drizzle/0000_tomo.sql`
-- باقي — `fix/drizzle/0000_tomo.sql`
-- باقي — `lab/dist/drizzle/0000_tomo.sql`
-- باقي — `lab/drizzle/0000_tomo.sql`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/0000_staging.sql` — `archives/Badr-Order-Simulator/badr-order-sim/drizzle/0000_staging.sql`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/0001_accounts.sql` — `archives/Badr-Order-Simulator/badr-order-sim/drizzle/0001_accounts.sql`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/0000_staging.sql` — `archives/Gazar-accounting-local-v1/Gazar-accounting/drizzle/0000_staging.sql`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/0001_accounts.sql` — `archives/Gazar-accounting-local-v1/Gazar-accounting/drizzle/0001_accounts.sql`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/meta/_journal.json` — `archives/Gazar-accounting-local-v1/Gazar-accounting/drizzle/meta/_journal.json`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/0000_staging.sql` — `archives/Gazar-accounting-local-v2/Gazar-accounting/drizzle/0000_staging.sql`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/0001_accounts.sql` — `archives/Gazar-accounting-local-v2/Gazar-accounting/drizzle/0001_accounts.sql`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/meta/_journal.json` — `archives/Gazar-accounting-local-v2/Gazar-accounting/drizzle/meta/_journal.json`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/0000_staging.sql`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/0001_accounts.sql`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/meta/_journal.json`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/0000_staging.sql` — `archives/Gazar-accounting-v2-tested/Gazar-accounting/drizzle/0000_staging.sql`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/0001_accounts.sql` — `archives/Gazar-accounting-v2-tested/Gazar-accounting/drizzle/0001_accounts.sql`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/meta/_journal.json` — `archives/Gazar-accounting-v2-tested/Gazar-accounting/drizzle/meta/_journal.json`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/0000_staging.sql` — `archives/Gazar-connected-v3/Gazar-connected/drizzle/0000_staging.sql`
+- نسخة سابقة — `archives/Gazar-connected-v3/Gazar-connected/drizzle/meta/_journal.json`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/0000_staging.sql` — `archives/Gazar-v4/Gazar-v4/drizzle/0000_staging.sql`
+- نسخة سابقة — `archives/Gazar-v4/Gazar-v4/drizzle/meta/_journal.json`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/0000_staging.sql` — `archives/Gazar-v5/Gazar-v5/drizzle/0000_staging.sql`
+- نسخة سابقة — `archives/Gazar-v5/Gazar-v5/drizzle/meta/_journal.json`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/0000_staging.sql` — `archives/Gazar-v6/Gazar-v6/drizzle/0000_staging.sql`
+- نسخة سابقة — `archives/Gazar-v6/Gazar-v6/drizzle/meta/_journal.json`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/0000_staging.sql` — `archives/Gazar-v7/Gazar-v7/drizzle/0000_staging.sql`
+- نسخة سابقة — `archives/Gazar-v7/Gazar-v7/drizzle/meta/_journal.json`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/0000_staging.sql` — `archives/Gazar-v8/Gazar-v8/drizzle/0000_staging.sql`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/0001_accounts.sql` — `archives/Gazar-v8/Gazar-v8/drizzle/0001_accounts.sql`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/meta/_journal.json` — `archives/Gazar-v8/Gazar-v8/drizzle/meta/_journal.json`
+- نسخة سابقة — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/badr.sql`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/schema.sql` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/schema.sql`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/tomo-a.sql` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/tomo-a.sql`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/tomo-b.sql` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/tomo-b.sql`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/tomo-c.sql` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/tomo-c.sql`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/tomo-d.sql` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/tomo-d.sql`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/tomo-e.sql` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/tomo-e.sql`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/tomo-engine.sql` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/tomo-engine.sql`
+- مكرر مطابق • `fix/drizzle/0000_tomo.sql` — `archives/TOMO-Badr-Local/drizzle/0000_tomo.sql`
+- تم — `archives/TOMO-Mobile-System/TOMO/badr.sql`
+- تم — `archives/TOMO-Mobile-System/TOMO/schema.sql`
+- تم — `archives/TOMO-Mobile-System/TOMO/tomo-a.sql`
+- تم — `archives/TOMO-Mobile-System/TOMO/tomo-b.sql`
+- تم — `archives/TOMO-Mobile-System/TOMO/tomo-c.sql`
+- تم — `archives/TOMO-Mobile-System/TOMO/tomo-d.sql`
+- تم — `archives/TOMO-Mobile-System/TOMO/tomo-e.sql`
+- تم — `archives/TOMO-Mobile-System/TOMO/tomo-engine.sql`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/schema.sql` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/schema.sql`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/tomo-a.sql` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/tomo-a.sql`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/tomo-b.sql` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/tomo-b.sql`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/tomo-c.sql` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/tomo-c.sql`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/tomo-d.sql` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/tomo-d.sql`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/tomo-e.sql` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/tomo-e.sql`
+- نسخة سابقة — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/tomo-engine.sql`
+- مكرر مطابق • `fix/drizzle/0000_tomo.sql` — `archives/TOMO-Rider-DEV/drizzle/0000_tomo.sql`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/schema.sql` — `archives/TOMO-local-system-2026-12-16/TOMO/schema.sql`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/tomo-a.sql` — `archives/TOMO-local-system-2026-12-16/TOMO/tomo-a.sql`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/tomo-b.sql` — `archives/TOMO-local-system-2026-12-16/TOMO/tomo-b.sql`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/tomo-c.sql` — `archives/TOMO-local-system-2026-12-16/TOMO/tomo-c.sql`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/tomo-d.sql` — `archives/TOMO-local-system-2026-12-16/TOMO/tomo-d.sql`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/tomo-e.sql` — `archives/TOMO-local-system-2026-12-16/TOMO/tomo-e.sql`
+- نسخة سابقة — `archives/TOMO-local-system-2026-12-16/TOMO/tomo-engine.sql`
+- مكرر مطابق • `fix/drizzle/0000_tomo.sql` — `fix/dist/drizzle/0000_tomo.sql`
+- تم — `fix/drizzle/0000_tomo.sql`
+- مكرر مطابق • `fix/drizzle/0000_tomo.sql` — `lab/dist/drizzle/0000_tomo.sql`
+- مكرر مطابق • `fix/drizzle/0000_tomo.sql` — `lab/drizzle/0000_tomo.sql`
 
 ## 5. الكاشير والحسابات والتشغيل
 
