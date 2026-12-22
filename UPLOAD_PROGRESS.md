@@ -5,11 +5,12 @@
 ## سجل الرفع
 
 - الجرد والحماية — 3e822b533b76de35e61d2dd168d1d85de8078258
+- مسارات n8n (أ) — 3673148a3605e5c24c174256c987bc8472e165ad
 
 | القسم | تم | باقي |
 |---|---:|---:|
 | 1. الجرد والحماية | 2 | 0 |
-| 2. مسارات n8n | 0 | 16 |
+| 2. مسارات n8n | 8 | 8 |
 | 3. بوت الطلبات «مي» ووصفات «تاكل إيه النهارده» وملفات المحادثة | 0 | 88 |
 | 4. قاعدة البيانات والجداول | 0 | 63 |
 | 5. الكاشير والحسابات والتشغيل | 0 | 110 |
@@ -23,14 +24,14 @@
 
 ## 2. مسارات n8n
 
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/workflow.json`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/workflow.manual.json`
-- باقي — `archives/TOMO-GenAI-DEV/TOMO-Demo.json`
-- باقي — `archives/TOMO-GenAI-DEV/TOMO-Generative.json`
-- باقي — `archives/TOMO-GenAI-DEV/TOMO-Qwen.json`
-- باقي — `archives/TOMO-Mobile-System/TOMO/workflow.json`
-- باقي — `archives/TOMO-Mobile-System/TOMO/workflow.manual.json`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/workflow.json`
+- تم (أ) — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/workflow.json`
+- تم (أ) — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/workflow.manual.json`
+- تم (أ) — `archives/TOMO-GenAI-DEV/TOMO-Demo.json`
+- تم (أ) — `archives/TOMO-GenAI-DEV/TOMO-Generative.json`
+- تم (أ) — `archives/TOMO-GenAI-DEV/TOMO-Qwen.json`
+- تم (أ) — `archives/TOMO-Mobile-System/TOMO/workflow.json`
+- تم (أ) — `archives/TOMO-Mobile-System/TOMO/workflow.manual.json`
+- تم (أ) — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/workflow.json`
 - باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/workflow.manual.json`
 - باقي — `archives/TOMO-Rider-DEV/TOMO-Rider-DEV.json`
 - باقي — `archives/TOMO-local-system-2026-12-16/TOMO/workflow.json`
