@@ -10,15 +10,28 @@
 
 حُوّلت أوزان النموذج المضمن في TOMO-Generative.json إلى أعداد صحيحة بدل الترميز النصي، مع الاحتفاظ بمعاملات القياس.
 
-| القسم | تم | باقي |
-|---|---:|---:|
-| 1. الجرد والحماية | 2 | 0 |
-| 2. مسارات n8n | 16 | 0 |
-| 3. بوت الطلبات «مي» ووصفات «تاكل إيه النهارده» وملفات المحادثة | 0 | 88 |
-| 4. قاعدة البيانات والجداول | 0 | 63 |
-| 5. الكاشير والحسابات والتشغيل | 0 | 110 |
-| 6. الموقع والتطبيقات والاختبارات والأصول والنسخ السابقة | 0 | 644 |
-| 7. التسليم والاستبعادات | 0 | 2 |
+
+### الجزء الثالث • ملفات البوتات
+
+اعتمدنا محاكي بدر لمي، وGazar-accounting-local-v3 لفرع جزر الذي يضيف الحسابات إلى v8، وfix للتشغيل المحلي وفق تقرير التسليم، وTOMO-Mobile-System لوصفات السلة، وTOMO-GenAI-DEV للتوليد. الاختيار حسب تسلسل الإصدارات والوظائف المتاحة في نسخة التسليم، لا حسب تاريخ فك الملفات.
+
+تعليمات مي في conversation.mjs وقواعد الوصفات في الكود. برومبت Qwen في qwen.mjs. النسخ المتطابقة تُذكر مع مسارها البديل، وقد تحتاج النسخ التجريبية إلى ربط المسارات قبل التشغيل. لا يشمل هذا الجزء تشغيل الخدمات.
+
+- دفعة 1 • 5 ملفات • 73e7589d3abc73a5e5806ec8efb625fcf5abfd7c
+
+### مراجعة قبل الموقع
+
+سُجل ملفا Gazar-storefront-revised.html وGazar-Customer-Journey.html للمراجعة الاحترازية. لم يظهر في النص المفحوص دليل على بيانات عملاء. يحتوي الملفان صورًا مضمنة تتطلب مراجعة منفصلة قبل رفع الموقع. شمل الاستبعاد بالامتداد جداول XLSX وCSV مثل orders.csv وقوائم الأسعار والتقويم، فلا يعني أن جميعها خاصة. لم يظهر في جرد التسليم ملف كود آخر مستبعد باسمه بسبب customer أو token.
+
+| القسم | تم | باقي | مكرر أو إصدار سابق |
+|---|---:|---:|---:|
+| 1. الجرد والحماية | 2 | 0 | 0 |
+| 2. مسارات n8n | 16 | 0 | 0 |
+| 3. بوت الطلبات «مي» ووصفات «تاكل إيه النهارده» وملفات المحادثة | 5 | 19 | 64 |
+| 4. قاعدة البيانات والجداول | 0 | 63 | 0 |
+| 5. الكاشير والحسابات والتشغيل | 0 | 110 | 0 |
+| 6. الموقع والتطبيقات والاختبارات والأصول والنسخ السابقة | 0 | 644 | 0 |
+| 7. التسليم والاستبعادات | 0 | 2 | 0 |
 
 ## 1. الجرد والحماية
 
@@ -46,49 +59,49 @@
 
 ## 3. بوت الطلبات «مي» ووصفات «تاكل إيه النهارده» وملفات المحادثة
 
-- باقي — `archives/Badr-Order-Simulator/badr-order-sim/server/conversation.mjs`
-- باقي — `archives/Badr-Order-Simulator/badr-order-sim/server/model.mjs`
-- باقي — `archives/Badr-Order-Simulator/badr-order-sim/server/worker.mjs`
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/server/model.mjs`
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/server/worker.mjs`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/server/model.mjs`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/server/worker.mjs`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/server/model.mjs`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/server/worker.mjs`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/server/model.mjs`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/server/worker.mjs`
-- باقي — `archives/Gazar-connected-v3/Gazar-connected/server/model.mjs`
-- باقي — `archives/Gazar-connected-v3/Gazar-connected/server/worker.mjs`
-- باقي — `archives/Gazar-v4/Gazar-v4/server/model.mjs`
-- باقي — `archives/Gazar-v4/Gazar-v4/server/worker.mjs`
-- باقي — `archives/Gazar-v5/Gazar-v5/server/model.mjs`
-- باقي — `archives/Gazar-v5/Gazar-v5/server/worker.mjs`
-- باقي — `archives/Gazar-v6/Gazar-v6/server/model.mjs`
-- باقي — `archives/Gazar-v6/Gazar-v6/server/worker.mjs`
-- باقي — `archives/Gazar-v7/Gazar-v7/server/model.mjs`
-- باقي — `archives/Gazar-v7/Gazar-v7/server/worker.mjs`
-- باقي — `archives/Gazar-v8/Gazar-v8/server/model.mjs`
-- باقي — `archives/Gazar-v8/Gazar-v8/server/worker.mjs`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/generate.cjs`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/parser.js`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/recipe-source.mjs`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/recipes.cjs`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/test-recipe.cjs`
-- باقي — `archives/TOMO-Badr-Local/src/conversation.mjs`
-- باقي — `archives/TOMO-Badr-Local/src/engine.mjs`
-- باقي — `archives/TOMO-Badr-Local/src/model.mjs`
-- باقي — `archives/TOMO-Badr-Local/src/parser.cjs`
-- باقي — `archives/TOMO-Badr-Local/src/web/chat.js`
-- باقي — `archives/TOMO-GenAI-DEV/conversation.mjs`
-- باقي — `archives/TOMO-GenAI-DEV/engine.mjs`
+- تم • دفعة 1 — `archives/Badr-Order-Simulator/badr-order-sim/server/conversation.mjs`
+- تم • دفعة 1 — `archives/Badr-Order-Simulator/badr-order-sim/server/model.mjs`
+- تم • دفعة 1 — `archives/Badr-Order-Simulator/badr-order-sim/server/worker.mjs`
+- إصدار سابق • المرجع `archives/Gazar-accounting-local-v3/Gazar-accounting/server/model.mjs` — `archives/Gazar-accounting-local-v1/Gazar-accounting/server/model.mjs`
+- إصدار سابق • المرجع `archives/Gazar-accounting-local-v3/Gazar-accounting/server/worker.mjs` — `archives/Gazar-accounting-local-v1/Gazar-accounting/server/worker.mjs`
+- إصدار سابق • المرجع `archives/Gazar-accounting-local-v3/Gazar-accounting/server/model.mjs` — `archives/Gazar-accounting-local-v2/Gazar-accounting/server/model.mjs`
+- إصدار سابق • المرجع `archives/Gazar-accounting-local-v3/Gazar-accounting/server/worker.mjs` — `archives/Gazar-accounting-local-v2/Gazar-accounting/server/worker.mjs`
+- تم • دفعة 1 — `archives/Gazar-accounting-local-v3/Gazar-accounting/server/model.mjs`
+- تم • دفعة 1 — `archives/Gazar-accounting-local-v3/Gazar-accounting/server/worker.mjs`
+- إصدار سابق • المرجع `archives/Gazar-accounting-local-v3/Gazar-accounting/server/model.mjs` — `archives/Gazar-accounting-v2-tested/Gazar-accounting/server/model.mjs`
+- إصدار سابق • المرجع `archives/Gazar-accounting-local-v3/Gazar-accounting/server/worker.mjs` — `archives/Gazar-accounting-v2-tested/Gazar-accounting/server/worker.mjs`
+- إصدار سابق • المرجع `archives/Gazar-accounting-local-v3/Gazar-accounting/server/model.mjs` — `archives/Gazar-connected-v3/Gazar-connected/server/model.mjs`
+- إصدار سابق • المرجع `archives/Gazar-accounting-local-v3/Gazar-accounting/server/worker.mjs` — `archives/Gazar-connected-v3/Gazar-connected/server/worker.mjs`
+- إصدار سابق • المرجع `archives/Gazar-accounting-local-v3/Gazar-accounting/server/model.mjs` — `archives/Gazar-v4/Gazar-v4/server/model.mjs`
+- إصدار سابق • المرجع `archives/Gazar-accounting-local-v3/Gazar-accounting/server/worker.mjs` — `archives/Gazar-v4/Gazar-v4/server/worker.mjs`
+- إصدار سابق • المرجع `archives/Gazar-accounting-local-v3/Gazar-accounting/server/model.mjs` — `archives/Gazar-v5/Gazar-v5/server/model.mjs`
+- إصدار سابق • المرجع `archives/Gazar-accounting-local-v3/Gazar-accounting/server/worker.mjs` — `archives/Gazar-v5/Gazar-v5/server/worker.mjs`
+- إصدار سابق • المرجع `archives/Gazar-accounting-local-v3/Gazar-accounting/server/model.mjs` — `archives/Gazar-v6/Gazar-v6/server/model.mjs`
+- إصدار سابق • المرجع `archives/Gazar-accounting-local-v3/Gazar-accounting/server/worker.mjs` — `archives/Gazar-v6/Gazar-v6/server/worker.mjs`
+- إصدار سابق • المرجع `archives/Gazar-accounting-local-v3/Gazar-accounting/server/model.mjs` — `archives/Gazar-v7/Gazar-v7/server/model.mjs`
+- إصدار سابق • المرجع `archives/Gazar-accounting-local-v3/Gazar-accounting/server/worker.mjs` — `archives/Gazar-v7/Gazar-v7/server/worker.mjs`
+- إصدار سابق • المرجع `archives/Gazar-accounting-local-v3/Gazar-accounting/server/model.mjs` — `archives/Gazar-v8/Gazar-v8/server/model.mjs`
+- إصدار سابق • المرجع `archives/Gazar-accounting-local-v3/Gazar-accounting/server/worker.mjs` — `archives/Gazar-v8/Gazar-v8/server/worker.mjs`
+- مكرر مطابق • المرجع `archives/TOMO-Mobile-System/TOMO/generate.cjs` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/generate.cjs`
+- إصدار سابق • المرجع `archives/TOMO-Mobile-System/TOMO/parser.js` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/parser.js`
+- مكرر مطابق • المرجع `archives/TOMO-Mobile-System/TOMO/recipe-source.mjs` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/recipe-source.mjs`
+- مكرر مطابق • المرجع `archives/TOMO-Mobile-System/TOMO/recipes.cjs` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/recipes.cjs`
+- مكرر مطابق • المرجع `archives/TOMO-Mobile-System/TOMO/test-recipe.cjs` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/test-recipe.cjs`
+- مكرر مطابق • المرجع `fix/src/conversation.mjs` — `archives/TOMO-Badr-Local/src/conversation.mjs`
+- مكرر مطابق • المرجع `fix/src/engine.mjs` — `archives/TOMO-Badr-Local/src/engine.mjs`
+- مكرر مطابق • المرجع `fix/src/model.mjs` — `archives/TOMO-Badr-Local/src/model.mjs`
+- مكرر مطابق • المرجع `fix/src/parser.cjs` — `archives/TOMO-Badr-Local/src/parser.cjs`
+- مكرر مطابق • المرجع `fix/src/web/chat.js` — `archives/TOMO-Badr-Local/src/web/chat.js`
+- إصدار سابق • المرجع `fix/src/conversation.mjs` — `archives/TOMO-GenAI-DEV/conversation.mjs`
+- إصدار سابق • المرجع `fix/src/engine.mjs` — `archives/TOMO-GenAI-DEV/engine.mjs`
 - باقي — `archives/TOMO-GenAI-DEV/generate.js`
 - باقي — `archives/TOMO-GenAI-DEV/generative.ts`
 - باقي — `archives/TOMO-GenAI-DEV/guard.mjs`
 - باقي — `archives/TOMO-GenAI-DEV/infer.mjs`
-- باقي — `archives/TOMO-GenAI-DEV/model.mjs`
-- باقي — `archives/TOMO-GenAI-DEV/parser.cjs`
+- مكرر مطابق • المرجع `fix/src/model.mjs` — `archives/TOMO-GenAI-DEV/model.mjs`
+- مكرر مطابق • المرجع `fix/src/parser.cjs` — `archives/TOMO-GenAI-DEV/parser.cjs`
 - باقي — `archives/TOMO-GenAI-DEV/qwen.mjs`
-- باقي — `archives/TOMO-GenAI-DEV/storefront/chat.js`
+- مكرر مطابق • المرجع `fix/src/web/chat.js` — `archives/TOMO-GenAI-DEV/storefront/chat.js`
 - باقي — `archives/TOMO-GenAI-DEV/train.py`
 - باقي — `archives/TOMO-GenAI-DEV/weights.json`
 - باقي — `archives/TOMO-GenAI-DEV/worker.js`
@@ -97,43 +110,43 @@
 - باقي — `archives/TOMO-Mobile-System/TOMO/recipe-source.mjs`
 - باقي — `archives/TOMO-Mobile-System/TOMO/recipes.cjs`
 - باقي — `archives/TOMO-Mobile-System/TOMO/test-recipe.cjs`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/generate.cjs`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/parser.js`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/recipe-source.mjs`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/recipes.cjs`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/test-recipe.cjs`
-- باقي — `archives/TOMO-Rider-DEV/generate.py`
-- باقي — `archives/TOMO-Rider-DEV/src/conversation.mjs`
-- باقي — `archives/TOMO-Rider-DEV/src/engine.mjs`
-- باقي — `archives/TOMO-Rider-DEV/src/model.mjs`
-- باقي — `archives/TOMO-Rider-DEV/src/parser.cjs`
-- باقي — `archives/TOMO-Rider-DEV/src/web/chat.js`
-- باقي — `archives/TOMO-WhatsApp-Local/engine.mjs`
-- باقي — `archives/TOMO-WhatsApp-Local/parser.cjs`
-- باقي — `archives/TOMO-WhatsApp-Local/storefront/chat.js`
-- باقي — `archives/TOMO-WhatsApp-Local/worker.js`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/generate.cjs`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/parser.js`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/recipe-source.mjs`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/recipes.cjs`
-- باقي — `archives/TOMO-n8n-DEV/conversation.mjs`
-- باقي — `archives/TOMO-n8n-DEV/engine.mjs`
-- باقي — `archives/TOMO-n8n-DEV/model.mjs`
-- باقي — `archives/TOMO-n8n-DEV/parser.cjs`
-- باقي — `archives/TOMO-n8n-DEV/storefront/chat.js`
-- باقي — `archives/TOMO-n8n-DEV/worker.js`
+- مكرر مطابق • المرجع `archives/TOMO-Mobile-System/TOMO/generate.cjs` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/generate.cjs`
+- إصدار سابق • المرجع `archives/TOMO-Mobile-System/TOMO/parser.js` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/parser.js`
+- مكرر مطابق • المرجع `archives/TOMO-Mobile-System/TOMO/recipe-source.mjs` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/recipe-source.mjs`
+- مكرر مطابق • المرجع `archives/TOMO-Mobile-System/TOMO/recipes.cjs` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/recipes.cjs`
+- مكرر مطابق • المرجع `archives/TOMO-Mobile-System/TOMO/test-recipe.cjs` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/test-recipe.cjs`
+- مكرر مطابق • المرجع `fix/generate.py` — `archives/TOMO-Rider-DEV/generate.py`
+- إصدار سابق • المرجع `fix/src/conversation.mjs` — `archives/TOMO-Rider-DEV/src/conversation.mjs`
+- إصدار سابق • المرجع `fix/src/engine.mjs` — `archives/TOMO-Rider-DEV/src/engine.mjs`
+- مكرر مطابق • المرجع `fix/src/model.mjs` — `archives/TOMO-Rider-DEV/src/model.mjs`
+- مكرر مطابق • المرجع `fix/src/parser.cjs` — `archives/TOMO-Rider-DEV/src/parser.cjs`
+- مكرر مطابق • المرجع `fix/src/web/chat.js` — `archives/TOMO-Rider-DEV/src/web/chat.js`
+- إصدار سابق • المرجع `fix/src/engine.mjs` — `archives/TOMO-WhatsApp-Local/engine.mjs`
+- مكرر مطابق • المرجع `fix/src/parser.cjs` — `archives/TOMO-WhatsApp-Local/parser.cjs`
+- مكرر مطابق • المرجع `fix/src/web/chat.js` — `archives/TOMO-WhatsApp-Local/storefront/chat.js`
+- إصدار سابق • المرجع `archives/TOMO-GenAI-DEV/worker.js` — `archives/TOMO-WhatsApp-Local/worker.js`
+- مكرر مطابق • المرجع `archives/TOMO-Mobile-System/TOMO/generate.cjs` — `archives/TOMO-local-system-2026-12-16/TOMO/generate.cjs`
+- إصدار سابق • المرجع `archives/TOMO-Mobile-System/TOMO/parser.js` — `archives/TOMO-local-system-2026-12-16/TOMO/parser.js`
+- مكرر مطابق • المرجع `archives/TOMO-Mobile-System/TOMO/recipe-source.mjs` — `archives/TOMO-local-system-2026-12-16/TOMO/recipe-source.mjs`
+- مكرر مطابق • المرجع `archives/TOMO-Mobile-System/TOMO/recipes.cjs` — `archives/TOMO-local-system-2026-12-16/TOMO/recipes.cjs`
+- إصدار سابق • المرجع `fix/src/conversation.mjs` — `archives/TOMO-n8n-DEV/conversation.mjs`
+- إصدار سابق • المرجع `fix/src/engine.mjs` — `archives/TOMO-n8n-DEV/engine.mjs`
+- مكرر مطابق • المرجع `fix/src/model.mjs` — `archives/TOMO-n8n-DEV/model.mjs`
+- مكرر مطابق • المرجع `fix/src/parser.cjs` — `archives/TOMO-n8n-DEV/parser.cjs`
+- مكرر مطابق • المرجع `fix/src/web/chat.js` — `archives/TOMO-n8n-DEV/storefront/chat.js`
+- مكرر مطابق • المرجع `archives/TOMO-GenAI-DEV/worker.js` — `archives/TOMO-n8n-DEV/worker.js`
 - باقي — `fix/generate.py`
 - باقي — `fix/src/conversation.mjs`
 - باقي — `fix/src/engine.mjs`
 - باقي — `fix/src/model.mjs`
 - باقي — `fix/src/parser.cjs`
 - باقي — `fix/src/web/chat.js`
-- باقي — `lab/generate.py`
-- باقي — `lab/src/conversation.mjs`
-- باقي — `lab/src/engine.mjs`
-- باقي — `lab/src/model.mjs`
-- باقي — `lab/src/parser.cjs`
-- باقي — `lab/src/web/chat.js`
+- مكرر مطابق • المرجع `fix/generate.py` — `lab/generate.py`
+- إصدار سابق • المرجع `fix/src/conversation.mjs` — `lab/src/conversation.mjs`
+- إصدار سابق • المرجع `fix/src/engine.mjs` — `lab/src/engine.mjs`
+- مكرر مطابق • المرجع `fix/src/model.mjs` — `lab/src/model.mjs`
+- مكرر مطابق • المرجع `fix/src/parser.cjs` — `lab/src/parser.cjs`
+- مكرر مطابق • المرجع `fix/src/web/chat.js` — `lab/src/web/chat.js`
 
 ## 4. قاعدة البيانات والجداول
 
