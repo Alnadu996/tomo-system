@@ -19,6 +19,9 @@
 
 - دفعة 1 • 5 ملفات • 73e7589d3abc73a5e5806ec8efb625fcf5abfd7c
 - دفعة 2 • 10 ملفات • 7afe533f01eb6fc09b230d12f0bb9a28949b635c
+- دفعة 3 • 9 ملفات • c16387a65e276a71e642c3539dcc106d928b2e31
+
+تستخدم ملفات generate.js وgenerative.ts وtrain.py وweights.json أوزانًا رقمية متوافقة مع ملف سير العمل المرفوع.
 
 ### مراجعة قبل الموقع
 
@@ -28,7 +31,7 @@
 |---|---:|---:|---:|
 | 1. الجرد والحماية | 2 | 0 | 0 |
 | 2. مسارات n8n | 16 | 0 | 0 |
-| 3. بوت الطلبات «مي» ووصفات «تاكل إيه النهارده» وملفات المحادثة | 15 | 9 | 64 |
+| 3. بوت الطلبات «مي» ووصفات «تاكل إيه النهارده» وملفات المحادثة | 24 | 0 | 64 |
 | 4. قاعدة البيانات والجداول | 0 | 63 | 0 |
 | 5. الكاشير والحسابات والتشغيل | 0 | 110 | 0 |
 | 6. الموقع والتطبيقات والاختبارات والأصول والنسخ السابقة | 0 | 644 | 0 |
@@ -95,22 +98,22 @@
 - مكرر مطابق • المرجع `fix/src/web/chat.js` — `archives/TOMO-Badr-Local/src/web/chat.js`
 - إصدار سابق • المرجع `fix/src/conversation.mjs` — `archives/TOMO-GenAI-DEV/conversation.mjs`
 - إصدار سابق • المرجع `fix/src/engine.mjs` — `archives/TOMO-GenAI-DEV/engine.mjs`
-- باقي — `archives/TOMO-GenAI-DEV/generate.js`
-- باقي — `archives/TOMO-GenAI-DEV/generative.ts`
-- باقي — `archives/TOMO-GenAI-DEV/guard.mjs`
-- باقي — `archives/TOMO-GenAI-DEV/infer.mjs`
+- تم • دفعة 3 — `archives/TOMO-GenAI-DEV/generate.js`
+- تم • دفعة 3 — `archives/TOMO-GenAI-DEV/generative.ts`
+- تم • دفعة 3 — `archives/TOMO-GenAI-DEV/guard.mjs`
+- تم • دفعة 3 — `archives/TOMO-GenAI-DEV/infer.mjs`
 - مكرر مطابق • المرجع `fix/src/model.mjs` — `archives/TOMO-GenAI-DEV/model.mjs`
 - مكرر مطابق • المرجع `fix/src/parser.cjs` — `archives/TOMO-GenAI-DEV/parser.cjs`
-- باقي — `archives/TOMO-GenAI-DEV/qwen.mjs`
+- تم • دفعة 3 — `archives/TOMO-GenAI-DEV/qwen.mjs`
 - مكرر مطابق • المرجع `fix/src/web/chat.js` — `archives/TOMO-GenAI-DEV/storefront/chat.js`
-- باقي — `archives/TOMO-GenAI-DEV/train.py`
-- باقي — `archives/TOMO-GenAI-DEV/weights.json`
-- باقي — `archives/TOMO-GenAI-DEV/worker.js`
+- تم • دفعة 3 — `archives/TOMO-GenAI-DEV/train.py`
+- تم • دفعة 3 — `archives/TOMO-GenAI-DEV/weights.json`
+- تم • دفعة 3 — `archives/TOMO-GenAI-DEV/worker.js`
 - تم • دفعة 2 — `archives/TOMO-Mobile-System/TOMO/generate.cjs`
 - تم • دفعة 2 — `archives/TOMO-Mobile-System/TOMO/parser.js`
 - تم • دفعة 2 — `archives/TOMO-Mobile-System/TOMO/recipe-source.mjs`
 - تم • دفعة 2 — `archives/TOMO-Mobile-System/TOMO/recipes.cjs`
-- باقي — `archives/TOMO-Mobile-System/TOMO/test-recipe.cjs`
+- تم • دفعة 3 — `archives/TOMO-Mobile-System/TOMO/test-recipe.cjs`
 - مكرر مطابق • المرجع `archives/TOMO-Mobile-System/TOMO/generate.cjs` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/generate.cjs`
 - إصدار سابق • المرجع `archives/TOMO-Mobile-System/TOMO/parser.js` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/parser.js`
 - مكرر مطابق • المرجع `archives/TOMO-Mobile-System/TOMO/recipe-source.mjs` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/recipe-source.mjs`
