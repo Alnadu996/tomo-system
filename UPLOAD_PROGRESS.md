@@ -13,6 +13,8 @@
 
 - الجزء 4 • 12 ملفًا • f6af1e2b283a3fba7c1f8cc8014f16c52e4ca773
 
+- الجزء 5 • 32 ملفًا • 8ab342c73734fb88dd15aad478328fc862dcddc3
+
 ### ملاحظات التسليم
 
 ملفات SQL المشتركة مع محاكي بدر موجودة في Gazar-accounting-local-v3. استخدم المرجع المذكور بجانب كل مكرر عند تجهيز نسخة مستقلة. لم تُنفّذ الترحيلات.
@@ -39,7 +41,7 @@
 | 2. مسارات n8n | 16 | 0 | 0 |
 | 3. بوت الطلبات «مي» ووصفات «تاكل إيه النهارده» وملفات المحادثة | 24 | 0 | 64 |
 | 4. قاعدة البيانات والجداول | 12 | 0 | 51 |
-| 5. الكاشير والحسابات والتشغيل | 0 | 110 | 0 |
+| 5. الكاشير والحسابات والتشغيل | 32 | 0 | 78 |
 | 6. الموقع والتطبيقات والاختبارات والأصول والنسخ السابقة | 0 | 644 | 0 |
 | 7. التسليم والاستبعادات | 0 | 2 | 0 |
 
@@ -226,116 +228,116 @@
 
 ## 5. الكاشير والحسابات والتشغيل
 
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/ACCOUNTING.md`
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/README.md`
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/dist/server/index.js`
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/package.json`
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/public/app.js`
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/public/index.html`
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/public/market.jpg`
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/public/style.css`
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/scripts/build.mjs`
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/scripts/local.mjs`
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/scripts/test-accounting.mjs`
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/scripts/test.mjs`
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/scripts/ui-check.mjs`
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/server/accounts.mjs`
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/server/catalog.mjs`
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/server/ledger.mjs`
-- باقي — `archives/Gazar-accounting-local-v1/Gazar-accounting/server/provider-signature.mjs`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/ACCOUNTING.md`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/README.md`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/dist/server/index.js`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/package.json`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/public/app.js`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/public/index.html`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/public/market.jpg`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/public/style.css`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/scripts/build.mjs`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/scripts/local.mjs`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/scripts/test-accounting.mjs`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/scripts/test-subledgers.mjs`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/scripts/test.mjs`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/scripts/ui-check.mjs`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/server/accounts.mjs`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/server/catalog.mjs`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/server/ledger.mjs`
-- باقي — `archives/Gazar-accounting-local-v2/Gazar-accounting/server/provider-signature.mjs`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/ACCOUNTING.md`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/README.md`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/dist/server/index.js`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/package.json`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/public/app.js`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/public/index.html`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/public/market.jpg`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/public/style.css`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/build.mjs`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/courier-ui-harness.mjs`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/local.mjs`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/test-accounting-v2-api.mjs`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/test-accounting.mjs`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/test-courier-api.mjs`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/test-courier-browser.py`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/test-subledgers.mjs`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/test.mjs`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/ui-check.mjs`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/server/accounts.mjs`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/server/catalog.mjs`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/server/courier.mjs`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/server/ledger.mjs`
-- باقي — `archives/Gazar-accounting-local-v3/Gazar-accounting/server/provider-signature.mjs`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/ACCOUNTING.md`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/README.md`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/dist/server/index.js`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/package.json`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/public/app.js`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/public/index.html`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/public/market.jpg`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/public/style.css`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/scripts/build.mjs`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/scripts/local.mjs`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/scripts/test-accounting-v2-api.mjs`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/scripts/test-accounting.mjs`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/scripts/test-subledgers.mjs`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/scripts/test.mjs`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/scripts/ui-check.mjs`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/server/accounts.mjs`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/server/catalog.mjs`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/server/ledger.mjs`
-- باقي — `archives/Gazar-accounting-v2-tested/Gazar-accounting/server/provider-signature.mjs`
-- باقي — `archives/TOMO-Badr-Local/src/rider.js`
-- باقي — `archives/TOMO-Badr-Local/src/web/desk.html`
-- باقي — `archives/TOMO-Badr-Local/src/web/ops.js`
-- باقي — `archives/TOMO-GenAI-DEV/ledger.js`
-- باقي — `archives/TOMO-GenAI-DEV/queue.mjs`
-- باقي — `archives/TOMO-GenAI-DEV/returns.js`
-- باقي — `archives/TOMO-GenAI-DEV/storefront/desk.html`
-- باقي — `archives/TOMO-GenAI-DEV/storefront/ops.js`
-- باقي — `archives/TOMO-Rider-DEV/src/rider.js`
-- باقي — `archives/TOMO-Rider-DEV/src/web/desk.html`
-- باقي — `archives/TOMO-Rider-DEV/src/web/ops.js`
-- باقي — `archives/TOMO-Rider-DEV/test-rider.mjs`
-- باقي — `archives/TOMO-Rider-DEV/tests/rider-ops.mjs`
-- باقي — `archives/TOMO-WhatsApp-Local/ledger.js`
-- باقي — `archives/TOMO-WhatsApp-Local/returns.js`
-- باقي — `archives/TOMO-WhatsApp-Local/storefront/desk.html`
-- باقي — `archives/TOMO-WhatsApp-Local/storefront/ops.js`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/CASHIER-LOCAL.png`
-- باقي — `archives/TOMO-n8n-DEV/ledger.js`
-- باقي — `archives/TOMO-n8n-DEV/queue.mjs`
-- باقي — `archives/TOMO-n8n-DEV/returns.js`
-- باقي — `archives/TOMO-n8n-DEV/storefront/desk.html`
-- باقي — `archives/TOMO-n8n-DEV/storefront/ops.js`
-- باقي — `fix/src/rider.js`
-- باقي — `fix/src/web/desk.html`
-- باقي — `fix/src/web/ops.js`
-- باقي — `fix/test-rider.mjs`
-- باقي — `fix/tests/rider-ops.mjs`
-- باقي — `lab/src/rider.js`
-- باقي — `lab/src/web/desk.html`
-- باقي — `lab/src/web/ops.js`
-- باقي — `lab/test-rider.mjs`
-- باقي — `lab/tests/rider-ops.mjs`
+- نسخة سابقة — `archives/Gazar-accounting-local-v1/Gazar-accounting/ACCOUNTING.md`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/README.md` — `archives/Gazar-accounting-local-v1/Gazar-accounting/README.md`
+- ناتج بناء • المصدر معتمد — `archives/Gazar-accounting-local-v1/Gazar-accounting/dist/server/index.js`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/package.json` — `archives/Gazar-accounting-local-v1/Gazar-accounting/package.json`
+- نسخة سابقة — `archives/Gazar-accounting-local-v1/Gazar-accounting/public/app.js`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/index.html` — `archives/Gazar-accounting-local-v1/Gazar-accounting/public/index.html`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/market.jpg` — `archives/Gazar-accounting-local-v1/Gazar-accounting/public/market.jpg`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/style.css` — `archives/Gazar-accounting-local-v1/Gazar-accounting/public/style.css`
+- نسخة سابقة — `archives/Gazar-accounting-local-v1/Gazar-accounting/scripts/build.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/local.mjs` — `archives/Gazar-accounting-local-v1/Gazar-accounting/scripts/local.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/test-accounting.mjs` — `archives/Gazar-accounting-local-v1/Gazar-accounting/scripts/test-accounting.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/test.mjs` — `archives/Gazar-accounting-local-v1/Gazar-accounting/scripts/test.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/ui-check.mjs` — `archives/Gazar-accounting-local-v1/Gazar-accounting/scripts/ui-check.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/server/accounts.mjs` — `archives/Gazar-accounting-local-v1/Gazar-accounting/server/accounts.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/server/catalog.mjs` — `archives/Gazar-accounting-local-v1/Gazar-accounting/server/catalog.mjs`
+- نسخة سابقة — `archives/Gazar-accounting-local-v1/Gazar-accounting/server/ledger.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/server/provider-signature.mjs` — `archives/Gazar-accounting-local-v1/Gazar-accounting/server/provider-signature.mjs`
+- نسخة سابقة — `archives/Gazar-accounting-local-v2/Gazar-accounting/ACCOUNTING.md`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/README.md` — `archives/Gazar-accounting-local-v2/Gazar-accounting/README.md`
+- ناتج بناء • المصدر معتمد — `archives/Gazar-accounting-local-v2/Gazar-accounting/dist/server/index.js`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/package.json` — `archives/Gazar-accounting-local-v2/Gazar-accounting/package.json`
+- نسخة سابقة — `archives/Gazar-accounting-local-v2/Gazar-accounting/public/app.js`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/index.html` — `archives/Gazar-accounting-local-v2/Gazar-accounting/public/index.html`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/market.jpg` — `archives/Gazar-accounting-local-v2/Gazar-accounting/public/market.jpg`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/style.css` — `archives/Gazar-accounting-local-v2/Gazar-accounting/public/style.css`
+- نسخة سابقة — `archives/Gazar-accounting-local-v2/Gazar-accounting/scripts/build.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/local.mjs` — `archives/Gazar-accounting-local-v2/Gazar-accounting/scripts/local.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/test-accounting.mjs` — `archives/Gazar-accounting-local-v2/Gazar-accounting/scripts/test-accounting.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/test-subledgers.mjs` — `archives/Gazar-accounting-local-v2/Gazar-accounting/scripts/test-subledgers.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/test.mjs` — `archives/Gazar-accounting-local-v2/Gazar-accounting/scripts/test.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/ui-check.mjs` — `archives/Gazar-accounting-local-v2/Gazar-accounting/scripts/ui-check.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/server/accounts.mjs` — `archives/Gazar-accounting-local-v2/Gazar-accounting/server/accounts.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/server/catalog.mjs` — `archives/Gazar-accounting-local-v2/Gazar-accounting/server/catalog.mjs`
+- نسخة سابقة — `archives/Gazar-accounting-local-v2/Gazar-accounting/server/ledger.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/server/provider-signature.mjs` — `archives/Gazar-accounting-local-v2/Gazar-accounting/server/provider-signature.mjs`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/ACCOUNTING.md`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/README.md`
+- ناتج بناء • المصدر معتمد — `archives/Gazar-accounting-local-v3/Gazar-accounting/dist/server/index.js`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/package.json`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/public/app.js`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/public/index.html`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/public/market.jpg`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/public/style.css`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/build.mjs`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/courier-ui-harness.mjs`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/local.mjs`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/test-accounting-v2-api.mjs`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/test-accounting.mjs`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/test-courier-api.mjs`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/test-courier-browser.py`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/test-subledgers.mjs`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/test.mjs`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/ui-check.mjs`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/server/accounts.mjs`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/server/catalog.mjs`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/server/courier.mjs`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/server/ledger.mjs`
+- تم — `archives/Gazar-accounting-local-v3/Gazar-accounting/server/provider-signature.mjs`
+- نسخة سابقة — `archives/Gazar-accounting-v2-tested/Gazar-accounting/ACCOUNTING.md`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/README.md` — `archives/Gazar-accounting-v2-tested/Gazar-accounting/README.md`
+- ناتج بناء • المصدر معتمد — `archives/Gazar-accounting-v2-tested/Gazar-accounting/dist/server/index.js`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/package.json` — `archives/Gazar-accounting-v2-tested/Gazar-accounting/package.json`
+- نسخة سابقة — `archives/Gazar-accounting-v2-tested/Gazar-accounting/public/app.js`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/index.html` — `archives/Gazar-accounting-v2-tested/Gazar-accounting/public/index.html`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/market.jpg` — `archives/Gazar-accounting-v2-tested/Gazar-accounting/public/market.jpg`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/style.css` — `archives/Gazar-accounting-v2-tested/Gazar-accounting/public/style.css`
+- نسخة سابقة — `archives/Gazar-accounting-v2-tested/Gazar-accounting/scripts/build.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/local.mjs` — `archives/Gazar-accounting-v2-tested/Gazar-accounting/scripts/local.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/test-accounting-v2-api.mjs` — `archives/Gazar-accounting-v2-tested/Gazar-accounting/scripts/test-accounting-v2-api.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/test-accounting.mjs` — `archives/Gazar-accounting-v2-tested/Gazar-accounting/scripts/test-accounting.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/test-subledgers.mjs` — `archives/Gazar-accounting-v2-tested/Gazar-accounting/scripts/test-subledgers.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/test.mjs` — `archives/Gazar-accounting-v2-tested/Gazar-accounting/scripts/test.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/ui-check.mjs` — `archives/Gazar-accounting-v2-tested/Gazar-accounting/scripts/ui-check.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/server/accounts.mjs` — `archives/Gazar-accounting-v2-tested/Gazar-accounting/server/accounts.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/server/catalog.mjs` — `archives/Gazar-accounting-v2-tested/Gazar-accounting/server/catalog.mjs`
+- نسخة سابقة — `archives/Gazar-accounting-v2-tested/Gazar-accounting/server/ledger.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/server/provider-signature.mjs` — `archives/Gazar-accounting-v2-tested/Gazar-accounting/server/provider-signature.mjs`
+- مكرر مطابق • `fix/src/rider.js` — `archives/TOMO-Badr-Local/src/rider.js`
+- مكرر مطابق • `fix/src/web/desk.html` — `archives/TOMO-Badr-Local/src/web/desk.html`
+- مكرر مطابق • `fix/src/web/ops.js` — `archives/TOMO-Badr-Local/src/web/ops.js`
+- تم — `archives/TOMO-GenAI-DEV/ledger.js`
+- تم — `archives/TOMO-GenAI-DEV/queue.mjs`
+- تم — `archives/TOMO-GenAI-DEV/returns.js`
+- تم — `archives/TOMO-GenAI-DEV/storefront/desk.html`
+- تم — `archives/TOMO-GenAI-DEV/storefront/ops.js`
+- مكرر مطابق • `fix/src/rider.js` — `archives/TOMO-Rider-DEV/src/rider.js`
+- نسخة سابقة — `archives/TOMO-Rider-DEV/src/web/desk.html`
+- مكرر مطابق • `fix/src/web/ops.js` — `archives/TOMO-Rider-DEV/src/web/ops.js`
+- مكرر مطابق • `fix/test-rider.mjs` — `archives/TOMO-Rider-DEV/test-rider.mjs`
+- مكرر مطابق • `fix/tests/rider-ops.mjs` — `archives/TOMO-Rider-DEV/tests/rider-ops.mjs`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/ledger.js` — `archives/TOMO-WhatsApp-Local/ledger.js`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/returns.js` — `archives/TOMO-WhatsApp-Local/returns.js`
+- نسخة سابقة — `archives/TOMO-WhatsApp-Local/storefront/desk.html`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/storefront/ops.js` — `archives/TOMO-WhatsApp-Local/storefront/ops.js`
+- نسخة سابقة — `archives/TOMO-local-system-2026-12-16/TOMO/CASHIER-LOCAL.png`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/ledger.js` — `archives/TOMO-n8n-DEV/ledger.js`
+- نسخة سابقة — `archives/TOMO-n8n-DEV/queue.mjs`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/returns.js` — `archives/TOMO-n8n-DEV/returns.js`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/storefront/desk.html` — `archives/TOMO-n8n-DEV/storefront/desk.html`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/storefront/ops.js` — `archives/TOMO-n8n-DEV/storefront/ops.js`
+- تم — `fix/src/rider.js`
+- تم — `fix/src/web/desk.html`
+- تم — `fix/src/web/ops.js`
+- تم — `fix/test-rider.mjs`
+- تم — `fix/tests/rider-ops.mjs`
+- مكرر مطابق • `fix/src/rider.js` — `lab/src/rider.js`
+- نسخة سابقة — `lab/src/web/desk.html`
+- مكرر مطابق • `fix/src/web/ops.js` — `lab/src/web/ops.js`
+- مكرر مطابق • `fix/test-rider.mjs` — `lab/test-rider.mjs`
+- مكرر مطابق • `fix/tests/rider-ops.mjs` — `lab/tests/rider-ops.mjs`
 
 ## 6. الموقع والتطبيقات والاختبارات والأصول والنسخ السابقة
 
