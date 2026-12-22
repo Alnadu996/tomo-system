@@ -6,11 +6,14 @@
 
 - الجرد والحماية — 3e822b533b76de35e61d2dd168d1d85de8078258
 - مسارات n8n (أ) — 3673148a3605e5c24c174256c987bc8472e165ad
+- مسارات n8n (ب) — eb1c271871fad402e31c571b8a026d0804be0334
+
+حُوّلت أوزان النموذج المضمن في TOMO-Generative.json إلى أعداد صحيحة بدل الترميز النصي، مع الاحتفاظ بمعاملات القياس.
 
 | القسم | تم | باقي |
 |---|---:|---:|
 | 1. الجرد والحماية | 2 | 0 |
-| 2. مسارات n8n | 8 | 8 |
+| 2. مسارات n8n | 16 | 0 |
 | 3. بوت الطلبات «مي» ووصفات «تاكل إيه النهارده» وملفات المحادثة | 0 | 88 |
 | 4. قاعدة البيانات والجداول | 0 | 63 |
 | 5. الكاشير والحسابات والتشغيل | 0 | 110 |
@@ -32,14 +35,14 @@
 - تم (أ) — `archives/TOMO-Mobile-System/TOMO/workflow.json`
 - تم (أ) — `archives/TOMO-Mobile-System/TOMO/workflow.manual.json`
 - تم (أ) — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/workflow.json`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/workflow.manual.json`
-- باقي — `archives/TOMO-Rider-DEV/TOMO-Rider-DEV.json`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/workflow.json`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/workflow.manual.json`
-- باقي — `archives/TOMO-n8n-DEV/TOMO-Demo.json`
-- باقي — `archives/TOMO-n8n-DEV/TOMO-WhatsApp-AI.json`
-- باقي — `fix/TOMO-Rider-DEV.json`
-- باقي — `lab/TOMO-Rider-DEV.json`
+- تم (ب) — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/workflow.manual.json`
+- تم (ب) — `archives/TOMO-Rider-DEV/TOMO-Rider-DEV.json`
+- تم (ب) — `archives/TOMO-local-system-2026-12-16/TOMO/workflow.json`
+- تم (ب) — `archives/TOMO-local-system-2026-12-16/TOMO/workflow.manual.json`
+- تم (ب) — `archives/TOMO-n8n-DEV/TOMO-Demo.json`
+- تم (ب) — `archives/TOMO-n8n-DEV/TOMO-WhatsApp-AI.json`
+- تم (ب) — `fix/TOMO-Rider-DEV.json`
+- تم (ب) — `lab/TOMO-Rider-DEV.json`
 
 ## 3. بوت الطلبات «مي» ووصفات «تاكل إيه النهارده» وملفات المحادثة
 
