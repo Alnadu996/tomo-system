@@ -18,6 +18,7 @@
 تعليمات مي في conversation.mjs وقواعد الوصفات في الكود. برومبت Qwen في qwen.mjs. النسخ المتطابقة تُذكر مع مسارها البديل، وقد تحتاج النسخ التجريبية إلى ربط المسارات قبل التشغيل. لا يشمل هذا الجزء تشغيل الخدمات.
 
 - دفعة 1 • 5 ملفات • 73e7589d3abc73a5e5806ec8efb625fcf5abfd7c
+- دفعة 2 • 10 ملفات • 7afe533f01eb6fc09b230d12f0bb9a28949b635c
 
 ### مراجعة قبل الموقع
 
@@ -27,7 +28,7 @@
 |---|---:|---:|---:|
 | 1. الجرد والحماية | 2 | 0 | 0 |
 | 2. مسارات n8n | 16 | 0 | 0 |
-| 3. بوت الطلبات «مي» ووصفات «تاكل إيه النهارده» وملفات المحادثة | 5 | 19 | 64 |
+| 3. بوت الطلبات «مي» ووصفات «تاكل إيه النهارده» وملفات المحادثة | 15 | 9 | 64 |
 | 4. قاعدة البيانات والجداول | 0 | 63 | 0 |
 | 5. الكاشير والحسابات والتشغيل | 0 | 110 | 0 |
 | 6. الموقع والتطبيقات والاختبارات والأصول والنسخ السابقة | 0 | 644 | 0 |
@@ -105,10 +106,10 @@
 - باقي — `archives/TOMO-GenAI-DEV/train.py`
 - باقي — `archives/TOMO-GenAI-DEV/weights.json`
 - باقي — `archives/TOMO-GenAI-DEV/worker.js`
-- باقي — `archives/TOMO-Mobile-System/TOMO/generate.cjs`
-- باقي — `archives/TOMO-Mobile-System/TOMO/parser.js`
-- باقي — `archives/TOMO-Mobile-System/TOMO/recipe-source.mjs`
-- باقي — `archives/TOMO-Mobile-System/TOMO/recipes.cjs`
+- تم • دفعة 2 — `archives/TOMO-Mobile-System/TOMO/generate.cjs`
+- تم • دفعة 2 — `archives/TOMO-Mobile-System/TOMO/parser.js`
+- تم • دفعة 2 — `archives/TOMO-Mobile-System/TOMO/recipe-source.mjs`
+- تم • دفعة 2 — `archives/TOMO-Mobile-System/TOMO/recipes.cjs`
 - باقي — `archives/TOMO-Mobile-System/TOMO/test-recipe.cjs`
 - مكرر مطابق • المرجع `archives/TOMO-Mobile-System/TOMO/generate.cjs` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/generate.cjs`
 - إصدار سابق • المرجع `archives/TOMO-Mobile-System/TOMO/parser.js` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/parser.js`
@@ -135,12 +136,12 @@
 - مكرر مطابق • المرجع `fix/src/parser.cjs` — `archives/TOMO-n8n-DEV/parser.cjs`
 - مكرر مطابق • المرجع `fix/src/web/chat.js` — `archives/TOMO-n8n-DEV/storefront/chat.js`
 - مكرر مطابق • المرجع `archives/TOMO-GenAI-DEV/worker.js` — `archives/TOMO-n8n-DEV/worker.js`
-- باقي — `fix/generate.py`
-- باقي — `fix/src/conversation.mjs`
-- باقي — `fix/src/engine.mjs`
-- باقي — `fix/src/model.mjs`
-- باقي — `fix/src/parser.cjs`
-- باقي — `fix/src/web/chat.js`
+- تم • دفعة 2 — `fix/generate.py`
+- تم • دفعة 2 — `fix/src/conversation.mjs`
+- تم • دفعة 2 — `fix/src/engine.mjs`
+- تم • دفعة 2 — `fix/src/model.mjs`
+- تم • دفعة 2 — `fix/src/parser.cjs`
+- تم • دفعة 2 — `fix/src/web/chat.js`
 - مكرر مطابق • المرجع `fix/generate.py` — `lab/generate.py`
 - إصدار سابق • المرجع `fix/src/conversation.mjs` — `lab/src/conversation.mjs`
 - إصدار سابق • المرجع `fix/src/engine.mjs` — `lab/src/engine.mjs`
