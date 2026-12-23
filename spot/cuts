@@ -1,0 +1,14 @@
+set -e
+cutscene(){
+ ffmpeg -y -loglevel error -threads 3 -ss "$2" -i "$1.mp4" -vf "fps=25,crop=ih*9/16:ih:iw*$4-ow/2:0,scale=1080:1920,setsar=1,eq=contrast=1.04:saturation=1.13" -frames:v "$3" -an -threads 4 -c:v libx264 -preset ultrafast -crf 15 clip$5.mp4
+ echo file clip$5.mp4 >> list
+}
+>list
+cutscene 4818228 0.25 62 0.48 1
+cutscene 7226918 3 59 0.5 2
+cutscene 36424373 1 69 0.51 3
+cutscene 9058214 0.5 60 0.4 4
+cutscene 30402204 1 84 0.5 5
+cutscene 4818228 7 85 0.57 6
+cutscene 7226918 9 81 0.5 7
+ffmpeg -y -loglevel error -f concat -safe 0 -i list -c copy base.mp4

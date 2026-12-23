@@ -1,0 +1,38 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="UTF-8"><title>تومو • استوديو الافتتاح</title>
+<style>
+@font-face{font-family:Cairo;src:url(font.woff2);font-weight:200 1000}*{box-sizing:border-box}body{margin:0;font:600 36px/1.5 Cairo,Arial;color:#104633;background:#ece9da}main{position:relative;overflow:hidden;width:1080px;height:1350px;background:#fff1c6;display:flex;flex-direction:column;align-items:center;text-align:center}header,footer{display:flex;justify-content:space-between;align-items:center;width:100%;padding:48px 70px 0}header{font-weight:850}strong{font-size:76px;line-height:1.25;letter-spacing:-3px;font-weight:1000}em{font-size:32px;font-style:normal;border:3px solid;border-radius:100px;padding:8px 32px}h1{font-size:106px;line-height:1.27;letter-spacing:-3px;margin:38px 20px 16px;font-weight:1000;z-index:1}p{margin:0;font-size:43px;font-weight:750;line-height:1.6}figure{width:630px;height:630px;margin:auto;background-size:200% 200%;background-image:url(poses.png);mix-blend-mode:multiply}footer{padding:0 66px 56px;font-weight:850;font-size:36px}footer span{background:#104633;color:#fff2bf;border-radius:80px;padding:16px 45px}small{font-size:31px}main.green{background:#124832;color:#fff2c2}.green figure,.red figure{mix-blend-mode:normal;border-radius:50%;width:572px;height:572px}.green footer span,.red footer span{background:#ffe080;color:#104633}.green h1{color:#ffe080}main.red{background:#ad341e;color:#fff4dc}.photo figure{width:960px;height:640px;background-size:300% auto;border-radius:50px;mix-blend-mode:normal}.story{height:1920px;padding:150px 0 230px}.story figure{width:760px;height:760px}.story h1{margin-top:90px;font-size:100px}.story footer{justify-content:center;font-size:48px}.story small{display:none}.avatar{background:#fff1bf url(logo.png) center/cover;width:1080px;height:1080px}.cover{width:1640px;height:720px;background:url(market.png) left center/cover;align-items:flex-start;justify-content:center;padding-right:160px}.cover h1{font-size:86px;margin:20px 0}.cover strong{font-size:112px}.cover p{font-size:36px}.hl{height:1920px;justify-content:center}.hl figure{border-radius:100%;margin:0;width:660px;height:660px}.hl strong{font-size:92px}
+</style><main id="card"></main>
+<script>
+const posts=[
+['أهلاً يا بدر!','أنا تومو، بنجهّز تجربة خضار وفاكهة','إنت من أنهي حي؟',3,'green'],
+['هناكل إيه النهارده؟','قولّي عددكم وميزانيتكم واللي عندكم','جرّب تكتبها في تعليق',0,''],
+['الوزن اتغيّر؟','راجع الفرق في الحساب قبل ما توافق','شوف مثال في البوست',2,'red'],
+['للسلطة ولا للتسبيكة؟','نفس الطماطم، وكل طبخة ليها اختيارها','بتختارها إزاي؟',1,'photo'],
+['شروة على قدّك','عندك بصل في البيت؟ نشيله من المقادير','قول لنا إيه عندك',1,'green'],
+['صينية تكفي أربعة','كيلو بطاطس ونص كيلو طماطم و٢٤٠ جم بصل','احفظ المقادير',0,'photo'],
+['الطلب في رسالة','الصنف والكمية والحي، والتأكيد بعد المراجعة','شوف مثال واتساب',1,'red'],
+['كوسة بالصلصة','فكرة للغدا من غير حيرة طويلة','احفظ الوصفة',2,'photo'],
+['إيه أهم حاجة ليك؟','الفرز ولا وضوح الحساب ولا ميعاد التوصيل؟','اختار واحدة',3,'']]
+const stories=[
+['يا أهالي بدر','بنجهّز تجربة في حي واحد','اكتب اسم حيّك',3],
+['عندك كام فرد؟','هنحسب الخضار على عددكم','اتنين ولا أربعة؟',1],
+['الغدا واقف على إيه؟','الفكرة ولا المقادير؟','اختار في الاستطلاع',0],
+['إيه في التلاجة؟','اكتب صنفين ونفكّر في أكلة','صندوق الأسئلة',1],
+['شوربة لتلاتة','٣٦٠ جم بطاطس و٢٧٠ جم جزر','كمّل للمقادير',0],
+['وشوية كوسة','٣٠٠ جم كوسة و٩٠ جم بصل مع مرقة البيت','احفظ الوصفة',0],
+['الميزان قال أقل؟','٢ كيلو بقوا ١٫٩؟ راجع الإجمالي الجديد','الفرق ١٠٠ جرام',2],
+['هتكتب إيه؟','مثال واتساب • كيلو طماطم جامدة للسلطة','كمّل الرسالة بالكمية والحي',1],
+['تفضّل أنهي وقت؟','بنجمع تفضيلاتكم قبل تحديد المواعيد','الصبح ولا بالليل؟',3],
+['نبدأ بأنهي شروة؟','خضار طبخة ولا فاكهة الأسبوع؟','صوّت لاختيارك',3]]
+const highlights=['عنّا','الوصفات','الطلب','الميزان','التسليم','أسئلتك']
+const deals=[['شروة الأسبوع','[الأصناف والأوزان]','[السعر النهائي]'],['عرض النهارده','[الكمية وموعد الانتهاء]','[السعر بعد الخصم]'],['خضار طبختك','[عدد الأفراد والمكونات]','[السعر والشروط]']]
+let q=new URLSearchParams(location.search),k=q.get('type')||'post',i=Number(q.get('n')||1)-1
+function picture(n,photo=false){return '<figure style="background-position:'+(photo?n*50+'% center':n%2*100+'% '+Math.floor(n/2)*100+'%')+';'+(photo?'background-image:url(lunch.png)':'')+'"></figure>'}
+const brand='<strong>تومو</strong>'
+if(k==='avatar')card.className=k
+else if(k==='cover'){card.className=k;card.innerHTML=brand+'<h1>من حيرة الغدا<br>لحد باب البيت</h1><p>تجربة خضار وفاكهة • مدينة بدر</p>'}
+else if(k==='hl'){card.className=k;card.innerHTML=picture([3,0,1,2,3,1][i])+'<strong>'+highlights[i]+'</strong>'}
+else{const [title,sub,cta,n,style]=k==='story'?stories[i]:k==='deal'?[...deals[i],i]:posts[i]
+card.className=k+' '+(style??['green','','red'][i%3]);card.innerHTML='<header>'+brand+'<em>'+(k==='deal'?'قالب داخلي':'قريبًا في بدر')+'</em></header><h1>'+title+'</h1><p>'+sub+'</p>'+picture(n,style==='photo')+'<footer><span>'+cta+'</span><small>خضار وفاكهة • بدر</small></footer>'}
+card.contentEditable=true
+</script></html>

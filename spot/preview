@@ -1,0 +1,1 @@
+for f in "$@";do echo $f;ffprobe -v error -select_streams v -show_entries stream=width,height,duration -of csv $f;ffmpeg -threads 3 -loglevel error -y -i $f -vf 'fps=1/3,scale=156:164:force_original_aspect_ratio=decrease,pad=156:164:(ow-iw)/2:(oh-ih)/2,tile=5x1' -frames:v 1 $f.jpg;done

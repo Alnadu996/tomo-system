@@ -1,0 +1,1 @@
+{"name": "tomo-badr-local", "private": true, "type": "module", "scripts": {"start": "node local.mjs", "test": "node gates.mjs && node check.mjs"}}

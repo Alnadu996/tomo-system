@@ -1,0 +1,72 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>تومو | رحلة الطلب التجريبية</title>
+<style>
+:root{font-family:system-ui,Tahoma,sans-serif;color:#1b3129;background:#f5f6ef;line-height:1.65;--card:#fff;--accent:#23543d;--soft:#eff4e8}*{box-sizing:border-box}
+body{margin:0}main{padding:20px;max-width:970px;margin:auto}header{max-width:680px;margin:0 0 20px}
+.logo{font-size:2.1rem;font-weight:900;color:var(--accent);margin:0}.badge{display:inline-block;background:#fbeac1;color:#534113;border-radius:30px;padding:2px 12px;font-size:.85rem}h1,h2,h3{line-height:1.25;margin:.75rem 0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button{cursor:pointer;padding:8px 14px;background:#fff;color:var(--accent);border:1px solid #a8b7a7;border-radius:9px;font:inherit;font-weight:650;min-height:44px}button.primary,button[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}button:disabled{opacity:.65;cursor:wait}
+section.panel,article{background:var(--card);border:1px solid #dce2d6;padding:20px;border-radius:16px;margin-bottom:14px}[hidden]{display:none!important}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>*{flex:1 1 150px}
+label{display:block;font-weight:650}input,select,textarea{font:inherit;width:100%;padding:8px;border:1px solid #879989;border-radius:8px;background:#fff;color:#1b3129;min-height:44px}textarea{min-height:74px}
+small,.muted{color:#496354}.notice{margin:12px 0;background:var(--soft);border-inline-start:4px solid #69806a;padding:8px 13px;overflow-wrap:anywhere}.notice.error{background:#fceee8;border-color:#be513b}.quoted{background:var(--soft);padding:12px;border-radius:9px}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:.4rem 0;padding:.6rem;background:#f6f7f4;border-radius:8px}code,bdi{overflow-wrap:anywhere}ul{padding-inline-start:1.5rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}.grid article{margin:0}.app-footer{padding:8px 0;color:#496354}
+pre{white-space:pre-wrap;overflow-wrap:anywhere} input,select{max-width:100%}</style>
+</head>
+<body><main>
+<header><p class="logo">تومو</p><span class="badge">محاكاة محلية • بيانات اصطناعية</span><h1>من الشروة للتسوية</h1><p>ابدأ من الموقع، كمّل من واتساب التجريبي، وراجع نفس الطلب في التجهيز والكاشير. مفيش رسائل حقيقية أو مدفوعات.</p></header>
+<nav role="tablist" aria-label="واجهات النظام">
+<button type="button" role="tab" aria-controls="site" aria-selected="true" id="tab-site">الموقع</button>
+<button type="button" role="tab" aria-controls="whatsapp" aria-selected="false" id="tab-whatsapp">محاكي واتساب</button>
+<button type="button" role="tab" aria-controls="staff" aria-selected="false" id="tab-staff">التجهيز والكاشير</button>
+</nav>
+<section class="panel" id="site" role="tabpanel" aria-labelledby="tab-site">
+<h2>ابدأ مسودة الشروة</h2>
+<p class="muted">الأوزان بالجرام. العرض والسعر النهائيان يأتيان من النظام، مش من الشاشة دي.</p>
+<form id="draft-form">
+<div class="grid" id="cart"></div>
+<p><button type="submit" class="primary">افتح المسودة</button></p>
+</form>
+<div id="site-result" class="notice" role="status" hidden></div>
+<div id="site-link" class="quoted" hidden>
+<p>كود الطلب: <bdi id="site-order-id"></bdi></p>
+<p>كود الربط: <bdi id="site-link-code"></bdi></p>
+<div class="row"><button id="use-link" type="button" class="primary">جهّز رسالة الربط</button><button id="site-offer" type="button">اعرض الإجمالي</button><button id="site-refresh" type="button">آخر حالة محفوظة</button></div>
+</div>
+<div id="site-state" aria-live="polite"></div>
+</section>
+<section class="panel" id="whatsapp" role="tabpanel" aria-labelledby="tab-whatsapp" hidden>
+<h2>محادثة واتساب تجريبية</h2>
+<form id="wa-form">
+<div class="row"><div><label for="household">معرّف المرسل التجريبي</label><input id="household" value="تتحدد عند أول رسالة" readonly dir="rtl"></div><div><label for="mock-id">معرّف الحدث (اختياري لإعادة المحاولة)</label><input id="mock-id" dir="ltr" placeholder="SYN-MSG-1"></div></div>
+<label for="wa-text">رسالة العميل</label><textarea id="wa-text" required placeholder="اربط كود الربط"></textarea>
+<p class="row"><button type="submit" class="primary">نفّذ الرسالة الوهمية</button><button type="button" id="use-recipes">تاكل إيه النهارده؟</button><button type="button" id="use-quote">جهّز طلب العرض</button></p>
+</form>
+<div id="wa-result" class="notice" role="status" hidden></div>
+<div id="wa-thread" aria-live="polite"></div>
+</section>
+<section class="panel" id="staff" role="tabpanel" aria-labelledby="tab-staff" hidden>
+<h2>التجهيز والكاشير</h2>
+<form id="staff-login"><div class="row"><div><label for="staff-token">رمز جلسة الموظف التجريبية</label><input id="staff-token" type="password" autocomplete="off" required dir="ltr"></div><div><button type="submit" class="primary">هات الطلبات من النظام</button></div></div></form>
+<div id="staff-result" class="notice" role="status" hidden></div>
+<div id="staff-money" aria-live="polite"></div><div id="badr"></div><div id="staff-tools"></div><div id="staff-notices"></div><div id="staff-orders" aria-live="polite"></div>
+<form id="staff-action" hidden>
+<h3>إجراء على طلب</h3>
+<div class="row"><div><label for="staff-order-id">كود الطلب</label><input id="staff-order-id" required dir="ltr"></div>
+<div><label for="action-type">الإجراء المطلوب</label><select id="action-type">
+<option value="revise">عرض بديل (تعديل)</option><option value="prepare">إثبات تجهيز الشنطة</option><option value="dispatch">سلّم للطيّار</option><option value="cancel">إلغاء قبل الخروج</option><option value="deliver_transfer">تسليم بطلب تحويل</option><option value="tip_verify">إثبات تحصيل الشكر</option><option value="deliver_cash">تسليم وتسجيل نقد عند الطيّار</option><option value="cash_handover">تسليم العهدة للكاشير</option><option value="transfer_pending">تحويل معلّق</option><option value="transfer_verified">اعتماد قيد تحويل</option><option value="refund_verified">إثبات رد المبلغ</option></select></div></div>
+<div id="field-version" hidden><label for="action-version">نسخة العرض المقبولة</label><input type="number" min="1" step="1" id="action-version"></div>
+<div id="field-bag" hidden><p>اكتب الوزن الصافي المقاس لكل صنف، والفرز اللي اتجهز.</p><div id="bag-items" class="grid"></div></div>
+<div id="field-lines"><label for="action-lines">الصنف والوحدة والوزن الفعلي (JSON)</label><textarea id="action-lines" dir="ltr"></textarea><small>اكتب الأصناف اللي العرض الجديد فعلاً هيشملها.</small></div>
+<div id="field-amount" hidden><label for="action-amount">المبلغ بالقروش</label><input type="number" min="1" step="1" id="action-amount" dir="ltr"></div>
+<div id="field-reference" hidden><label for="action-reference">مرجع العملية التجريبي</label><input id="action-reference" dir="ltr"></div>
+<div id="field-original" hidden><label for="action-original">مرجع التحويل الأصلي</label><input id="action-original" dir="ltr"></div>
+<p id="field-extra" hidden><label for="action-extra">الطيّار أو طريقة التحويل</label><select id="action-extra"></select></p><p><button type="submit" class="primary">نفّذ الإجراء التجريبي</button></p>
+</form>
+</section>
+<footer class="app-footer">كل شاشة تقرأ نفس الطلب من الخادم. الاستلام، التجهيز، التسليم والتسوية ليهم حالات منفصلة.</footer>
+</main><script src="/app.js"></script></body></html>

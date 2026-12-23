@@ -1,6 +1,6 @@
 # تومو | متابعة رفع فرع handoff
 
-يشمل الجرد 924 ملفًا من نسخة التسليم وملف المتابعة. README.md موجود مسبقًا. التصنيف حسب المسار ووظيفة الملف الظاهرة، ولا يثبت وجود برومبت مستقل لكل بوت. تتكرر بعض المسارات في نسخ المشروع المختلفة.
+يشمل الجرد 924 مسارًا من نسخة التسليم وملف المتابعة و12 ملفًا إضافيًا في الجزء السادس. README.md موجود مسبقًا. التصنيف حسب المسار ووظيفة الملف الظاهرة، ولا يثبت وجود برومبت مستقل لكل بوت. تتكرر بعض المسارات في نسخ المشروع المختلفة.
 
 ## سجل الرفع
 
@@ -14,6 +14,8 @@
 - الجزء 4 • 12 ملفًا • f6af1e2b283a3fba7c1f8cc8014f16c52e4ca773
 
 - الجزء 5 • 32 ملفًا • 8ab342c73734fb88dd15aad478328fc862dcddc3
+
+- الجزء 6 • 245 ملفًا • سجل هذا التغيير على handoff
 
 ### ملاحظات التسليم
 
@@ -31,9 +33,15 @@
 
 تستخدم ملفات generate.js وgenerative.ts وtrain.py وweights.json أوزانًا رقمية متوافقة مع ملف سير العمل المرفوع.
 
-### مراجعة قبل الموقع
+### مستبعد: يحتاج مراجعة ميدو
 
-سُجل ملفا Gazar-storefront-revised.html وGazar-Customer-Journey.html للمراجعة الاحترازية. لم يظهر في النص المفحوص دليل على بيانات عملاء. يحتوي الملفان صورًا مضمنة تتطلب مراجعة منفصلة قبل رفع الموقع. شمل الاستبعاد بالامتداد جداول XLSX وCSV مثل orders.csv وقوائم الأسعار والتقويم، فلا يعني أن جميعها خاصة. لم يظهر في جرد التسليم ملف كود آخر مستبعد باسمه بسبب customer أو token.
+- `media/TOMO-Instagram.jpg`
+
+### الموقع والأصول
+
+- روجعت صور Gazar-Customer-Journey وGazar-storefront-revised. تضم الصفحتان صور منتجات ورفوف سوق. فُصلت الصور والصوت عن كود الصفحات، مع روابط إلى ملفاتها المشتركة. افتح الصفحتين من نسخة كاملة تحتفظ ببنية المجلدات.
+- تستخدم معاينة Tomo-Badr-V2 ملفات R2 وR3 وR4 من finalcopy بدل التضمين التالف في المصدر. اجتازت الصفحات الثلاث فحص صياغة JavaScript ووجود الأصول محليًا. لم تُختبر في متصفح خلال الرفع.
+- استُبعدت المسودات والنسخ السابقة ومخرجات البناء المكررة والجداول وملفات التشغيل الخاصة. لا يشمل التسليم تفعيل الخدمات أو النشر. يُقرأ تقرير التسليم في سياق حزمة المصدر قبل تصفية المكررات، ويبيّن الجرد أدناه ما وصل إلى الفرع.
 
 | القسم | تم | باقي | مكرر أو سابق أو مستبعد |
 |---|---:|---:|---:|
@@ -42,7 +50,7 @@
 | 3. بوت الطلبات «مي» ووصفات «تاكل إيه النهارده» وملفات المحادثة | 24 | 0 | 64 |
 | 4. قاعدة البيانات والجداول | 12 | 0 | 51 |
 | 5. الكاشير والحسابات والتشغيل | 32 | 0 | 78 |
-| 6. الموقع والتطبيقات والاختبارات والأصول والنسخ السابقة | 0 | 644 | 0 |
+| 6. الموقع والتطبيقات والاختبارات والأصول والنسخ السابقة | 245 | 0 | 411 |
 | 7. التسليم والاستبعادات | 0 | 2 | 0 |
 
 ## 1. الجرد والحماية
@@ -341,652 +349,722 @@
 
 ## 6. الموقع والتطبيقات والاختبارات والأصول والنسخ السابقة
 
-- باقي — `Avatar.jpg`
-- باقي — `Cover.jpg`
-- باقي — `animator`
-- باقي — `archives/Badr-Order-Simulator/badr-order-sim/README.md`
-- باقي — `archives/Badr-Order-Simulator/badr-order-sim/TEST-RESULTS.txt`
-- باقي — `archives/Badr-Order-Simulator/badr-order-sim/dist/server/index.js`
-- باقي — `archives/Badr-Order-Simulator/badr-order-sim/package.json`
-- باقي — `archives/Badr-Order-Simulator/badr-order-sim/public/app.js`
-- باقي — `archives/Badr-Order-Simulator/badr-order-sim/public/index.html`
-- باقي — `archives/Badr-Order-Simulator/badr-order-sim/public/market.jpg`
-- باقي — `archives/Badr-Order-Simulator/badr-order-sim/public/style.css`
-- باقي — `archives/Badr-Order-Simulator/badr-order-sim/scripts/build.mjs`
-- باقي — `archives/Badr-Order-Simulator/badr-order-sim/scripts/local.mjs`
-- باقي — `archives/Badr-Order-Simulator/badr-order-sim/scripts/test-simulator.mjs`
-- باقي — `archives/Badr-Order-Simulator/badr-order-sim/server/accounts.mjs`
-- باقي — `archives/Badr-Order-Simulator/badr-order-sim/server/catalog.mjs`
-- باقي — `archives/Badr-Order-Simulator/badr-order-sim/server/provider-signature.mjs`
-- باقي — `archives/Gazar-connected-v3/Gazar-connected/.gitignore`
-- باقي — `archives/Gazar-connected-v3/Gazar-connected/.openai/hosting.json`
-- باقي — `archives/Gazar-connected-v3/Gazar-connected/README.md`
-- باقي — `archives/Gazar-connected-v3/Gazar-connected/dist/server/index.js`
-- باقي — `archives/Gazar-connected-v3/Gazar-connected/package.json`
-- باقي — `archives/Gazar-connected-v3/Gazar-connected/public/app.js`
-- باقي — `archives/Gazar-connected-v3/Gazar-connected/public/index.html`
-- باقي — `archives/Gazar-connected-v3/Gazar-connected/public/market.jpg`
-- باقي — `archives/Gazar-connected-v3/Gazar-connected/public/style.css`
-- باقي — `archives/Gazar-connected-v3/Gazar-connected/scripts/build.mjs`
-- باقي — `archives/Gazar-connected-v3/Gazar-connected/scripts/local.mjs`
-- باقي — `archives/Gazar-connected-v3/Gazar-connected/scripts/test.mjs`
-- باقي — `archives/Gazar-connected-v3/Gazar-connected/scripts/ui-check.mjs`
-- باقي — `archives/Gazar-connected-v3/Gazar-connected/server/catalog.mjs`
-- باقي — `archives/Gazar-v4/Gazar-v4/.gitignore`
-- باقي — `archives/Gazar-v4/Gazar-v4/.openai/hosting.json`
-- باقي — `archives/Gazar-v4/Gazar-v4/README.md`
-- باقي — `archives/Gazar-v4/Gazar-v4/dist/server/index.js`
-- باقي — `archives/Gazar-v4/Gazar-v4/package.json`
-- باقي — `archives/Gazar-v4/Gazar-v4/public/app.js`
-- باقي — `archives/Gazar-v4/Gazar-v4/public/index.html`
-- باقي — `archives/Gazar-v4/Gazar-v4/public/market.jpg`
-- باقي — `archives/Gazar-v4/Gazar-v4/public/style.css`
-- باقي — `archives/Gazar-v4/Gazar-v4/scripts/build.mjs`
-- باقي — `archives/Gazar-v4/Gazar-v4/scripts/local.mjs`
-- باقي — `archives/Gazar-v4/Gazar-v4/scripts/test.mjs`
-- باقي — `archives/Gazar-v4/Gazar-v4/scripts/ui-check.mjs`
-- باقي — `archives/Gazar-v4/Gazar-v4/server/catalog.mjs`
-- باقي — `archives/Gazar-v4/Gazar-v4/server/provider-signature.mjs`
-- باقي — `archives/Gazar-v5/Gazar-v5/.gitignore`
-- باقي — `archives/Gazar-v5/Gazar-v5/.openai/hosting.json`
-- باقي — `archives/Gazar-v5/Gazar-v5/README.md`
-- باقي — `archives/Gazar-v5/Gazar-v5/dist/server/index.js`
-- باقي — `archives/Gazar-v5/Gazar-v5/package.json`
-- باقي — `archives/Gazar-v5/Gazar-v5/public/app.js`
-- باقي — `archives/Gazar-v5/Gazar-v5/public/index.html`
-- باقي — `archives/Gazar-v5/Gazar-v5/public/market.jpg`
-- باقي — `archives/Gazar-v5/Gazar-v5/public/style.css`
-- باقي — `archives/Gazar-v5/Gazar-v5/scripts/build.mjs`
-- باقي — `archives/Gazar-v5/Gazar-v5/scripts/local.mjs`
-- باقي — `archives/Gazar-v5/Gazar-v5/scripts/test.mjs`
-- باقي — `archives/Gazar-v5/Gazar-v5/scripts/ui-check.mjs`
-- باقي — `archives/Gazar-v5/Gazar-v5/server/catalog.mjs`
-- باقي — `archives/Gazar-v5/Gazar-v5/server/provider-signature.mjs`
-- باقي — `archives/Gazar-v6/Gazar-v6/.gitignore`
-- باقي — `archives/Gazar-v6/Gazar-v6/.openai/hosting.json`
-- باقي — `archives/Gazar-v6/Gazar-v6/README.md`
-- باقي — `archives/Gazar-v6/Gazar-v6/dist/server/index.js`
-- باقي — `archives/Gazar-v6/Gazar-v6/package.json`
-- باقي — `archives/Gazar-v6/Gazar-v6/public/app.js`
-- باقي — `archives/Gazar-v6/Gazar-v6/public/index.html`
-- باقي — `archives/Gazar-v6/Gazar-v6/public/market.jpg`
-- باقي — `archives/Gazar-v6/Gazar-v6/public/style.css`
-- باقي — `archives/Gazar-v6/Gazar-v6/scripts/build.mjs`
-- باقي — `archives/Gazar-v6/Gazar-v6/scripts/local.mjs`
-- باقي — `archives/Gazar-v6/Gazar-v6/scripts/test.mjs`
-- باقي — `archives/Gazar-v6/Gazar-v6/scripts/ui-check.mjs`
-- باقي — `archives/Gazar-v6/Gazar-v6/server/catalog.mjs`
-- باقي — `archives/Gazar-v6/Gazar-v6/server/provider-signature.mjs`
-- باقي — `archives/Gazar-v7/Gazar-v7/.gitignore`
-- باقي — `archives/Gazar-v7/Gazar-v7/.openai/hosting.json`
-- باقي — `archives/Gazar-v7/Gazar-v7/README.md`
-- باقي — `archives/Gazar-v7/Gazar-v7/dist/server/index.js`
-- باقي — `archives/Gazar-v7/Gazar-v7/package.json`
-- باقي — `archives/Gazar-v7/Gazar-v7/public/app.js`
-- باقي — `archives/Gazar-v7/Gazar-v7/public/index.html`
-- باقي — `archives/Gazar-v7/Gazar-v7/public/market.jpg`
-- باقي — `archives/Gazar-v7/Gazar-v7/public/style.css`
-- باقي — `archives/Gazar-v7/Gazar-v7/scripts/build.mjs`
-- باقي — `archives/Gazar-v7/Gazar-v7/scripts/local.mjs`
-- باقي — `archives/Gazar-v7/Gazar-v7/scripts/test.mjs`
-- باقي — `archives/Gazar-v7/Gazar-v7/scripts/ui-check.mjs`
-- باقي — `archives/Gazar-v7/Gazar-v7/server/catalog.mjs`
-- باقي — `archives/Gazar-v7/Gazar-v7/server/provider-signature.mjs`
-- باقي — `archives/Gazar-v8/Gazar-v8/.gitignore`
-- باقي — `archives/Gazar-v8/Gazar-v8/.openai/hosting.json`
-- باقي — `archives/Gazar-v8/Gazar-v8/README.md`
-- باقي — `archives/Gazar-v8/Gazar-v8/dist/server/index.js`
-- باقي — `archives/Gazar-v8/Gazar-v8/package.json`
-- باقي — `archives/Gazar-v8/Gazar-v8/public/app.js`
-- باقي — `archives/Gazar-v8/Gazar-v8/public/index.html`
-- باقي — `archives/Gazar-v8/Gazar-v8/public/market.jpg`
-- باقي — `archives/Gazar-v8/Gazar-v8/public/style.css`
-- باقي — `archives/Gazar-v8/Gazar-v8/scripts/build.mjs`
-- باقي — `archives/Gazar-v8/Gazar-v8/scripts/local.mjs`
-- باقي — `archives/Gazar-v8/Gazar-v8/scripts/test.mjs`
-- باقي — `archives/Gazar-v8/Gazar-v8/scripts/ui-check.mjs`
-- باقي — `archives/Gazar-v8/Gazar-v8/server/accounts.mjs`
-- باقي — `archives/Gazar-v8/Gazar-v8/server/catalog.mjs`
-- باقي — `archives/Gazar-v8/Gazar-v8/server/provider-signature.mjs`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/README.md`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/badr.cjs`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/package-lock.json`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/package.json`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/public/app.js`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/public/index.html`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/server.cjs`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/test-a.cjs`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/test-all.sh`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/test-b.cjs`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/test-badr.cjs`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/test-c.cjs`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/test-d.cjs`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/test-e-final.cjs`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/test-ui.cjs`
-- باقي — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/test.cjs`
-- باقي — `archives/TOMO-Badr-Local/START.txt`
-- باقي — `archives/TOMO-Badr-Local/check.mjs`
-- باقي — `archives/TOMO-Badr-Local/dist/server/index.js`
-- باقي — `archives/TOMO-Badr-Local/fixture-wa.mjs`
-- باقي — `archives/TOMO-Badr-Local/gates.mjs`
-- باقي — `archives/TOMO-Badr-Local/local.mjs`
-- باقي — `archives/TOMO-Badr-Local/package.json`
-- باقي — `archives/TOMO-Badr-Local/scripts/compile.mjs`
-- باقي — `archives/TOMO-Badr-Local/src/commands.js`
-- باقي — `archives/TOMO-Badr-Local/src/hub.mjs`
-- باقي — `archives/TOMO-Badr-Local/src/routes.js`
-- باقي — `archives/TOMO-Badr-Local/src/web/LICENSE`
-- باقي — `archives/TOMO-Badr-Local/src/web/avatar1.jpg`
-- باقي — `archives/TOMO-Badr-Local/src/web/egypt.js`
-- باقي — `archives/TOMO-Badr-Local/src/web/font.woff2`
-- باقي — `archives/TOMO-Badr-Local/src/web/index.html`
-- باقي — `archives/TOMO-Badr-Local/src/web/lunch.webp`
-- باقي — `archives/TOMO-Badr-Local/src/web/market.css`
-- باقي — `archives/TOMO-Badr-Local/src/web/menu.js`
-- باقي — `archives/TOMO-Badr-Local/src/web/offers.js`
-- باقي — `archives/TOMO-Badr-Local/src/web/pages.css`
-- باقي — `archives/TOMO-Badr-Local/src/web/pages.js`
-- باقي — `archives/TOMO-Badr-Local/src/web/pilot.js`
-- باقي — `archives/TOMO-Badr-Local/src/web/session.js`
-- باقي — `archives/TOMO-Badr-Local/src/web/souk.webp`
-- باقي — `archives/TOMO-Badr-Local/src/web/staff.html`
-- باقي — `archives/TOMO-Badr-Local/src/web/staff.js`
-- باقي — `archives/TOMO-Badr-Local/src/web/street.webp`
-- باقي — `archives/TOMO-Badr-Local/src/web/tomo.js`
-- باقي — `archives/TOMO-Badr-Local/ui.mjs`
-- باقي — `archives/TOMO-GenAI-DEV/README.md`
-- باقي — `archives/TOMO-GenAI-DEV/assemble.py`
-- باقي — `archives/TOMO-GenAI-DEV/browser.cjs`
-- باقي — `archives/TOMO-GenAI-DEV/build.mjs`
-- باقي — `archives/TOMO-GenAI-DEV/checks.mjs`
-- باقي — `archives/TOMO-GenAI-DEV/flow.py`
-- باقي — `archives/TOMO-GenAI-DEV/hub.mjs`
-- باقي — `archives/TOMO-GenAI-DEV/journey.mjs`
-- باقي — `archives/TOMO-GenAI-DEV/probe.cjs`
-- باقي — `archives/TOMO-GenAI-DEV/run.sh`
-- باقي — `archives/TOMO-GenAI-DEV/server.mjs`
-- باقي — `archives/TOMO-GenAI-DEV/storefront/egypt.js`
-- باقي — `archives/TOMO-GenAI-DEV/storefront/index.html`
-- باقي — `archives/TOMO-GenAI-DEV/storefront/lunch.webp`
-- باقي — `archives/TOMO-GenAI-DEV/storefront/market.css`
-- باقي — `archives/TOMO-GenAI-DEV/storefront/menu.js`
-- باقي — `archives/TOMO-GenAI-DEV/storefront/offers.js`
-- باقي — `archives/TOMO-GenAI-DEV/storefront/pages.css`
-- باقي — `archives/TOMO-GenAI-DEV/storefront/pages.js`
-- باقي — `archives/TOMO-GenAI-DEV/storefront/session.js`
-- باقي — `archives/TOMO-GenAI-DEV/storefront/souk.webp`
-- باقي — `archives/TOMO-GenAI-DEV/storefront/street.webp`
-- باقي — `archives/TOMO-GenAI-DEV/storefront/tomo.js`
-- باقي — `archives/TOMO-GenAI-DEV/verify.mjs`
-- باقي — `archives/TOMO-Mobile-System/TOMO/README.md`
-- باقي — `archives/TOMO-Mobile-System/TOMO/TOMO-Mobile.html`
-- باقي — `archives/TOMO-Mobile-System/TOMO/TOMO-Preview.png`
-- باقي — `archives/TOMO-Mobile-System/TOMO/art/LICENSE`
-- باقي — `archives/TOMO-Mobile-System/TOMO/art/bunny.webp`
-- باقي — `archives/TOMO-Mobile-System/TOMO/art/font`
-- باقي — `archives/TOMO-Mobile-System/TOMO/art/food.webp`
-- باقي — `archives/TOMO-Mobile-System/TOMO/art/pair.webp`
-- باقي — `archives/TOMO-Mobile-System/TOMO/badr.cjs`
-- باقي — `archives/TOMO-Mobile-System/TOMO/build-shop.mjs`
-- باقي — `archives/TOMO-Mobile-System/TOMO/package-lock.json`
-- باقي — `archives/TOMO-Mobile-System/TOMO/package.json`
-- باقي — `archives/TOMO-Mobile-System/TOMO/public/app.js`
-- باقي — `archives/TOMO-Mobile-System/TOMO/public/index.html`
-- باقي — `archives/TOMO-Mobile-System/TOMO/public/shop.html`
-- باقي — `archives/TOMO-Mobile-System/TOMO/server.cjs`
-- باقي — `archives/TOMO-Mobile-System/TOMO/shop.template`
-- باقي — `archives/TOMO-Mobile-System/TOMO/test-a.cjs`
-- باقي — `archives/TOMO-Mobile-System/TOMO/test-all.sh`
-- باقي — `archives/TOMO-Mobile-System/TOMO/test-b.cjs`
-- باقي — `archives/TOMO-Mobile-System/TOMO/test-badr.cjs`
-- باقي — `archives/TOMO-Mobile-System/TOMO/test-c.cjs`
-- باقي — `archives/TOMO-Mobile-System/TOMO/test-d.cjs`
-- باقي — `archives/TOMO-Mobile-System/TOMO/test-e-final.cjs`
-- باقي — `archives/TOMO-Mobile-System/TOMO/test-mobile.cjs`
-- باقي — `archives/TOMO-Mobile-System/TOMO/test-ui.cjs`
-- باقي — `archives/TOMO-Mobile-System/TOMO/test.cjs`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/README.md`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/package-lock.json`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/package.json`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/public/app.js`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/public/index.html`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/server.cjs`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/test-a.cjs`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/test-all.sh`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/test-b.cjs`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/test-c.cjs`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/test-d.cjs`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/test-e-final.cjs`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/test-ui.cjs`
-- باقي — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/test.cjs`
-- باقي — `archives/TOMO-Rider-DEV/.openai/hosting.json`
-- باقي — `archives/TOMO-Rider-DEV/README.md`
-- باقي — `archives/TOMO-Rider-DEV/combine.py`
-- باقي — `archives/TOMO-Rider-DEV/combined.ts`
-- باقي — `archives/TOMO-Rider-DEV/package.json`
-- باقي — `archives/TOMO-Rider-DEV/scripts/build.sh`
-- باقي — `archives/TOMO-Rider-DEV/scripts/compile.mjs`
-- باقي — `archives/TOMO-Rider-DEV/scripts/validate-artifact.mjs`
-- باقي — `archives/TOMO-Rider-DEV/src/commands.js`
-- باقي — `archives/TOMO-Rider-DEV/src/fixture.js`
-- باقي — `archives/TOMO-Rider-DEV/src/hub.mjs`
-- باقي — `archives/TOMO-Rider-DEV/src/parse-node.js`
-- باقي — `archives/TOMO-Rider-DEV/src/rehearsal.js`
-- باقي — `archives/TOMO-Rider-DEV/src/routes.js`
-- باقي — `archives/TOMO-Rider-DEV/src/web/LICENSE`
-- باقي — `archives/TOMO-Rider-DEV/src/web/avatar1.jpg`
-- باقي — `archives/TOMO-Rider-DEV/src/web/egypt.js`
-- باقي — `archives/TOMO-Rider-DEV/src/web/font.woff2`
-- باقي — `archives/TOMO-Rider-DEV/src/web/index.html`
-- باقي — `archives/TOMO-Rider-DEV/src/web/lunch.webp`
-- باقي — `archives/TOMO-Rider-DEV/src/web/market.css`
-- باقي — `archives/TOMO-Rider-DEV/src/web/menu.js`
-- باقي — `archives/TOMO-Rider-DEV/src/web/offers.js`
-- باقي — `archives/TOMO-Rider-DEV/src/web/pages.css`
-- باقي — `archives/TOMO-Rider-DEV/src/web/pages.js`
-- باقي — `archives/TOMO-Rider-DEV/src/web/session.js`
-- باقي — `archives/TOMO-Rider-DEV/src/web/souk.webp`
-- باقي — `archives/TOMO-Rider-DEV/src/web/staff.html`
-- باقي — `archives/TOMO-Rider-DEV/src/web/staff.js`
-- باقي — `archives/TOMO-Rider-DEV/src/web/street.webp`
-- باقي — `archives/TOMO-Rider-DEV/src/web/tomo.js`
-- باقي — `archives/TOMO-Rider-DEV/test.sh`
-- باقي — `archives/TOMO-WhatsApp-Local/README.md`
-- باقي — `archives/TOMO-WhatsApp-Local/browser.cjs`
-- باقي — `archives/TOMO-WhatsApp-Local/build.mjs`
-- باقي — `archives/TOMO-WhatsApp-Local/hub.mjs`
-- باقي — `archives/TOMO-WhatsApp-Local/server.mjs`
-- باقي — `archives/TOMO-WhatsApp-Local/storefront/egypt.js`
-- باقي — `archives/TOMO-WhatsApp-Local/storefront/index.html`
-- باقي — `archives/TOMO-WhatsApp-Local/storefront/lunch.webp`
-- باقي — `archives/TOMO-WhatsApp-Local/storefront/market.css`
-- باقي — `archives/TOMO-WhatsApp-Local/storefront/menu.js`
-- باقي — `archives/TOMO-WhatsApp-Local/storefront/offers.js`
-- باقي — `archives/TOMO-WhatsApp-Local/storefront/pages.css`
-- باقي — `archives/TOMO-WhatsApp-Local/storefront/pages.js`
-- باقي — `archives/TOMO-WhatsApp-Local/storefront/session.js`
-- باقي — `archives/TOMO-WhatsApp-Local/storefront/souk.webp`
-- باقي — `archives/TOMO-WhatsApp-Local/storefront/street.webp`
-- باقي — `archives/TOMO-WhatsApp-Local/storefront/tomo.js`
-- باقي — `archives/TOMO-WhatsApp-Local/verify.mjs`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/README.md`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/TOMO-A-results.txt`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/TOMO-ALL-results.txt`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/TOMO-B-results.txt`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/TOMO-BROWSER-results.txt`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/TOMO-C-results.txt`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/TOMO-D-results.txt`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/TOMO-E-FINAL-results.txt`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/TOMO-RECONCILIATION.md`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/TOMO-WORKFLOW-results.txt`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/package-lock.json`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/package.json`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/public/app.js`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/public/index.html`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/server.cjs`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/test-a.cjs`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/test-all.sh`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/test-b.cjs`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/test-c.cjs`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/test-d.cjs`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/test-e-final.cjs`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/test-ui.cjs`
-- باقي — `archives/TOMO-local-system-2026-12-16/TOMO/test.cjs`
-- باقي — `archives/TOMO-n8n-DEV/README.md`
-- باقي — `archives/TOMO-n8n-DEV/browser.cjs`
-- باقي — `archives/TOMO-n8n-DEV/build.mjs`
-- باقي — `archives/TOMO-n8n-DEV/draft.py`
-- باقي — `archives/TOMO-n8n-DEV/draft.ts`
-- باقي — `archives/TOMO-n8n-DEV/flow.py`
-- باقي — `archives/TOMO-n8n-DEV/hub.mjs`
-- باقي — `archives/TOMO-n8n-DEV/journey.mjs`
-- باقي — `archives/TOMO-n8n-DEV/remote-locked.ts`
-- باقي — `archives/TOMO-n8n-DEV/run.sh`
-- باقي — `archives/TOMO-n8n-DEV/server.mjs`
-- باقي — `archives/TOMO-n8n-DEV/storefront/egypt.js`
-- باقي — `archives/TOMO-n8n-DEV/storefront/index.html`
-- باقي — `archives/TOMO-n8n-DEV/storefront/lunch.webp`
-- باقي — `archives/TOMO-n8n-DEV/storefront/market.css`
-- باقي — `archives/TOMO-n8n-DEV/storefront/menu.js`
-- باقي — `archives/TOMO-n8n-DEV/storefront/offers.js`
-- باقي — `archives/TOMO-n8n-DEV/storefront/pages.css`
-- باقي — `archives/TOMO-n8n-DEV/storefront/pages.js`
-- باقي — `archives/TOMO-n8n-DEV/storefront/session.js`
-- باقي — `archives/TOMO-n8n-DEV/storefront/souk.webp`
-- باقي — `archives/TOMO-n8n-DEV/storefront/street.webp`
-- باقي — `archives/TOMO-n8n-DEV/storefront/tomo.js`
-- باقي — `archives/TOMO-n8n-DEV/verify.mjs`
-- باقي — `art.png`
-- باقي — `assemble.js`
-- باقي — `bed0.wav`
-- باقي — `bed1.wav`
-- باقي — `bed2.wav`
-- باقي — `board`
-- باقي — `brand.cjs`
-- باقي — `build.py`
-- باقي — `buildboard.py`
-- باقي — `camp.tpl`
-- باقي — `campaign.py`
-- باقي — `captions.txt`
-- باقي — `cards.cjs`
-- باقي — `check.cjs`
-- باقي — `chosen.mp3`
-- باقي — `days`
-- باقي — `draft/Avatar.jpg`
-- باقي — `draft/Cover.jpg`
-- باقي — `draft/Post1.jpg`
-- باقي — `draft/Post2.jpg`
-- باقي — `draft/Post3.jpg`
-- باقي — `draft/Story1.jpg`
-- باقي — `draft/Story2.jpg`
-- باقي — `draft/Story3.jpg`
-- باقي — `draft/Story4.jpg`
-- باقي — `draft/TOMO-Opening.mp4`
-- باقي — `draft/Tomo.txt`
-- باقي — `draw.html`
-- باقي — `extra`
-- باقي — `finalcopy/P1.jpg`
-- باقي — `finalcopy/P2.jpg`
-- باقي — `finalcopy/P3.jpg`
-- باقي — `finalcopy/R1.mp4`
-- باقي — `finalcopy/R2.mp4`
-- باقي — `finalcopy/R3.mp4`
-- باقي — `finalcopy/R4.mp4`
-- باقي — `finalcopy/R5.mp4`
-- باقي — `finalcopy/S1.jpg`
-- باقي — `finalcopy/S2.jpg`
-- باقي — `finalcopy/S3.jpg`
-- باقي — `finalcopy/S4.jpg`
-- باقي — `finalcopy/S5.jpg`
-- باقي — `finalcopy/Tomo-AR.srt`
-- باقي — `fix/.openai/hosting.json`
-- باقي — `fix/README.md`
-- باقي — `fix/README.txt`
-- باقي — `fix/START.txt`
-- باقي — `fix/check.mjs`
-- باقي — `fix/combine.py`
-- باقي — `fix/combined.ts`
-- باقي — `fix/dist/.openai/hosting.json`
-- باقي — `fix/dist/server/index.js`
-- باقي — `fix/fixture-wa.mjs`
-- باقي — `fix/gates.mjs`
-- باقي — `fix/local.mjs`
-- باقي — `fix/package-local.json`
-- باقي — `fix/package.json`
-- باقي — `fix/patch.py`
-- باقي — `fix/report.py`
-- باقي — `fix/scripts/build.sh`
-- باقي — `fix/scripts/compile.mjs`
-- باقي — `fix/scripts/validate-artifact.mjs`
-- باقي — `fix/src/commands.js`
-- باقي — `fix/src/fixture.js`
-- باقي — `fix/src/hub.mjs`
-- باقي — `fix/src/parse-node.js`
-- باقي — `fix/src/rehearsal.js`
-- باقي — `fix/src/routes.js`
-- باقي — `fix/src/web/LICENSE`
-- باقي — `fix/src/web/avatar1.jpg`
-- باقي — `fix/src/web/egypt.js`
-- باقي — `fix/src/web/font.woff2`
-- باقي — `fix/src/web/index.html`
-- باقي — `fix/src/web/lunch.webp`
-- باقي — `fix/src/web/market.css`
-- باقي — `fix/src/web/menu.js`
-- باقي — `fix/src/web/offers.js`
-- باقي — `fix/src/web/pages.css`
-- باقي — `fix/src/web/pages.js`
-- باقي — `fix/src/web/pilot.js`
-- باقي — `fix/src/web/session.js`
-- باقي — `fix/src/web/souk.webp`
-- باقي — `fix/src/web/staff.html`
-- باقي — `fix/src/web/staff.js`
-- باقي — `fix/src/web/street.webp`
-- باقي — `fix/src/web/tomo.js`
-- باقي — `fix/test.sh`
-- باقي — `fix/ui.mjs`
-- باقي — `fix/worker/index.js`
-- باقي — `fresh0.mp3`
-- باقي — `fresh1.mp3`
-- باقي — `gazar-brand/Gazar-Daftar-el-Souq.html`
-- باقي — `gazar-brand/Gazar-mobile-basket.jpg`
-- باقي — `gazar-brand/Gazar-mobile-before-after.jpg`
-- باقي — `gazar-brand/Gazar-private-demo.html`
-- باقي — `gazar-brand/Gazar-savings-coins.mp3`
-- باقي — `gazar-brand/Gazar-storefront-before-after.html`
-- باقي — `gazar-brand/Gazar-storefront-prototype.html`
-- باقي — `gazar-brand/Gazar_Messages_AR.txt`
-- باقي — `gazar-brand/Gazar_Policies_AR.md`
-- باقي — `gazar-brand/Gazar_Status_AR.md`
-- باقي — `gazar-brand/Gazar_Validation_AR.md`
-- باقي — `generated_images/exec-5175b853-c268-432a-b94e-61d4f0045e60.png`
-- باقي — `generated_images/exec-b17dbf87-ae43-403d-b681-15d742dec1c1.png`
-- باقي — `generated_images/exec-b21c9743-a297-4e68-8e96-d284c0684caf.png`
-- باقي — `generated_images/exec-e4da982f-1bcd-4efa-9f0f-d467c9113f3c.png`
-- باقي — `growth.py`
-- باقي — `growth.tpl`
-- باقي — `hq.py`
-- باقي — `kit/README.txt`
-- باقي — `kit/TOMO-Preview.jpg`
-- باقي — `kit/art/avatar1.jpg`
-- باقي — `kit/art/cover1.jpg`
-- باقي — `kit/art/deal1.jpg`
-- باقي — `kit/art/deal2.jpg`
-- باقي — `kit/art/deal3.jpg`
-- باقي — `kit/art/hl1.jpg`
-- باقي — `kit/art/hl2.jpg`
-- باقي — `kit/art/hl3.jpg`
-- باقي — `kit/art/hl4.jpg`
-- باقي — `kit/art/hl5.jpg`
-- باقي — `kit/art/hl6.jpg`
-- باقي — `kit/art/post1.jpg`
-- باقي — `kit/art/post2.jpg`
-- باقي — `kit/art/post3.jpg`
-- باقي — `kit/art/post4.jpg`
-- باقي — `kit/art/post5.jpg`
-- باقي — `kit/art/post6.jpg`
-- باقي — `kit/art/post7.jpg`
-- باقي — `kit/art/post8.jpg`
-- باقي — `kit/art/post9.jpg`
-- باقي — `kit/art/story1.jpg`
-- باقي — `kit/art/story10.jpg`
-- باقي — `kit/art/story2.jpg`
-- باقي — `kit/art/story3.jpg`
-- باقي — `kit/art/story4.jpg`
-- باقي — `kit/art/story5.jpg`
-- باقي — `kit/art/story6.jpg`
-- باقي — `kit/art/story7.jpg`
-- باقي — `kit/art/story8.jpg`
-- باقي — `kit/art/story9.jpg`
-- باقي — `kit/index.html`
-- باقي — `kit/mock.html`
-- باقي — `kit/source/LICENSE`
-- باقي — `kit/source/font.woff2`
-- باقي — `kit/source/logo.png`
-- باقي — `kit/source/lunch.png`
-- باقي — `kit/source/market.png`
-- باقي — `kit/source/poses.png`
-- باقي — `kit/source/render.cjs`
-- باقي — `kit/source/studio.html`
-- باقي — `lab/.openai/hosting.json`
-- باقي — `lab/README.md`
-- باقي — `lab/README.txt`
-- باقي — `lab/check.mjs`
-- باقي — `lab/combine.py`
-- باقي — `lab/combined.ts`
-- باقي — `lab/dist/.openai/hosting.json`
-- باقي — `lab/dist/server/index.js`
-- باقي — `lab/gates.mjs`
-- باقي — `lab/package.json`
-- باقي — `lab/report.py`
-- باقي — `lab/scripts/build.sh`
-- باقي — `lab/scripts/compile.mjs`
-- باقي — `lab/scripts/validate-artifact.mjs`
-- باقي — `lab/src/commands.js`
-- باقي — `lab/src/fixture.js`
-- باقي — `lab/src/hub.mjs`
-- باقي — `lab/src/parse-node.js`
-- باقي — `lab/src/rehearsal.js`
-- باقي — `lab/src/routes.js`
-- باقي — `lab/src/web/LICENSE`
-- باقي — `lab/src/web/avatar1.jpg`
-- باقي — `lab/src/web/egypt.js`
-- باقي — `lab/src/web/font.woff2`
-- باقي — `lab/src/web/index.html`
-- باقي — `lab/src/web/lunch.webp`
-- باقي — `lab/src/web/market.css`
-- باقي — `lab/src/web/menu.js`
-- باقي — `lab/src/web/offers.js`
-- باقي — `lab/src/web/pages.css`
-- باقي — `lab/src/web/pages.js`
-- باقي — `lab/src/web/session.js`
-- باقي — `lab/src/web/souk.webp`
-- باقي — `lab/src/web/staff.html`
-- باقي — `lab/src/web/staff.js`
-- باقي — `lab/src/web/street.webp`
-- باقي — `lab/src/web/tomo.js`
-- باقي — `lab/test.sh`
-- باقي — `lab/ui.mjs`
-- باقي — `lab/worker/index.js`
-- باقي — `launch.cjs`
-- باقي — `make1000.py`
-- باقي — `media/TOMO-Facebook.jpg`
-- باقي — `media/TOMO-Instagram.jpg`
-- باقي — `media/TOMO-Opening.mp4`
-- باقي — `media/TOMO-Preview.jpg`
-- باقي — `media/TOMO-Preview.png`
-- باقي — `media/TOMO-Social.jpg`
-- باقي — `media/Tomo-01.mp4`
-- باقي — `media/Tomo-02.mp4`
-- باقي — `media/Tomo-03.mp4`
-- باقي — `media/Tomo-5s.mp4`
-- باقي — `media/Tomo-Badr-20.mp4`
-- باقي — `media/Tomo-Choice.mp4`
-- باقي — `media/Tomo-Egypt-20.mp4`
-- باقي — `media/Tomo-Egypt-5.mp4`
-- باقي — `media/Tomo-Market.jpg`
-- باقي — `media/Tomo-Market.mp4`
-- باقي — `media/Tomo-Masry.mp4`
-- باقي — `media/Tomo-Pick.jpg`
-- باقي — `media/Tomo-Pick.mp4`
-- باقي — `media/Tomo-Sound.mp4`
-- باقي — `media/Tomo-Test-5.mp4`
-- باقي — `media/Tomo-Weight.mp4`
-- باقي — `metrics.tpl`
-- باقي — `mix/R1.mp4`
-- باقي — `mix/R2.mp4`
-- باقي — `mix/R3.mp4`
-- باقي — `motion.cjs`
-- باقي — `new.cjs`
-- باقي — `old/Avatar.jpg`
-- باقي — `old/Cover.jpg`
-- باقي — `old/Post1.jpg`
-- باقي — `old/Post2.jpg`
-- باقي — `old/Post3.jpg`
-- باقي — `old/Story1.jpg`
-- باقي — `old/Story2.jpg`
-- باقي — `old/Story3.jpg`
-- باقي — `old/Story4.jpg`
-- باقي — `old/TOMO-Opening.mp4`
-- باقي — `old/Tomo.txt`
-- باقي — `peak.py`
-- باقي — `plan`
-- باقي — `previews/TOMO-Badr.html`
-- باقي — `previews/TOMO-Growth.html`
-- باقي — `previews/TOMO-Mobile.html`
-- باقي — `previews/Tomo-10.html`
-- باقي — `previews/Tomo-1000.html`
-- باقي — `previews/Tomo-30.html`
-- باقي — `previews/Tomo-Badr-V2.html`
-- باقي — `previews/Tomo-HQ.html`
-- باقي — `previews/Tomo-Pick.html`
-- باقي — `previews/Tomo-Review.html`
-- باقي — `publish_local.py`
-- باقي — `qa.cjs`
-- باقي — `qa.py`
-- باقي — `raw/Tomo-01.mp4`
-- باقي — `raw/Tomo-02.mp4`
-- باقي — `raw/Tomo-03.mp4`
-- باقي — `raw/Tomo-1000.html`
-- باقي — `raw/Tomo-Market.mp4`
-- باقي — `reel.cjs`
-- باقي — `reel.part`
-- باقي — `release/P1.jpg`
-- باقي — `release/P2.jpg`
-- باقي — `release/P3.jpg`
-- باقي — `release/R1.mp4`
-- باقي — `release/R2.mp4`
-- باقي — `release/R3.mp4`
-- باقي — `release/S1.jpg`
-- باقي — `release/S2.jpg`
-- باقي — `release/S3.jpg`
-- باقي — `release/S4.jpg`
-- باقي — `release/S5.jpg`
-- باقي — `render.py`
-- باقي — `revised`
-- باقي — `s0.json`
-- باقي — `s1.json`
-- باقي — `score.py`
-- باقي — `second/scene1.mp4`
-- باقي — `second/scene2.mp4`
-- باقي — `second/scene3.mp4`
-- باقي — `show.cjs`
-- باقي — `sources.json`
-- باقي — `speech.json`
-- باقي — `spot/bed0.wav`
-- باقي — `spot/cuts`
-- باقي — `spot/cuts2`
-- باقي — `spot/draw.cjs`
-- باقي — `spot/edraw.cjs`
-- باقي — `spot/egylist`
-- باقي — `spot/egypt.sh`
-- باقي — `spot/export`
-- باقي — `spot/export2`
-- باقي — `spot/lip.py`
-- باقي — `spot/list`
-- باقي — `spot/music.py`
-- باقي — `spot/overlay`
-- باقي — `spot/pg`
-- باقي — `spot/preview`
-- باقي — `spot/sources.txt`
-- باقي — `spot/speech.json`
-- باقي — `spot/v2.sh`
-- باقي — `spot/vo0.mp3`
-- باقي — `spot/vo1.mp3`
-- باقي — `src/TOMO-Growth.html`
-- باقي — `src/TOMO-Social.jpg`
-- باقي — `src/Tomo-10.html`
-- باقي — `src/Tomo-1000.html`
-- باقي — `src/Tomo-HQ.html`
-- باقي — `still.py`
-- باقي — `take0.mp3`
-- باقي — `take1.mp3`
-- باقي — `ten.py`
-- باقي — `testHQ.cjs`
-- باقي — `testgrowth.cjs`
-- باقي — `testv2.py`
-- باقي — `updated`
-- باقي — `verify.py`
-- باقي — `week/Tomo-01.mp4`
-- باقي — `week/Tomo-01.mp4.jpg`
-- باقي — `week/Tomo-02.mp4`
-- باقي — `week/Tomo-02.mp4.jpg`
-- باقي — `week/Tomo-03.mp4`
-- باقي — `week/Tomo-03.mp4.jpg`
-- باقي — `week/Tomo-5s.mp4`
-- باقي — `week/Tomo-5s.mp4.jpg`
-- باقي — `week/Tomo-HQ.html`
-- باقي — `week/Tomo-Market.mp4`
-- باقي — `week/Tomo-Market.mp4.jpg`
-- باقي — `week/story0.png`
-- باقي — `week/story1.png`
-- باقي — `week/story2.png`
-- باقي — `week/story3.png`
-- باقي — `week/story4.png`
-- باقي — `week/story5.png`
-- باقي — `week/story6.png`
-- باقي — `week/story7.png`
+- تم — `Avatar.jpg`
+- تم — `Cover.jpg`
+- تم — `animator`
+- تم — `archives/Badr-Order-Simulator/badr-order-sim/README.md`
+- تم — `archives/Badr-Order-Simulator/badr-order-sim/TEST-RESULTS.txt`
+- ناتج بناء — `archives/Badr-Order-Simulator/badr-order-sim/dist/server/index.js`
+- تم — `archives/Badr-Order-Simulator/badr-order-sim/package.json`
+- تم — `archives/Badr-Order-Simulator/badr-order-sim/public/app.js`
+- تم — `archives/Badr-Order-Simulator/badr-order-sim/public/index.html`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/market.jpg` — `archives/Badr-Order-Simulator/badr-order-sim/public/market.jpg`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/style.css` — `archives/Badr-Order-Simulator/badr-order-sim/public/style.css`
+- تم — `archives/Badr-Order-Simulator/badr-order-sim/scripts/build.mjs`
+- تم — `archives/Badr-Order-Simulator/badr-order-sim/scripts/local.mjs`
+- تم — `archives/Badr-Order-Simulator/badr-order-sim/scripts/test-simulator.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/server/accounts.mjs` — `archives/Badr-Order-Simulator/badr-order-sim/server/accounts.mjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/recipe-source.mjs` — `archives/Badr-Order-Simulator/badr-order-sim/server/catalog.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/server/provider-signature.mjs` — `archives/Badr-Order-Simulator/badr-order-sim/server/provider-signature.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-connected-v3/Gazar-connected/.gitignore`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-connected-v3/Gazar-connected/.openai/hosting.json`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-connected-v3/Gazar-connected/README.md`
+- ناتج بناء — `archives/Gazar-connected-v3/Gazar-connected/dist/server/index.js`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/package.json` — `archives/Gazar-connected-v3/Gazar-connected/package.json`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-connected-v3/Gazar-connected/public/app.js`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-connected-v3/Gazar-connected/public/index.html`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/market.jpg` — `archives/Gazar-connected-v3/Gazar-connected/public/market.jpg`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-connected-v3/Gazar-connected/public/style.css`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-connected-v3/Gazar-connected/scripts/build.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-connected-v3/Gazar-connected/scripts/local.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-connected-v3/Gazar-connected/scripts/test.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-connected-v3/Gazar-connected/scripts/ui-check.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-connected-v3/Gazar-connected/server/catalog.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v4/Gazar-v4/.gitignore`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v4/Gazar-v4/.openai/hosting.json`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v4/Gazar-v4/README.md`
+- ناتج بناء — `archives/Gazar-v4/Gazar-v4/dist/server/index.js`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/package.json` — `archives/Gazar-v4/Gazar-v4/package.json`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v4/Gazar-v4/public/app.js`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v4/Gazar-v4/public/index.html`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/market.jpg` — `archives/Gazar-v4/Gazar-v4/public/market.jpg`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v4/Gazar-v4/public/style.css`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v4/Gazar-v4/scripts/build.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v4/Gazar-v4/scripts/local.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v4/Gazar-v4/scripts/test.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v4/Gazar-v4/scripts/ui-check.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v4/Gazar-v4/server/catalog.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/server/provider-signature.mjs` — `archives/Gazar-v4/Gazar-v4/server/provider-signature.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v5/Gazar-v5/.gitignore`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v5/Gazar-v5/.openai/hosting.json`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v5/Gazar-v5/README.md`
+- ناتج بناء — `archives/Gazar-v5/Gazar-v5/dist/server/index.js`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/package.json` — `archives/Gazar-v5/Gazar-v5/package.json`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v5/Gazar-v5/public/app.js`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v5/Gazar-v5/public/index.html`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/market.jpg` — `archives/Gazar-v5/Gazar-v5/public/market.jpg`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/style.css` — `archives/Gazar-v5/Gazar-v5/public/style.css`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v5/Gazar-v5/scripts/build.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v5/Gazar-v5/scripts/local.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v5/Gazar-v5/scripts/test.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v5/Gazar-v5/scripts/ui-check.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v5/Gazar-v5/server/catalog.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/server/provider-signature.mjs` — `archives/Gazar-v5/Gazar-v5/server/provider-signature.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v6/Gazar-v6/.gitignore`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v6/Gazar-v6/.openai/hosting.json`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v6/Gazar-v6/README.md`
+- ناتج بناء — `archives/Gazar-v6/Gazar-v6/dist/server/index.js`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/package.json` — `archives/Gazar-v6/Gazar-v6/package.json`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v6/Gazar-v6/public/app.js`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v6/Gazar-v6/public/index.html`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/market.jpg` — `archives/Gazar-v6/Gazar-v6/public/market.jpg`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/style.css` — `archives/Gazar-v6/Gazar-v6/public/style.css`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v6/Gazar-v6/scripts/build.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v6/Gazar-v6/scripts/local.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v6/Gazar-v6/scripts/test.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v6/Gazar-v6/scripts/ui-check.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v6/Gazar-v6/server/catalog.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/server/provider-signature.mjs` — `archives/Gazar-v6/Gazar-v6/server/provider-signature.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v7/Gazar-v7/.gitignore`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v7/Gazar-v7/.openai/hosting.json`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v7/Gazar-v7/README.md`
+- ناتج بناء — `archives/Gazar-v7/Gazar-v7/dist/server/index.js`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/package.json` — `archives/Gazar-v7/Gazar-v7/package.json`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v7/Gazar-v7/public/app.js`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/index.html` — `archives/Gazar-v7/Gazar-v7/public/index.html`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/market.jpg` — `archives/Gazar-v7/Gazar-v7/public/market.jpg`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/style.css` — `archives/Gazar-v7/Gazar-v7/public/style.css`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v7/Gazar-v7/scripts/build.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v7/Gazar-v7/scripts/local.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v7/Gazar-v7/scripts/test.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/ui-check.mjs` — `archives/Gazar-v7/Gazar-v7/scripts/ui-check.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v7/Gazar-v7/server/catalog.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/server/provider-signature.mjs` — `archives/Gazar-v7/Gazar-v7/server/provider-signature.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v8/Gazar-v8/.gitignore`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v8/Gazar-v8/.openai/hosting.json`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/README.md` — `archives/Gazar-v8/Gazar-v8/README.md`
+- ناتج بناء — `archives/Gazar-v8/Gazar-v8/dist/server/index.js`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/package.json` — `archives/Gazar-v8/Gazar-v8/package.json`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v8/Gazar-v8/public/app.js`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/index.html` — `archives/Gazar-v8/Gazar-v8/public/index.html`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/market.jpg` — `archives/Gazar-v8/Gazar-v8/public/market.jpg`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/public/style.css` — `archives/Gazar-v8/Gazar-v8/public/style.css`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v8/Gazar-v8/scripts/build.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/local.mjs` — `archives/Gazar-v8/Gazar-v8/scripts/local.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/Gazar-v8/Gazar-v8/scripts/test.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/scripts/ui-check.mjs` — `archives/Gazar-v8/Gazar-v8/scripts/ui-check.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/server/accounts.mjs` — `archives/Gazar-v8/Gazar-v8/server/accounts.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/server/catalog.mjs` — `archives/Gazar-v8/Gazar-v8/server/catalog.mjs`
+- مكرر مطابق • `archives/Gazar-accounting-local-v3/Gazar-accounting/server/provider-signature.mjs` — `archives/Gazar-v8/Gazar-v8/server/provider-signature.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/README.md`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/badr.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/package-lock.json` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/package-lock.json`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/package.json` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/package.json`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/public/app.js`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/public/index.html` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/public/index.html`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/server.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test-a.cjs` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/test-a.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test-all.sh` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/test-all.sh`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test-b.cjs` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/test-b.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test-badr.cjs` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/test-badr.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test-c.cjs` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/test-c.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test-d.cjs` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/test-d.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test-e-final.cjs` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/test-e-final.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test-ui.cjs` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/test-ui.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test.cjs` — `archives/TOMO-Badr-Catalog-2026-12-19/TOMO/test.cjs`
+- مكرر مطابق • `fix/START.txt` — `archives/TOMO-Badr-Local/START.txt`
+- مكرر مطابق • `fix/check.mjs` — `archives/TOMO-Badr-Local/check.mjs`
+- ناتج بناء — `archives/TOMO-Badr-Local/dist/server/index.js`
+- مكرر مطابق • `fix/fixture-wa.mjs` — `archives/TOMO-Badr-Local/fixture-wa.mjs`
+- مكرر مطابق • `fix/gates.mjs` — `archives/TOMO-Badr-Local/gates.mjs`
+- مكرر مطابق • `fix/local.mjs` — `archives/TOMO-Badr-Local/local.mjs`
+- مكرر مطابق • `fix/package-local.json` — `archives/TOMO-Badr-Local/package.json`
+- مكرر مطابق • `fix/scripts/compile.mjs` — `archives/TOMO-Badr-Local/scripts/compile.mjs`
+- مكرر مطابق • `fix/src/commands.js` — `archives/TOMO-Badr-Local/src/commands.js`
+- مكرر مطابق • `fix/src/hub.mjs` — `archives/TOMO-Badr-Local/src/hub.mjs`
+- مكرر مطابق • `fix/src/routes.js` — `archives/TOMO-Badr-Local/src/routes.js`
+- مكرر مطابق • `fix/src/web/LICENSE` — `archives/TOMO-Badr-Local/src/web/LICENSE`
+- مكرر مطابق • `fix/src/web/avatar1.jpg` — `archives/TOMO-Badr-Local/src/web/avatar1.jpg`
+- مكرر مطابق • `fix/src/web/egypt.js` — `archives/TOMO-Badr-Local/src/web/egypt.js`
+- مكرر مطابق • `fix/src/web/font.woff2` — `archives/TOMO-Badr-Local/src/web/font.woff2`
+- مكرر مطابق • `fix/src/web/index.html` — `archives/TOMO-Badr-Local/src/web/index.html`
+- مكرر مطابق • `fix/src/web/lunch.webp` — `archives/TOMO-Badr-Local/src/web/lunch.webp`
+- مكرر مطابق • `fix/src/web/market.css` — `archives/TOMO-Badr-Local/src/web/market.css`
+- مكرر مطابق • `fix/src/web/menu.js` — `archives/TOMO-Badr-Local/src/web/menu.js`
+- مكرر مطابق • `fix/src/web/offers.js` — `archives/TOMO-Badr-Local/src/web/offers.js`
+- مكرر مطابق • `fix/src/web/pages.css` — `archives/TOMO-Badr-Local/src/web/pages.css`
+- مكرر مطابق • `fix/src/web/pages.js` — `archives/TOMO-Badr-Local/src/web/pages.js`
+- مكرر مطابق • `fix/src/web/pilot.js` — `archives/TOMO-Badr-Local/src/web/pilot.js`
+- مكرر مطابق • `fix/src/web/session.js` — `archives/TOMO-Badr-Local/src/web/session.js`
+- مكرر مطابق • `fix/src/web/souk.webp` — `archives/TOMO-Badr-Local/src/web/souk.webp`
+- مكرر مطابق • `fix/src/web/staff.html` — `archives/TOMO-Badr-Local/src/web/staff.html`
+- مكرر مطابق • `fix/src/web/staff.js` — `archives/TOMO-Badr-Local/src/web/staff.js`
+- مكرر مطابق • `fix/src/web/street.webp` — `archives/TOMO-Badr-Local/src/web/street.webp`
+- مكرر مطابق • `fix/src/web/tomo.js` — `archives/TOMO-Badr-Local/src/web/tomo.js`
+- مكرر مطابق • `fix/ui.mjs` — `archives/TOMO-Badr-Local/ui.mjs`
+- تم — `archives/TOMO-GenAI-DEV/README.md`
+- تم — `archives/TOMO-GenAI-DEV/assemble.py`
+- تم — `archives/TOMO-GenAI-DEV/browser.cjs`
+- تم — `archives/TOMO-GenAI-DEV/build.mjs`
+- تم — `archives/TOMO-GenAI-DEV/checks.mjs`
+- تم — `archives/TOMO-GenAI-DEV/flow.py`
+- تم — `archives/TOMO-GenAI-DEV/hub.mjs`
+- تم — `archives/TOMO-GenAI-DEV/journey.mjs`
+- تم — `archives/TOMO-GenAI-DEV/probe.cjs`
+- تم — `archives/TOMO-GenAI-DEV/run.sh`
+- تم — `archives/TOMO-GenAI-DEV/server.mjs`
+- مكرر مطابق • `fix/src/web/egypt.js` — `archives/TOMO-GenAI-DEV/storefront/egypt.js`
+- تم — `archives/TOMO-GenAI-DEV/storefront/index.html`
+- مكرر مطابق • `fix/src/web/lunch.webp` — `archives/TOMO-GenAI-DEV/storefront/lunch.webp`
+- مكرر مطابق • `fix/src/web/market.css` — `archives/TOMO-GenAI-DEV/storefront/market.css`
+- مكرر مطابق • `fix/src/web/menu.js` — `archives/TOMO-GenAI-DEV/storefront/menu.js`
+- تم — `archives/TOMO-GenAI-DEV/storefront/offers.js`
+- مكرر مطابق • `fix/src/web/pages.css` — `archives/TOMO-GenAI-DEV/storefront/pages.css`
+- تم — `archives/TOMO-GenAI-DEV/storefront/pages.js`
+- تم — `archives/TOMO-GenAI-DEV/storefront/session.js`
+- مكرر مطابق • `fix/src/web/souk.webp` — `archives/TOMO-GenAI-DEV/storefront/souk.webp`
+- مكرر مطابق • `fix/src/web/street.webp` — `archives/TOMO-GenAI-DEV/storefront/street.webp`
+- مكرر مطابق • `fix/src/web/tomo.js` — `archives/TOMO-GenAI-DEV/storefront/tomo.js`
+- تم — `archives/TOMO-GenAI-DEV/verify.mjs`
+- تم — `archives/TOMO-Mobile-System/TOMO/README.md`
+- تم — `archives/TOMO-Mobile-System/TOMO/TOMO-Mobile.html`
+- تم — `archives/TOMO-Mobile-System/TOMO/TOMO-Preview.png`
+- مكرر مطابق • `fix/src/web/LICENSE` — `archives/TOMO-Mobile-System/TOMO/art/LICENSE`
+- تم — `archives/TOMO-Mobile-System/TOMO/art/bunny.webp`
+- مكرر مطابق • `fix/src/web/font.woff2` — `archives/TOMO-Mobile-System/TOMO/art/font`
+- تم — `archives/TOMO-Mobile-System/TOMO/art/food.webp`
+- تم — `archives/TOMO-Mobile-System/TOMO/art/pair.webp`
+- تم — `archives/TOMO-Mobile-System/TOMO/badr.cjs`
+- تم — `archives/TOMO-Mobile-System/TOMO/build-shop.mjs`
+- تم — `archives/TOMO-Mobile-System/TOMO/package-lock.json`
+- تم — `archives/TOMO-Mobile-System/TOMO/package.json`
+- تم — `archives/TOMO-Mobile-System/TOMO/public/app.js`
+- تم — `archives/TOMO-Mobile-System/TOMO/public/index.html`
+- تم — `archives/TOMO-Mobile-System/TOMO/public/shop.html`
+- تم — `archives/TOMO-Mobile-System/TOMO/server.cjs`
+- تم — `archives/TOMO-Mobile-System/TOMO/shop.template`
+- تم — `archives/TOMO-Mobile-System/TOMO/test-a.cjs`
+- تم — `archives/TOMO-Mobile-System/TOMO/test-all.sh`
+- تم — `archives/TOMO-Mobile-System/TOMO/test-b.cjs`
+- تم — `archives/TOMO-Mobile-System/TOMO/test-badr.cjs`
+- تم — `archives/TOMO-Mobile-System/TOMO/test-c.cjs`
+- تم — `archives/TOMO-Mobile-System/TOMO/test-d.cjs`
+- تم — `archives/TOMO-Mobile-System/TOMO/test-e-final.cjs`
+- تم — `archives/TOMO-Mobile-System/TOMO/test-mobile.cjs`
+- تم — `archives/TOMO-Mobile-System/TOMO/test-ui.cjs`
+- تم — `archives/TOMO-Mobile-System/TOMO/test.cjs`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/README.md`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/package-lock.json` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/package-lock.json`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/package.json` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/package.json`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/public/app.js`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/public/index.html`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/server.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test-a.cjs` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/test-a.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test-all.sh` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/test-all.sh`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test-b.cjs` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/test-b.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test-c.cjs` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/test-c.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test-d.cjs` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/test-d.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test-e-final.cjs` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/test-e-final.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test-ui.cjs` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/test-ui.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test.cjs` — `archives/TOMO-Recipe-Cart-2026-12-19/TOMO/test.cjs`
+- مكرر مطابق • `fix/.openai/hosting.json` — `archives/TOMO-Rider-DEV/.openai/hosting.json`
+- مكرر مطابق • `fix/README.md` — `archives/TOMO-Rider-DEV/README.md`
+- مكرر مطابق • `fix/combine.py` — `archives/TOMO-Rider-DEV/combine.py`
+- مكرر مطابق • `fix/combined.ts` — `archives/TOMO-Rider-DEV/combined.ts`
+- مكرر مطابق • `fix/package.json` — `archives/TOMO-Rider-DEV/package.json`
+- مكرر مطابق • `fix/scripts/build.sh` — `archives/TOMO-Rider-DEV/scripts/build.sh`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-Rider-DEV/scripts/compile.mjs`
+- مكرر مطابق • `fix/scripts/validate-artifact.mjs` — `archives/TOMO-Rider-DEV/scripts/validate-artifact.mjs`
+- مكرر مطابق • `fix/src/commands.js` — `archives/TOMO-Rider-DEV/src/commands.js`
+- مكرر مطابق • `fix/src/fixture.js` — `archives/TOMO-Rider-DEV/src/fixture.js`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-Rider-DEV/src/hub.mjs`
+- مكرر مطابق • `fix/src/parse-node.js` — `archives/TOMO-Rider-DEV/src/parse-node.js`
+- مكرر مطابق • `fix/src/rehearsal.js` — `archives/TOMO-Rider-DEV/src/rehearsal.js`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-Rider-DEV/src/routes.js`
+- مكرر مطابق • `fix/src/web/LICENSE` — `archives/TOMO-Rider-DEV/src/web/LICENSE`
+- مكرر مطابق • `fix/src/web/avatar1.jpg` — `archives/TOMO-Rider-DEV/src/web/avatar1.jpg`
+- مكرر مطابق • `fix/src/web/egypt.js` — `archives/TOMO-Rider-DEV/src/web/egypt.js`
+- مكرر مطابق • `fix/src/web/font.woff2` — `archives/TOMO-Rider-DEV/src/web/font.woff2`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/storefront/index.html` — `archives/TOMO-Rider-DEV/src/web/index.html`
+- مكرر مطابق • `fix/src/web/lunch.webp` — `archives/TOMO-Rider-DEV/src/web/lunch.webp`
+- مكرر مطابق • `fix/src/web/market.css` — `archives/TOMO-Rider-DEV/src/web/market.css`
+- مكرر مطابق • `fix/src/web/menu.js` — `archives/TOMO-Rider-DEV/src/web/menu.js`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/storefront/offers.js` — `archives/TOMO-Rider-DEV/src/web/offers.js`
+- مكرر مطابق • `fix/src/web/pages.css` — `archives/TOMO-Rider-DEV/src/web/pages.css`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-Rider-DEV/src/web/pages.js`
+- مكرر مطابق • `fix/src/web/session.js` — `archives/TOMO-Rider-DEV/src/web/session.js`
+- مكرر مطابق • `fix/src/web/souk.webp` — `archives/TOMO-Rider-DEV/src/web/souk.webp`
+- مكرر مطابق • `fix/src/web/staff.html` — `archives/TOMO-Rider-DEV/src/web/staff.html`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-Rider-DEV/src/web/staff.js`
+- مكرر مطابق • `fix/src/web/street.webp` — `archives/TOMO-Rider-DEV/src/web/street.webp`
+- مكرر مطابق • `fix/src/web/tomo.js` — `archives/TOMO-Rider-DEV/src/web/tomo.js`
+- مكرر مطابق • `fix/test.sh` — `archives/TOMO-Rider-DEV/test.sh`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-WhatsApp-Local/README.md`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/browser.cjs` — `archives/TOMO-WhatsApp-Local/browser.cjs`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-WhatsApp-Local/build.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-WhatsApp-Local/hub.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-WhatsApp-Local/server.mjs`
+- مكرر مطابق • `fix/src/web/egypt.js` — `archives/TOMO-WhatsApp-Local/storefront/egypt.js`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/storefront/index.html` — `archives/TOMO-WhatsApp-Local/storefront/index.html`
+- مكرر مطابق • `fix/src/web/lunch.webp` — `archives/TOMO-WhatsApp-Local/storefront/lunch.webp`
+- مكرر مطابق • `fix/src/web/market.css` — `archives/TOMO-WhatsApp-Local/storefront/market.css`
+- مكرر مطابق • `fix/src/web/menu.js` — `archives/TOMO-WhatsApp-Local/storefront/menu.js`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/storefront/offers.js` — `archives/TOMO-WhatsApp-Local/storefront/offers.js`
+- مكرر مطابق • `fix/src/web/pages.css` — `archives/TOMO-WhatsApp-Local/storefront/pages.css`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/storefront/pages.js` — `archives/TOMO-WhatsApp-Local/storefront/pages.js`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/storefront/session.js` — `archives/TOMO-WhatsApp-Local/storefront/session.js`
+- مكرر مطابق • `fix/src/web/souk.webp` — `archives/TOMO-WhatsApp-Local/storefront/souk.webp`
+- مكرر مطابق • `fix/src/web/street.webp` — `archives/TOMO-WhatsApp-Local/storefront/street.webp`
+- مكرر مطابق • `fix/src/web/tomo.js` — `archives/TOMO-WhatsApp-Local/storefront/tomo.js`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-WhatsApp-Local/verify.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-local-system-2026-12-16/TOMO/README.md`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-local-system-2026-12-16/TOMO/TOMO-A-results.txt`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-local-system-2026-12-16/TOMO/TOMO-ALL-results.txt`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-local-system-2026-12-16/TOMO/TOMO-B-results.txt`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-local-system-2026-12-16/TOMO/TOMO-BROWSER-results.txt`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-local-system-2026-12-16/TOMO/TOMO-C-results.txt`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-local-system-2026-12-16/TOMO/TOMO-D-results.txt`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-local-system-2026-12-16/TOMO/TOMO-E-FINAL-results.txt`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-local-system-2026-12-16/TOMO/TOMO-RECONCILIATION.md`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-local-system-2026-12-16/TOMO/TOMO-WORKFLOW-results.txt`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/package-lock.json` — `archives/TOMO-local-system-2026-12-16/TOMO/package-lock.json`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/package.json` — `archives/TOMO-local-system-2026-12-16/TOMO/package.json`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-local-system-2026-12-16/TOMO/public/app.js`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-local-system-2026-12-16/TOMO/public/index.html`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-local-system-2026-12-16/TOMO/server.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test-a.cjs` — `archives/TOMO-local-system-2026-12-16/TOMO/test-a.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test-all.sh` — `archives/TOMO-local-system-2026-12-16/TOMO/test-all.sh`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test-b.cjs` — `archives/TOMO-local-system-2026-12-16/TOMO/test-b.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test-c.cjs` — `archives/TOMO-local-system-2026-12-16/TOMO/test-c.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test-d.cjs` — `archives/TOMO-local-system-2026-12-16/TOMO/test-d.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test-e-final.cjs` — `archives/TOMO-local-system-2026-12-16/TOMO/test-e-final.cjs`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-local-system-2026-12-16/TOMO/test-ui.cjs`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/test.cjs` — `archives/TOMO-local-system-2026-12-16/TOMO/test.cjs`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-n8n-DEV/README.md`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/browser.cjs` — `archives/TOMO-n8n-DEV/browser.cjs`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/build.mjs` — `archives/TOMO-n8n-DEV/build.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-n8n-DEV/draft.py`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-n8n-DEV/draft.ts`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-n8n-DEV/flow.py`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-n8n-DEV/hub.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-n8n-DEV/journey.mjs`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-n8n-DEV/remote-locked.ts`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-n8n-DEV/run.sh`
+- نسخة سابقة أو خامة إنتاج — `archives/TOMO-n8n-DEV/server.mjs`
+- مكرر مطابق • `fix/src/web/egypt.js` — `archives/TOMO-n8n-DEV/storefront/egypt.js`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/storefront/index.html` — `archives/TOMO-n8n-DEV/storefront/index.html`
+- مكرر مطابق • `fix/src/web/lunch.webp` — `archives/TOMO-n8n-DEV/storefront/lunch.webp`
+- مكرر مطابق • `fix/src/web/market.css` — `archives/TOMO-n8n-DEV/storefront/market.css`
+- مكرر مطابق • `fix/src/web/menu.js` — `archives/TOMO-n8n-DEV/storefront/menu.js`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/storefront/offers.js` — `archives/TOMO-n8n-DEV/storefront/offers.js`
+- مكرر مطابق • `fix/src/web/pages.css` — `archives/TOMO-n8n-DEV/storefront/pages.css`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/storefront/pages.js` — `archives/TOMO-n8n-DEV/storefront/pages.js`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/storefront/session.js` — `archives/TOMO-n8n-DEV/storefront/session.js`
+- مكرر مطابق • `fix/src/web/souk.webp` — `archives/TOMO-n8n-DEV/storefront/souk.webp`
+- مكرر مطابق • `fix/src/web/street.webp` — `archives/TOMO-n8n-DEV/storefront/street.webp`
+- مكرر مطابق • `fix/src/web/tomo.js` — `archives/TOMO-n8n-DEV/storefront/tomo.js`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/verify.mjs` — `archives/TOMO-n8n-DEV/verify.mjs`
+- نسخة سابقة أو خامة إنتاج — `art.png`
+- تم — `assemble.js`
+- نسخة سابقة أو خامة إنتاج — `bed0.wav`
+- نسخة سابقة أو خامة إنتاج — `bed1.wav`
+- نسخة سابقة أو خامة إنتاج — `bed2.wav`
+- تم — `board`
+- تم — `brand.cjs`
+- تم — `build.py`
+- تم — `buildboard.py`
+- تم — `camp.tpl`
+- تم — `campaign.py`
+- تم — `captions.txt`
+- تم — `cards.cjs`
+- تم — `check.cjs`
+- نسخة سابقة أو خامة إنتاج — `chosen.mp3`
+- مكرر مطابق • `captions.txt` — `days`
+- مكرر مطابق • `Avatar.jpg` — `draft/Avatar.jpg`
+- مكرر مطابق • `Cover.jpg` — `draft/Cover.jpg`
+- نسخة سابقة أو خامة إنتاج — `draft/Post1.jpg`
+- نسخة سابقة أو خامة إنتاج — `draft/Post2.jpg`
+- نسخة سابقة أو خامة إنتاج — `draft/Post3.jpg`
+- نسخة سابقة أو خامة إنتاج — `draft/Story1.jpg`
+- نسخة سابقة أو خامة إنتاج — `draft/Story2.jpg`
+- نسخة سابقة أو خامة إنتاج — `draft/Story3.jpg`
+- نسخة سابقة أو خامة إنتاج — `draft/Story4.jpg`
+- مكرر مطابق • `media/TOMO-Opening.mp4` — `draft/TOMO-Opening.mp4`
+- نسخة سابقة أو خامة إنتاج — `draft/Tomo.txt`
+- تم — `draw.html`
+- تم — `extra`
+- تم — `finalcopy/P1.jpg`
+- تم — `finalcopy/P2.jpg`
+- تم — `finalcopy/P3.jpg`
+- تم — `finalcopy/R1.mp4`
+- تم — `finalcopy/R2.mp4`
+- تم — `finalcopy/R3.mp4`
+- تم — `finalcopy/R4.mp4`
+- تم — `finalcopy/R5.mp4`
+- تم — `finalcopy/S1.jpg`
+- تم — `finalcopy/S2.jpg`
+- تم — `finalcopy/S3.jpg`
+- تم — `finalcopy/S4.jpg`
+- تم — `finalcopy/S5.jpg`
+- تم — `finalcopy/Tomo-AR.srt`
+- تم — `fix/.openai/hosting.json`
+- تم — `fix/README.md`
+- تم — `fix/README.txt`
+- تم — `fix/START.txt`
+- تم — `fix/check.mjs`
+- تم — `fix/combine.py`
+- تم — `fix/combined.ts`
+- مكرر مطابق • `fix/.openai/hosting.json` — `fix/dist/.openai/hosting.json`
+- ناتج بناء — `fix/dist/server/index.js`
+- تم — `fix/fixture-wa.mjs`
+- تم — `fix/gates.mjs`
+- تم — `fix/local.mjs`
+- تم — `fix/package-local.json`
+- تم — `fix/package.json`
+- تم — `fix/patch.py`
+- تم — `fix/report.py`
+- تم — `fix/scripts/build.sh`
+- تم — `fix/scripts/compile.mjs`
+- تم — `fix/scripts/validate-artifact.mjs`
+- تم — `fix/src/commands.js`
+- تم — `fix/src/fixture.js`
+- تم — `fix/src/hub.mjs`
+- تم — `fix/src/parse-node.js`
+- تم — `fix/src/rehearsal.js`
+- تم — `fix/src/routes.js`
+- تم — `fix/src/web/LICENSE`
+- تم — `fix/src/web/avatar1.jpg`
+- تم — `fix/src/web/egypt.js`
+- تم — `fix/src/web/font.woff2`
+- تم — `fix/src/web/index.html`
+- تم — `fix/src/web/lunch.webp`
+- تم — `fix/src/web/market.css`
+- تم — `fix/src/web/menu.js`
+- تم — `fix/src/web/offers.js`
+- تم — `fix/src/web/pages.css`
+- تم — `fix/src/web/pages.js`
+- تم — `fix/src/web/pilot.js`
+- تم — `fix/src/web/session.js`
+- تم — `fix/src/web/souk.webp`
+- تم — `fix/src/web/staff.html`
+- تم — `fix/src/web/staff.js`
+- تم — `fix/src/web/street.webp`
+- تم — `fix/src/web/tomo.js`
+- تم — `fix/test.sh`
+- تم — `fix/ui.mjs`
+- ناتج بناء — `fix/worker/index.js`
+- نسخة سابقة أو خامة إنتاج — `fresh0.mp3`
+- نسخة سابقة أو خامة إنتاج — `fresh1.mp3`
+- تم — `gazar-brand/Gazar-Daftar-el-Souq.html`
+- تم — `gazar-brand/Gazar-mobile-basket.jpg`
+- تم — `gazar-brand/Gazar-mobile-before-after.jpg`
+- نسخة سابقة أو خامة إنتاج — `gazar-brand/Gazar-private-demo.html`
+- تم — `gazar-brand/Gazar-savings-coins.mp3`
+- نسخة سابقة أو خامة إنتاج — `gazar-brand/Gazar-storefront-before-after.html`
+- نسخة سابقة أو خامة إنتاج — `gazar-brand/Gazar-storefront-prototype.html`
+- تم — `gazar-brand/Gazar_Messages_AR.txt`
+- تم — `gazar-brand/Gazar_Policies_AR.md`
+- تم — `gazar-brand/Gazar_Status_AR.md`
+- تم — `gazar-brand/Gazar_Validation_AR.md`
+- نسخة سابقة أو خامة إنتاج — `generated_images/exec-5175b853-c268-432a-b94e-61d4f0045e60.png`
+- نسخة سابقة أو خامة إنتاج — `generated_images/exec-b17dbf87-ae43-403d-b681-15d742dec1c1.png`
+- نسخة سابقة أو خامة إنتاج — `generated_images/exec-b21c9743-a297-4e68-8e96-d284c0684caf.png`
+- نسخة سابقة أو خامة إنتاج — `generated_images/exec-e4da982f-1bcd-4efa-9f0f-d467c9113f3c.png`
+- تم — `growth.py`
+- تم — `growth.tpl`
+- تم — `hq.py`
+- تم — `kit/README.txt`
+- تم — `kit/TOMO-Preview.jpg`
+- مكرر مطابق • `fix/src/web/avatar1.jpg` — `kit/art/avatar1.jpg`
+- تم — `kit/art/cover1.jpg`
+- تم — `kit/art/deal1.jpg`
+- تم — `kit/art/deal2.jpg`
+- تم — `kit/art/deal3.jpg`
+- تم — `kit/art/hl1.jpg`
+- تم — `kit/art/hl2.jpg`
+- تم — `kit/art/hl3.jpg`
+- تم — `kit/art/hl4.jpg`
+- تم — `kit/art/hl5.jpg`
+- تم — `kit/art/hl6.jpg`
+- تم — `kit/art/post1.jpg`
+- تم — `kit/art/post2.jpg`
+- تم — `kit/art/post3.jpg`
+- تم — `kit/art/post4.jpg`
+- تم — `kit/art/post5.jpg`
+- تم — `kit/art/post6.jpg`
+- تم — `kit/art/post7.jpg`
+- تم — `kit/art/post8.jpg`
+- تم — `kit/art/post9.jpg`
+- تم — `kit/art/story1.jpg`
+- تم — `kit/art/story10.jpg`
+- تم — `kit/art/story2.jpg`
+- تم — `kit/art/story3.jpg`
+- تم — `kit/art/story4.jpg`
+- تم — `kit/art/story5.jpg`
+- تم — `kit/art/story6.jpg`
+- تم — `kit/art/story7.jpg`
+- تم — `kit/art/story8.jpg`
+- تم — `kit/art/story9.jpg`
+- تم — `kit/index.html`
+- تم — `kit/mock.html`
+- مكرر مطابق • `fix/src/web/LICENSE` — `kit/source/LICENSE`
+- مكرر مطابق • `fix/src/web/font.woff2` — `kit/source/font.woff2`
+- تم — `kit/source/logo.png`
+- تم — `kit/source/lunch.png`
+- تم — `kit/source/market.png`
+- تم — `kit/source/poses.png`
+- تم — `kit/source/render.cjs`
+- تم — `kit/source/studio.html`
+- مكرر مطابق • `fix/.openai/hosting.json` — `lab/.openai/hosting.json`
+- مكرر مطابق • `fix/README.md` — `lab/README.md`
+- مكرر مطابق • `fix/README.txt` — `lab/README.txt`
+- نسخة سابقة أو خامة إنتاج — `lab/check.mjs`
+- مكرر مطابق • `fix/combine.py` — `lab/combine.py`
+- مكرر مطابق • `fix/combined.ts` — `lab/combined.ts`
+- مكرر مطابق • `fix/.openai/hosting.json` — `lab/dist/.openai/hosting.json`
+- ناتج بناء — `lab/dist/server/index.js`
+- نسخة سابقة أو خامة إنتاج — `lab/gates.mjs`
+- مكرر مطابق • `fix/package.json` — `lab/package.json`
+- مكرر مطابق • `fix/report.py` — `lab/report.py`
+- مكرر مطابق • `fix/scripts/build.sh` — `lab/scripts/build.sh`
+- نسخة سابقة أو خامة إنتاج — `lab/scripts/compile.mjs`
+- مكرر مطابق • `fix/scripts/validate-artifact.mjs` — `lab/scripts/validate-artifact.mjs`
+- مكرر مطابق • `fix/src/commands.js` — `lab/src/commands.js`
+- مكرر مطابق • `fix/src/fixture.js` — `lab/src/fixture.js`
+- نسخة سابقة أو خامة إنتاج — `lab/src/hub.mjs`
+- مكرر مطابق • `fix/src/parse-node.js` — `lab/src/parse-node.js`
+- مكرر مطابق • `fix/src/rehearsal.js` — `lab/src/rehearsal.js`
+- نسخة سابقة أو خامة إنتاج — `lab/src/routes.js`
+- مكرر مطابق • `fix/src/web/LICENSE` — `lab/src/web/LICENSE`
+- مكرر مطابق • `fix/src/web/avatar1.jpg` — `lab/src/web/avatar1.jpg`
+- مكرر مطابق • `fix/src/web/egypt.js` — `lab/src/web/egypt.js`
+- مكرر مطابق • `fix/src/web/font.woff2` — `lab/src/web/font.woff2`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/storefront/index.html` — `lab/src/web/index.html`
+- مكرر مطابق • `fix/src/web/lunch.webp` — `lab/src/web/lunch.webp`
+- مكرر مطابق • `fix/src/web/market.css` — `lab/src/web/market.css`
+- مكرر مطابق • `fix/src/web/menu.js` — `lab/src/web/menu.js`
+- مكرر مطابق • `archives/TOMO-GenAI-DEV/storefront/offers.js` — `lab/src/web/offers.js`
+- مكرر مطابق • `fix/src/web/pages.css` — `lab/src/web/pages.css`
+- نسخة سابقة أو خامة إنتاج — `lab/src/web/pages.js`
+- مكرر مطابق • `fix/src/web/session.js` — `lab/src/web/session.js`
+- مكرر مطابق • `fix/src/web/souk.webp` — `lab/src/web/souk.webp`
+- مكرر مطابق • `fix/src/web/staff.html` — `lab/src/web/staff.html`
+- نسخة سابقة أو خامة إنتاج — `lab/src/web/staff.js`
+- مكرر مطابق • `fix/src/web/street.webp` — `lab/src/web/street.webp`
+- مكرر مطابق • `fix/src/web/tomo.js` — `lab/src/web/tomo.js`
+- مكرر مطابق • `fix/test.sh` — `lab/test.sh`
+- نسخة سابقة أو خامة إنتاج — `lab/ui.mjs`
+- نسخة سابقة أو خامة إنتاج — `lab/worker/index.js`
+- تم — `launch.cjs`
+- تم — `make1000.py`
+- تم — `media/TOMO-Facebook.jpg`
+- مستبعد: يحتاج مراجعة ميدو — `media/TOMO-Instagram.jpg`
+- تم — `media/TOMO-Opening.mp4`
+- مكرر مطابق • `kit/TOMO-Preview.jpg` — `media/TOMO-Preview.jpg`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/TOMO-Preview.png` — `media/TOMO-Preview.png`
+- تم — `media/TOMO-Social.jpg`
+- تم — `media/Tomo-01.mp4`
+- تم — `media/Tomo-02.mp4`
+- تم — `media/Tomo-03.mp4`
+- تم — `media/Tomo-5s.mp4`
+- تم — `media/Tomo-Badr-20.mp4`
+- مكرر مطابق • `finalcopy/R5.mp4` — `media/Tomo-Choice.mp4`
+- نسخة سابقة أو خامة إنتاج — `media/Tomo-Egypt-20.mp4`
+- نسخة سابقة أو خامة إنتاج — `media/Tomo-Egypt-5.mp4`
+- تم — `media/Tomo-Market.jpg`
+- تم — `media/Tomo-Market.mp4`
+- مكرر مطابق • `finalcopy/R2.mp4` — `media/Tomo-Masry.mp4`
+- تم — `media/Tomo-Pick.jpg`
+- تم — `media/Tomo-Pick.mp4`
+- مكرر مطابق • `finalcopy/R1.mp4` — `media/Tomo-Sound.mp4`
+- نسخة سابقة أو خامة إنتاج — `media/Tomo-Test-5.mp4`
+- مكرر مطابق • `finalcopy/R4.mp4` — `media/Tomo-Weight.mp4`
+- تم — `metrics.tpl`
+- مكرر مطابق • `finalcopy/R1.mp4` — `mix/R1.mp4`
+- نسخة سابقة أو خامة إنتاج — `mix/R2.mp4`
+- مكرر مطابق • `finalcopy/R3.mp4` — `mix/R3.mp4`
+- تم — `motion.cjs`
+- تم — `new.cjs`
+- مكرر مطابق • `Avatar.jpg` — `old/Avatar.jpg`
+- مكرر مطابق • `Cover.jpg` — `old/Cover.jpg`
+- نسخة سابقة أو خامة إنتاج — `old/Post1.jpg`
+- نسخة سابقة أو خامة إنتاج — `old/Post2.jpg`
+- نسخة سابقة أو خامة إنتاج — `old/Post3.jpg`
+- نسخة سابقة أو خامة إنتاج — `old/Story1.jpg`
+- نسخة سابقة أو خامة إنتاج — `old/Story2.jpg`
+- نسخة سابقة أو خامة إنتاج — `old/Story3.jpg`
+- نسخة سابقة أو خامة إنتاج — `old/Story4.jpg`
+- مكرر مطابق • `media/TOMO-Opening.mp4` — `old/TOMO-Opening.mp4`
+- نسخة سابقة أو خامة إنتاج — `old/Tomo.txt`
+- تم — `peak.py`
+- تم — `plan`
+- نسخة سابقة أو خامة إنتاج — `previews/TOMO-Badr.html`
+- تم — `previews/TOMO-Growth.html`
+- مكرر مطابق • `archives/TOMO-Mobile-System/TOMO/TOMO-Mobile.html` — `previews/TOMO-Mobile.html`
+- نسخة سابقة أو خامة إنتاج — `previews/Tomo-10.html`
+- تم — `previews/Tomo-1000.html`
+- نسخة سابقة أو خامة إنتاج — `previews/Tomo-30.html`
+- تم — `previews/Tomo-Badr-V2.html`
+- تم — `previews/Tomo-HQ.html`
+- تم — `previews/Tomo-Pick.html`
+- تم — `previews/Tomo-Review.html`
+- تم — `publish_local.py`
+- تم — `qa.cjs`
+- تم — `qa.py`
+- مكرر مطابق • `media/Tomo-01.mp4` — `raw/Tomo-01.mp4`
+- مكرر مطابق • `media/Tomo-02.mp4` — `raw/Tomo-02.mp4`
+- مكرر مطابق • `media/Tomo-03.mp4` — `raw/Tomo-03.mp4`
+- مكرر مطابق • `previews/Tomo-1000.html` — `raw/Tomo-1000.html`
+- مكرر مطابق • `media/Tomo-Market.mp4` — `raw/Tomo-Market.mp4`
+- تم — `reel.cjs`
+- نسخة سابقة أو خامة إنتاج — `reel.part`
+- مكرر مطابق • `finalcopy/P1.jpg` — `release/P1.jpg`
+- مكرر مطابق • `finalcopy/P2.jpg` — `release/P2.jpg`
+- مكرر مطابق • `finalcopy/P3.jpg` — `release/P3.jpg`
+- نسخة سابقة أو خامة إنتاج — `release/R1.mp4`
+- نسخة سابقة أو خامة إنتاج — `release/R2.mp4`
+- نسخة سابقة أو خامة إنتاج — `release/R3.mp4`
+- مكرر مطابق • `finalcopy/S1.jpg` — `release/S1.jpg`
+- مكرر مطابق • `finalcopy/S2.jpg` — `release/S2.jpg`
+- مكرر مطابق • `finalcopy/S3.jpg` — `release/S3.jpg`
+- مكرر مطابق • `finalcopy/S4.jpg` — `release/S4.jpg`
+- مكرر مطابق • `finalcopy/S5.jpg` — `release/S5.jpg`
+- تم — `render.py`
+- تم — `revised`
+- تم — `s0.json`
+- تم — `s1.json`
+- تم — `score.py`
+- نسخة سابقة أو خامة إنتاج — `second/scene1.mp4`
+- نسخة سابقة أو خامة إنتاج — `second/scene2.mp4`
+- نسخة سابقة أو خامة إنتاج — `second/scene3.mp4`
+- تم — `show.cjs`
+- تم — `sources.json`
+- تم — `speech.json`
+- نسخة سابقة أو خامة إنتاج — `spot/bed0.wav`
+- تم — `spot/cuts`
+- تم — `spot/cuts2`
+- تم — `spot/draw.cjs`
+- تم — `spot/edraw.cjs`
+- تم — `spot/egylist`
+- تم — `spot/egypt.sh`
+- تم — `spot/export`
+- تم — `spot/export2`
+- تم — `spot/lip.py`
+- تم — `spot/list`
+- تم — `spot/music.py`
+- تم — `spot/overlay`
+- صفحة تحقق خارجية محفوظة — `spot/pg`
+- تم — `spot/preview`
+- تم — `spot/sources.txt`
+- تم — `spot/speech.json`
+- تم — `spot/v2.sh`
+- تم — `spot/vo0.mp3`
+- تم — `spot/vo1.mp3`
+- مكرر مطابق • `previews/TOMO-Growth.html` — `src/TOMO-Growth.html`
+- مكرر مطابق • `media/TOMO-Social.jpg` — `src/TOMO-Social.jpg`
+- نسخة سابقة أو خامة إنتاج — `src/Tomo-10.html`
+- مكرر مطابق • `previews/Tomo-1000.html` — `src/Tomo-1000.html`
+- مكرر مطابق • `previews/Tomo-HQ.html` — `src/Tomo-HQ.html`
+- تم — `still.py`
+- نسخة سابقة أو خامة إنتاج — `take0.mp3`
+- نسخة سابقة أو خامة إنتاج — `take1.mp3`
+- تم — `ten.py`
+- تم — `testHQ.cjs`
+- تم — `testgrowth.cjs`
+- تم — `testv2.py`
+- تم — `updated`
+- تم — `verify.py`
+- مكرر مطابق • `media/Tomo-01.mp4` — `week/Tomo-01.mp4`
+- نسخة سابقة أو خامة إنتاج — `week/Tomo-01.mp4.jpg`
+- مكرر مطابق • `media/Tomo-02.mp4` — `week/Tomo-02.mp4`
+- نسخة سابقة أو خامة إنتاج — `week/Tomo-02.mp4.jpg`
+- مكرر مطابق • `media/Tomo-03.mp4` — `week/Tomo-03.mp4`
+- نسخة سابقة أو خامة إنتاج — `week/Tomo-03.mp4.jpg`
+- مكرر مطابق • `media/Tomo-5s.mp4` — `week/Tomo-5s.mp4`
+- نسخة سابقة أو خامة إنتاج — `week/Tomo-5s.mp4.jpg`
+- مكرر مطابق • `previews/Tomo-HQ.html` — `week/Tomo-HQ.html`
+- مكرر مطابق • `media/Tomo-Market.mp4` — `week/Tomo-Market.mp4`
+- نسخة سابقة أو خامة إنتاج — `week/Tomo-Market.mp4.jpg`
+- نسخة سابقة أو خامة إنتاج — `week/story0.png`
+- نسخة سابقة أو خامة إنتاج — `week/story1.png`
+- نسخة سابقة أو خامة إنتاج — `week/story2.png`
+- نسخة سابقة أو خامة إنتاج — `week/story3.png`
+- نسخة سابقة أو خامة إنتاج — `week/story4.png`
+- نسخة سابقة أو خامة إنتاج — `week/story5.png`
+- نسخة سابقة أو خامة إنتاج — `week/story6.png`
+- نسخة سابقة أو خامة إنتاج — `week/story7.png`
+
+### ملفات إضافية للجزء 6
+
+- تم — `gazar-brand/Gazar-Customer-Journey.html`
+- تم — `gazar-brand/Gazar-storefront-revised.html`
+- تم — `assets/78243e6c7d4f4072876e.webp`
+- تم — `assets/dc2d5670c29d9ebd1204.png`
+- تم — `assets/7247a18e3e55f059cee1.png`
+- تم — `assets/97347c37a4c2fd5f3c4d.png`
+- تم — `assets/e5efb61269405f08cb71.png`
+- تم — `assets/2a58647522b651dae61d.png`
+- تم — `assets/1c79012a5472f2514ad9.png`
+- تم — `assets/aef503a80ce9efb61c3f.png`
+- تم — `assets/d42909050203fbdd5bc6.mp4`
+- تم — `assets/1610dee50b1a13e26f77.png`
 
 ## 7. التسليم والاستبعادات
 
 - باقي — `EXCLUSIONS.md`
 - باقي — `TOMO_HANDOFF.md`
+
+
+### الملفات المشتركة عند التشغيل المحلي
+
+لا تنسخ ملفات المجلدات القديمة بالكامل. لاستعادة التبعيات المتطابقة محليًا فقط، نفّذ الأوامر الآتية من جذر نسخة العمل. بعض التطبيقات تحتاج كذلك إلى تقديم الصور من مساراتها المشتركة عند تقييد جذر خادم الويب.
+
+```sh
+mkdir -p 'archives/TOMO-GenAI-DEV'
+cp -n 'fix/src/model.mjs' 'archives/TOMO-GenAI-DEV/model.mjs'
+mkdir -p 'archives/TOMO-GenAI-DEV'
+cp -n 'fix/src/parser.cjs' 'archives/TOMO-GenAI-DEV/parser.cjs'
+mkdir -p 'archives/TOMO-GenAI-DEV/storefront'
+cp -n 'fix/src/web/chat.js' 'archives/TOMO-GenAI-DEV/storefront/chat.js'
+mkdir -p 'archives/Badr-Order-Simulator/badr-order-sim/drizzle'
+cp -n 'archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/0000_staging.sql' 'archives/Badr-Order-Simulator/badr-order-sim/drizzle/0000_staging.sql'
+mkdir -p 'archives/Badr-Order-Simulator/badr-order-sim/drizzle'
+cp -n 'archives/Gazar-accounting-local-v3/Gazar-accounting/drizzle/0001_accounts.sql' 'archives/Badr-Order-Simulator/badr-order-sim/drizzle/0001_accounts.sql'
+mkdir -p 'archives/Badr-Order-Simulator/badr-order-sim/public'
+cp -n 'archives/Gazar-accounting-local-v3/Gazar-accounting/public/market.jpg' 'archives/Badr-Order-Simulator/badr-order-sim/public/market.jpg'
+mkdir -p 'archives/Badr-Order-Simulator/badr-order-sim/public'
+cp -n 'archives/Gazar-accounting-local-v3/Gazar-accounting/public/style.css' 'archives/Badr-Order-Simulator/badr-order-sim/public/style.css'
+mkdir -p 'archives/Badr-Order-Simulator/badr-order-sim/server'
+cp -n 'archives/Gazar-accounting-local-v3/Gazar-accounting/server/accounts.mjs' 'archives/Badr-Order-Simulator/badr-order-sim/server/accounts.mjs'
+mkdir -p 'archives/Badr-Order-Simulator/badr-order-sim/server'
+cp -n 'archives/TOMO-Mobile-System/TOMO/recipe-source.mjs' 'archives/Badr-Order-Simulator/badr-order-sim/server/catalog.mjs'
+mkdir -p 'archives/Badr-Order-Simulator/badr-order-sim/server'
+cp -n 'archives/Gazar-accounting-local-v3/Gazar-accounting/server/provider-signature.mjs' 'archives/Badr-Order-Simulator/badr-order-sim/server/provider-signature.mjs'
+mkdir -p 'archives/TOMO-GenAI-DEV/storefront'
+cp -n 'fix/src/web/egypt.js' 'archives/TOMO-GenAI-DEV/storefront/egypt.js'
+mkdir -p 'archives/TOMO-GenAI-DEV/storefront'
+cp -n 'fix/src/web/lunch.webp' 'archives/TOMO-GenAI-DEV/storefront/lunch.webp'
+mkdir -p 'archives/TOMO-GenAI-DEV/storefront'
+cp -n 'fix/src/web/market.css' 'archives/TOMO-GenAI-DEV/storefront/market.css'
+mkdir -p 'archives/TOMO-GenAI-DEV/storefront'
+cp -n 'fix/src/web/menu.js' 'archives/TOMO-GenAI-DEV/storefront/menu.js'
+mkdir -p 'archives/TOMO-GenAI-DEV/storefront'
+cp -n 'fix/src/web/pages.css' 'archives/TOMO-GenAI-DEV/storefront/pages.css'
+mkdir -p 'archives/TOMO-GenAI-DEV/storefront'
+cp -n 'fix/src/web/souk.webp' 'archives/TOMO-GenAI-DEV/storefront/souk.webp'
+mkdir -p 'archives/TOMO-GenAI-DEV/storefront'
+cp -n 'fix/src/web/street.webp' 'archives/TOMO-GenAI-DEV/storefront/street.webp'
+mkdir -p 'archives/TOMO-GenAI-DEV/storefront'
+cp -n 'fix/src/web/tomo.js' 'archives/TOMO-GenAI-DEV/storefront/tomo.js'
+mkdir -p 'archives/TOMO-Mobile-System/TOMO/art'
+cp -n 'fix/src/web/LICENSE' 'archives/TOMO-Mobile-System/TOMO/art/LICENSE'
+mkdir -p 'archives/TOMO-Mobile-System/TOMO/art'
+cp -n 'fix/src/web/font.woff2' 'archives/TOMO-Mobile-System/TOMO/art/font'
+mkdir -p 'kit/art'
+cp -n 'fix/src/web/avatar1.jpg' 'kit/art/avatar1.jpg'
+mkdir -p 'kit/source'
+cp -n 'fix/src/web/LICENSE' 'kit/source/LICENSE'
+mkdir -p 'kit/source'
+cp -n 'fix/src/web/font.woff2' 'kit/source/font.woff2'
+mkdir -p fix/worker
+```
